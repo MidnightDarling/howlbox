@@ -91,7 +91,7 @@
 
 .leave .tip > .tt {
   bottom: calc(100% + 12px);
-  width: 296px;
+  max-width: 296px;
 }
 
 .leave-foot {

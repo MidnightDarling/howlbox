@@ -52,7 +52,7 @@ function general(store) {
   const language = segment(LANGUAGES.map((entry) => entry.code), (code) => set(store, { language: code }));
   const motionLabel = el('span', { class: 'line-label' });
   const motion = segment(MOTIONS, (value) => set(store, { motion: value }));
-  const recentLabel = explained();
+  const recentLabel = el('span', { class: 'line-label' });
   const recent = segment(Object.keys(RANGES), (value) => set(store, { recent: value }));
   // Five short words: each needs less room than the two or three of the lines above.
   recent.node.classList.add('many');
@@ -64,7 +64,7 @@ function general(store) {
   const refusal = startupRefusal(switches.find(({ name }) => name === 'startup').node);
   const hallLabel = el('span', { class: 'line-label' });
   const hall = el('button', { type: 'button', class: 'tl', on: { click: () => host.hall() } });
-  const node = section(cap, line(languageLabel, language.node), line(motionLabel, motion.node), line(recentLabel.node, recent.node), ...switches.map((entry) => entry.node), line(hallLabel, hall));
+  const node = section(cap, line(languageLabel, language.node), line(motionLabel, motion.node), line(recentLabel, recent.node), ...switches.map((entry) => entry.node), line(hallLabel, hall));
   const update = (state, text) => {
     const { settings } = state;
     say(cap, text.general);
@@ -72,7 +72,7 @@ function general(store) {
     language.update(settings.language, LANGUAGE_NAMES, text.language);
     say(motionLabel, text.motion);
     motion.update(settings.motion, text.motions, text.motion);
-    recentLabel.update(text.recent, text.recentTip);
+    say(recentLabel, text.recent);
     recent.update(settings.recent, text.ranges, text.recent);
     say(hallLabel, text.hall);
     say(hall, text.hallGo);
