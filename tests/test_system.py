@@ -186,6 +186,7 @@ class SystemSeam(unittest.TestCase):
     def test_muse_is_not_known_where_nobody_has_seen_its_records(self):
         for module in (system_windows, system_other):
             self.assertIsNone(module.muse_cache())
+            self.assertIsNone(module.duet_library())
             self.assertIsNone(module.small_picture(b"a picture", 96))
         windows = {name: MagicMock() for name in ("psutil", "win32gui", "win32process")}
         with patch.dict(sys.modules, windows), self.assertRaises(FileNotFoundError):

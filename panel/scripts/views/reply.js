@@ -16,9 +16,8 @@ const OUT = `<svg aria-hidden="true" width="10" height="10" viewBox="0 0 11 11">
 /** How high the row is above its drawer, in px (inbox.css). */
 const ROW = 30;
 
-/** What the drawer holds: what was said (in full where the record has it), the way to it, and the way out. */
-function drawer(reply, way, open) {
-  const said = reply.full || reply.body;
+/** What the drawer holds: what was `said`, the way to it, and the way out. */
+function drawer(said, way, open) {
   return [said ? el('p', { class: 'dp', text: said }) : null, way, open].filter(Boolean);
 }
 
@@ -66,7 +65,7 @@ export function replyPart(reply, env) {
     node.classList.toggle('lit', next.lit);
     flag(row, 'aria-expanded', next.open);
     // One at work has said nothing yet: its line tells what it does. A reply with no words says that the answer is done.
-    say(words.body, next.live ? doing(next.way, env.text().way) : next.body || env.text().finished);
+    say(words.body, next.live ? doing(next.way, env.text().way) : next.news ? env.text().news : next.body || env.text().finished);
     say(leave, env.text().openConversation);
     time.dataset.at = next.at;
     stamp();
@@ -81,8 +80,9 @@ export function replyPart(reply, env) {
       way = wayPart(env.text);
       node.prepend(way.band);
     }
-    const shape = JSON.stringify([next.full, next.body]);
-    if (shape !== drawn) inner.replaceChildren(...drawer(next, way?.node, open));
+    // Everything it said where the record has it, or where to find what is not on this computer.
+    const shape = next.news ? env.text().newsWhere : next.full || next.body;
+    if (shape !== drawn) inner.replaceChildren(...drawer(shape, way?.node, open));
     // The way is told of a moment after the row was opened. The words are still coming into sight then, and are left alone.
     else if (way && !inner.contains(way.node)) open.before(way.node);
     drawn = shape;

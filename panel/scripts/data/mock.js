@@ -9,9 +9,10 @@ const MINUTE = 60;
 const HOUR = 3600;
 const DAY = 86400;
 
-// The six apps Howlbox reads, in the order the panel shows them in (panel_prefs.py).
+// The seven apps Howlbox reads, in the order the panel shows them in (panel_prefs.py).
 const APPS = [
-  { id: 'claude', name: 'Claude Code' },
+  { id: 'claude', name: 'Claude Code', family: 'Claude' },
+  { id: 'duet', name: 'Claude Duet', within: 'claude' },
   { id: 'gpt', name: 'GPT' },
   { id: 'ag', name: 'Antigravity' },
   { id: 'grok', name: 'Grok' },
@@ -24,6 +25,9 @@ const APPS = [
 const AGENTS = { scout: { name: 'scout', inverse: false, face: { color: '#14b3a2', picture: null } }, muse: { name: 'muse', inverse: true, face: null } };
 const BOTS = { reader: { id: 'demo-bot-a', shape: 'cloud', color: 'violet' }, planner: { id: 'demo-bot-b' } };
 
+// Made-up channels of Claude Duet, one with no icon, and a Project of Claude.
+const CHANNELS = { garden: { icon: 'sprout', color: 'mineral', project: false }, trips: { icon: 'plane', color: 'ochre', project: false }, plain: { icon: '', color: '', project: false }, atlas: { icon: 'palette', color: 'orange', project: true } };
+
 /** [id, app, seconds ago, unread, extras]. */
 const REPLIES = [
   ['c1', 'claude', 20, true, { thread: 'demo-platform' }],
@@ -32,6 +36,11 @@ const REPLIES = [
   ['c1c', 'claude', 50 * MINUTE, false, { thread: 'demo-platform' }],
   ['c2', 'claude', 4 * MINUTE, false, {}],
   ['c3', 'claude', HOUR + 5 * MINUTE, false, {}],
+  ['d1', 'duet', 5 * MINUTE, true, { channel: 'garden' }],
+  // Of a Project it is only told that something was said.
+  ['d2', 'duet', 22 * MINUTE, true, { channel: 'atlas', news: true }],
+  ['d3', 'duet', 2 * HOUR, false, { channel: 'trips' }],
+  ['d4', 'duet', 5 * HOUR, false, { channel: 'plain' }],
   ['g1', 'gpt', 2 * MINUTE, true, {}],
   ['g2', 'gpt', 3 * HOUR, false, {}],
   ['a1', 'ag', 26 * MINUTE, true, {}],
@@ -102,6 +111,8 @@ const spoken = (language) => (WORDS[language] ? language : FIRST);
 const agentOf = (words, key) => (key ? { ...AGENTS[key], route: words.routes[key] } : null);
 const botOf = (words, key) => (key ? { ...BOTS[key], name: words.bots[key] } : null);
 
+const channelOf = (words, key) => (key ? { ...CHANNELS[key], folder: words.folders[key] ?? '' } : null);
+
 const reply = (now, words, [id, app, age, unread, extras], [title, body, full = null]) => {
   const bot = botOf(words, extras.bot);
   return {
@@ -115,6 +126,8 @@ const reply = (now, words, [id, app, age, unread, extras], [title, body, full = 
     full,
     agent: agentOf(words, extras.agent),
     bot,
+    channel: channelOf(words, extras.channel),
+    news: extras.news === true,
   };
 };
 
@@ -145,7 +158,7 @@ export function snapshot(now, language, newer = false) {
     ways: ways(language),
     usage: Object.fromEntries(Object.entries(USAGE).map(([id, entry]) => [id, usage(now, entry)])),
     usageAllowed: { claude: true, gpt: true, ag: true, grok: true, hermes: true },
-    defaults: { tones: { claude: 'strings', gpt: 'wood', ag: 'water', hermes: 'flute', grok: 'pulse', muse: 'glass' } },
+    defaults: { tones: { claude: 'strings', gpt: 'wood', ag: 'water', hermes: 'flute', grok: 'pulse', muse: 'glass', duet: 'strings' } },
     settings: { language: spoken(language), motion: 'calm', recent: '7d', startup: false, sync: true, wake: true, perch: true, updates: true, sound: true, volume: 55, tones: {}, hidden: {} },
     update: newer ? { version: '2.1.0', skipped: false } : null,
     ui: initialUi(),

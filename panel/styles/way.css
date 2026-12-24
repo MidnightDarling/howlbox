@@ -8,7 +8,8 @@
   --heart: 255 255 255;
 }
 
-.v-claude {
+.v-claude,
+.v-duet {
   --near: 255 122 76;
   --heart: 255 172 124;
 }

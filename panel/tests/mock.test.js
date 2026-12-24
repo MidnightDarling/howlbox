@@ -35,7 +35,7 @@ test('the made-up data speaks every language the panel speaks', () => {
   for (const code of CODES) {
     const state = snapshot(NOW, code);
     assert.equal(state.settings.language, code);
-    for (const reply of state.replies) assert.ok(reply.title && reply.body, `${code}: ${reply.id} has a title and first words`);
+    for (const reply of state.replies) assert.ok(reply.title && (reply.body || reply.news), `${code}: ${reply.id} has a title and first words`);
   }
 });
 
@@ -70,9 +70,9 @@ test('without a language, or with one the panel does not speak, the made-up data
   assert.equal(arrival(0, NOW).title, arrival(0, NOW, 'zh-CN').title);
 });
 
-test('the made-up data shows only the six apps we use ourselves', () => {
+test('the made-up data shows only the seven apps we use ourselves', () => {
   // In the order the panel shows them in (panel_prefs.py).
-  const ours = ['claude', 'gpt', 'ag', 'grok', 'hermes', 'muse'];
+  const ours = ['claude', 'duet', 'gpt', 'ag', 'grok', 'hermes', 'muse'];
   for (const code of CODES) {
     const state = snapshot(NOW, code);
     assert.deepEqual(state.apps.map((app) => app.id), ours);

@@ -35,7 +35,8 @@ function paint(check, state) {
 function lines(app, text, allow, answered) {
   let state = asksLine(app);
   // What is read where the usual words do not say it: of Grok, the records of Grok Bot, and nothing said in a terminal; of
-  // Claude, the steps on the way to a reply as well; of Muse, the main chat, which is all its app keeps here.
+  // Claude, the steps on the way to a reply as well; of Muse, the main chat, which is all its app keeps here; of
+  // Duet, that some of Claude's Projects have news as well.
   const read = { ...text, ...text.read[app.id] };
   const rows = [line(read.replies, text.repliesTip, true, null)];
   if (app.usage === 'here' || app.usage === 'both') rows.push(line(read.usageHere, text.usageHereTip, true, null));

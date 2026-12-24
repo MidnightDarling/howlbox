@@ -55,6 +55,7 @@ def places():
     Who uses Grok only in a terminal has no records here that are read, but a tool that can be asked for the usage.
     """
     import desktop_feeds
+    import duet
     import feeds
     import grok
     import muse
@@ -63,7 +64,9 @@ def places():
     tool = usage_grok.find()
     return ((feeds.CODEX / "thread_history_1.sqlite",), (feeds.AG,), (feeds.CLAUDE, feeds.DESKTOP),
             (desktop_feeds.HERMES_DB, desktop_feeds.HERMES_DB.parent / "profiles"), (grok.RECORDS, *([tool] if tool else [])),
-            (muse.CACHE / muse.TALK,) if muse.CACHE else ())
+            (muse.CACHE / muse.TALK,) if muse.CACHE else (),
+            # Not what is inside that folder: macOS guards it, and may ask the user about whoever looks there.
+            (duet.LIBRARY.parent,) if duet.LIBRARY else ())
 
 
 def _there(path):

@@ -9,6 +9,7 @@ import time
 from claude_views import Views
 from feeds import AG, CODEX, DESKTOP, UUID, db
 from desktop_feeds import hermes_profiles, hermes_record
+import duet
 import grok
 import muse
 from system import claude_foreground, in_text_box, last_used
@@ -127,7 +128,7 @@ class Receipts:
         if not groups:
             return False
         reader = (codex, antigravity, partial(claude, views=self.views), hermes, grok.viewed,
-                  muse.viewed)[app]
+                  muse.viewed, duet.viewed)[app]
         try:
             keys = list(reader(groups))
         except (sqlite3.Error, OSError, ValueError, TypeError, KeyError):

@@ -59,7 +59,7 @@ Howlbox keeps a little inbox in the corner of your screen. You can see who wrote
 
 ### Who wrote back?
 
-Connect **Claude Code**, **GPT** (Codex desktop), **Antigravity**, **Grok Bot**, **Hermes** or, on a Mac, **Muse**. Grok bots and Hermes agents appear under their own names, with their own icons, and your Muse with the name and the picture you gave it.
+Connect **Claude Code**, **GPT** (Codex desktop), **Antigravity**, **Grok Bot**, **Hermes** or, on a Mac, **Claude Duet** and **Muse**. Grok bots and Hermes agents appear under their own names, with their own icons, your Muse with the name and the picture you gave it, and Duet's channels with the icons you chose for them.
 
 Each preview contains up to **220 characters** from a completed reply. Drafts and hidden reasoning stay out of the inbox. GPT questions that need a choice appear here too. You make the choice in the original app.
 

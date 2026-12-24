@@ -6,14 +6,16 @@ import json
 import logging
 
 import alerts
+import duet
 import feeds
 import languages
 import muse
 
 # The panel's name for each app, in the order of feeds.NAMES.
-IDS = ("gpt", "ag", "claude", "hermes", "grok", "muse")
+IDS = ("gpt", "ag", "claude", "hermes", "grok", "muse", "duet")
 # The order a person sees the apps in, on the first run and in the panel: the everyday three, then Grok, Hermes and Muse.
-SHOWN = ("claude", "gpt", "ag", "grok", "hermes", "muse")
+# Duet is Claude as well, so it stands beside Claude Code.
+SHOWN = ("claude", "duet", "gpt", "ag", "grok", "hermes", "muse")
 MOTIONS = ("calm", "rich")
 # How many days back the conversations of a chosen app are shown; None is for as long as there are any.
 RECENT = {"1d": 1, "3d": 3, "7d": 7, "30d": 30, "all": None}
@@ -23,9 +25,21 @@ USUAL = "7d"
 HELD = max(days for days in RECENT.values() if days)
 
 
+# An app that shares the tab of another in the panel, by its own name, and what a tab that is shared is called.
+WITHIN = {"duet": "claude"}
+FAMILY = {"claude": "Claude"}
+
+
 def shown_here():
-    """The apps of SHOWN that can be read on this system. Where Muse keeps its chat is known only for macOS."""
-    return tuple(name for name in SHOWN if name != "muse" or muse.CACHE is not None)
+    """The apps of SHOWN that can be read on this system. Where Muse and Duet keep what was said is known only for macOS."""
+    absent = {name for name, place in (("muse", muse.CACHE), ("duet", duet.LIBRARY)) if place is None}
+    return tuple(name for name in SHOWN if name not in absent)
+
+
+def listed():
+    """Those apps as the page is told of them: each with its name, and which of them share a tab."""
+    return [{"id": name, "name": feeds.NAMES[IDS.index(name)], **({"within": WITHIN[name]} if name in WITHIN else {}),
+             **({"family": FAMILY[name]} if name in FAMILY else {})} for name in shown_here()]
 
 
 def load(path):

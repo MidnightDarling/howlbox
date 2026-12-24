@@ -55,7 +55,7 @@ Claude 拨弦，GPT 敲木鱼。<br>
 
 ### 见字如面
 
-**Claude Code、GPT（Codex 桌面版）、Antigravity、Grok Bot、Hermes**，以及 Mac 上的 **Muse**，回信都按对话排列。Grok 的每个 Bot 和 Hermes 的每位 Agent 都有自己的名字和头像，你的 Muse 用你给牠取的名字、选的模样。
+**Claude Code、GPT（Codex 桌面版）、Antigravity、Grok Bot、Hermes**，以及 Mac 上的 **Claude Duet** 和 **Muse**，回信都按对话排列。Grok 的每个 Bot 和 Hermes 的每位 Agent 都有自己的名字和头像，你的 Muse 用你给牠取的名字、选的模样，Duet 的每个频道带着你给它挑的图标和颜色。
 
 点开一封回信，先读开头的几行。点「打开对话」，回到原应用接着聊。若应用不支持直接跳转，Howlbox 会尝试把它的窗口带到前台。
 
