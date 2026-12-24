@@ -249,6 +249,48 @@ class Projects(Kept):
         self.assertEqual(self.scan(), [])
 
 
+class TwoAccounts(Kept):
+    """Two accounts of one team keep the same channels and Projects, and what one left behind must not stand over the other."""
+    OTHER = {"first": "00000000-0000-4000-8000-000000000009", "last": "ffffffff-0000-4000-8000-000000000009"}
+
+    def both(self, left_behind, mine, left):
+        """The settings with the notes of both accounts, that of the one left behind named so that it comes first or last."""
+        self.list(**mine)
+        path = self.root / duet.SETTINGS
+        notes = plistlib.loads(path.read_bytes())
+        self.list(account=left_behind, **left)
+        path.write_bytes(plistlib.dumps({**notes, **plistlib.loads(path.read_bytes())}))
+        self._new(path)
+
+    def test_the_news_of_a_project_is_that_of_the_later_word_on_it(self):
+        def project(at, **more):
+            return {"channels": [channel("one")], "Aibo_Projects_Kept": [{"id": "chan_plan", "name": "Atlas", "last_message_at": when(at), **more}]}
+        for name, account in self.OTHER.items():
+            with self.subTest(left_behind=name):
+                self.both(account, project(NOW - 30, has_news=True), project(NOW - 300))
+                [news] = [note for note in self.scan() if note.key.startswith(duet.NEWS)]
+                self.assertEqual(news.at, NOW - 30)
+                self.assertEqual(list(duet.viewed({"chan_plan": [(news.key, news.at)]})), [])
+                self.both(account, project(NOW - 30), project(NOW - 300, has_news=True))
+                self.assertEqual([note for note in self.scan() if note.key.startswith(duet.NEWS)], [])
+                self.assertEqual(list(duet.viewed({"chan_plan": [(news.key, news.at)]})), [news.key])
+
+    def test_a_channel_seen_in_one_account_is_read_whatever_the_other_left(self):
+        for name, account in self.OTHER.items():
+            with self.subTest(left_behind=name):
+                self.talk("one", said("a", NOW - 90), said("b", NOW - 20))
+                self.talk("one", said("a", NOW - 90), account=account)
+                self.both(account, {"channels": [channel("one")], "Aibo_Channel_Chats_Seen": [{"channel": "chan_one", "message": "cmsg_b"}]},
+                          {"channels": [channel("one")], "Aibo_Channel_Chats_Seen": [{"channel": "chan_one", "message": "cmsg_a"}]})
+                self.assertEqual(set(duet.viewed({"chan_one": [("d:cmsg_a", NOW - 90), ("d:cmsg_b", NOW - 20)]})), {"d:cmsg_a", "d:cmsg_b"})
+
+    def test_a_channel_looks_as_the_later_word_on_it_says(self):
+        for name, account in self.OTHER.items():
+            with self.subTest(left_behind=name):
+                self.both(account, {"channels": [channel("one", color="rose")]}, {"channels": [channel("one", color="ochre", last_message_at=when(NOW - 900))]})
+                self.assertEqual(duet.looks()["chan_one"]["color"], "rose")
+
+
 class Unclear(Kept):
     """A note in Duet's settings that is not what it was takes with it only what it is for."""
 
@@ -331,6 +373,22 @@ class Seen(Kept):
         for mark in ([], [{"channel": "chan_one", "message": "cmsg_gone"}], [{"channel": "chan_two", "message": "cmsg_c"}], [None, {"channel": 3}]):
             self.list([channel("one")], Aibo_Channel_Chats_Seen=mark)
             self.assertEqual(list(duet.viewed(self.groups(store))), [])
+
+    def test_a_channel_put_away_after_it_was_seen_is_read(self):
+        store = self.filled()
+        self.list([channel("one", is_archived=True)], Aibo_Channel_Chats_Seen=[{"channel": "chan_one", "message": "cmsg_c"}])
+        self.assertEqual(sorted(duet.viewed(self.groups(store))), ["d:cmsg_a", "d:cmsg_b", "d:cmsg_c"])
+
+    def test_settings_caught_half_written_stop_no_other_app(self):
+        store = self.filled()
+        for broken in (b"<?xml version='1.0'?><plist><dict><key>Aibo", b"", plistlib.dumps(["no", "dictionary"])):
+            path = self.root / duet.SETTINGS
+            path.write_bytes(broken)
+            self._new(path)
+            with self.subTest(broken=broken[:20]):
+                self.assertFalse(Receipts(MagicMock()).sync(store, DUET))
+                with self.assertRaises((OSError, ValueError)):
+                    self.scan()
 
     def test_news_of_a_project_is_read_once_duet_has_none_of_it_any_more(self):
         store = self.store()

@@ -23,10 +23,10 @@ function placeLine(place, text, sign, flip) {
 /**
  * What the leave of `app` holds, whose `places` are the apps under its name: the `rows`, the `key`, and `settle` for its
  * usage. The usage is that of the app the name belongs to, and has its lines (`usage`) only while that one is chosen.
- * `connect(id, asking)`, `disconnect(id)` and `place(id, on, asking)` carry out what is decided, and `moved()` is called
- * when lines came or went. `begin(id)` answers what the focus belongs on: the check of `id`, or else the first that can be pressed.
+ * `connect(id, asking)`, `disconnect(id)` and `place(id, on, asking)` carry out what is decided. `trying(ids)` says first which
+ * are asked to be connected, and `moved()` is called when lines came or went. `begin(id)` answers what the focus belongs on: the check of `id`, or else the first that can be pressed.
  */
-export function familyLeave(app, usage, sign, { text, connect, disconnect, place: turn, moved }) {
+export function familyLeave(app, usage, sign, { text, connect, disconnect, place: turn, moved, trying = () => {} }) {
   const places = app.places.map((place) => ({ ...place, on: place.connected }));
   const live = () => places.some((place) => place.connected);
   // The app the name belongs to is chosen, where it is here. Any other is for the user to choose. A leave that comes back
@@ -35,8 +35,13 @@ export function familyLeave(app, usage, sign, { text, connect, disconnect, place
   if (!live()) places.forEach((place) => { place.on = !place.missing && (tried ? place.tried === true : place.id === app.id); });
   const asking = (place) => place.id === app.id && usage.asking();
   const key = el('button', { type: 'button', on: { click: () => {
-    if (live()) places.filter((place) => place.connected).forEach((place) => disconnect(place.id));
-    else places.filter((place) => place.on).forEach((place) => connect(place.id, asking(place)));
+    if (live()) {
+      places.filter((place) => place.connected).forEach((place) => disconnect(place.id));
+      return;
+    }
+    const wanted = places.filter((place) => place.on);
+    trying(wanted.map((place) => place.id));
+    wanted.forEach((place) => connect(place.id, asking(place)));
   } } });
   const flip = (place) => {
     const joined = live();

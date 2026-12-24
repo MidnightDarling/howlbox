@@ -28,7 +28,7 @@ function first(t, given, language = 'en') {
     text, still: true, changed: () => {}, host: { connect: ask('connect'), allow: ask('allow') }, lit: (id) => lit.push(id),
     chose: (app, y, from, held) => (app ? leave.show(app, y, from, held) : leave.hide()),
   });
-  const leave = mountLeave(root, within, { text, connect: who.connect, disconnect: who.disconnect, allow: who.allow, place: who.place });
+  const leave = mountLeave(root, within, { text, connect: who.connect, disconnect: who.disconnect, allow: who.allow, place: who.place, trying: who.trying });
   const rows = () => root.querySelectorAll('.leave-lines .line').filter((row) => !row.hidden);
   const check = (at) => rows()[at].querySelector('.ck');
   return {
@@ -163,6 +163,23 @@ test('what could not be connected is still chosen when the leave comes back, and
   assert.deepEqual([page.root.hidden, page.on(0), page.on(1)], [false, false, true]);
   page.names.children[0].click();
   page.names.children[0].click();
+  assert.deepEqual([page.root.hidden, page.on(0), page.on(1)], [false, true, false]);
+});
+
+test('what the user takes away before trying again stays away, however often it could not be kept', async (t) => {
+  const page = first(t, [CLAUDE, DUET]);
+  const refuse = async () => {
+    page.asked.forEach((one) => one.answer(kept(false, false, false)));
+    await page.who.idle();
+  };
+  page.open();
+  page.check(1).click();
+  page.key().click();
+  await refuse();
+  assert.deepEqual([page.on(0), page.on(1)], [true, true]);
+  page.check(1).click();
+  page.key().click();
+  await refuse();
   assert.deepEqual([page.root.hidden, page.on(0), page.on(1)], [false, true, false]);
 });
 

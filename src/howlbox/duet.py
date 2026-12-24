@@ -17,6 +17,7 @@ import logging
 import plistlib
 import re
 import time
+from xml.parsers.expat import ExpatError
 
 from feeds import NAMES, UUID, Note, clean
 import system
@@ -84,7 +85,13 @@ def _noted(path, _marker):
     where that leaves no list of channels at all there is nothing to go by, and that is an error.
     """
     found, lost = {}, None
-    for name, value in plistlib.loads(path.read_bytes()).items():
+    try:
+        settings = plistlib.loads(path.read_bytes())
+    except (plistlib.InvalidFileException, ExpatError) as error:
+        raise ValueError("Duet's settings are only half written") from error
+    if not isinstance(settings, dict):
+        raise ValueError("Unknown Duet settings format")
+    for name, value in settings.items():
         if not (match := NOTE.fullmatch(name)):
             continue
         account, team, kind = match.groups()
@@ -120,30 +127,48 @@ def _named(entries, field="id"):
     return {entry[field]: entry for entry in entries if _is(CHANNEL_ID, entry.get(field)) and isinstance(entry.get("name"), str)}
 
 
-def channels():
-    """Every channel in use and the user's main chat with their Duet: its id, its name and the file its messages are in.
+def _look(entry):
+    names = {field: LOOK.fullmatch(entry[field]) for field in ("icon", "color") if isinstance(entry.get(field), str)}
+    return {field: match[1][0].lower() + match[1][1:] for field, match in names.items() if match}
+
+
+def _later(found, name, entry, value):
+    """Take over what is said of a channel or Project, unless there is a later word on it already.
+
+    Two accounts of one team keep the same ones, and what one left behind long ago must not stand over the other. Where both
+    are as late, the one with news counts: a line too many can be read, one that is missing cannot.
+    """
+    word = _time(entry.get("last_message_at")) or 0, entry.get("has_news") is True
+    if name not in found or word > found[name][0]:
+        found[name] = word, value
+
+
+def projects():
+    """The user's Projects of Claude, by id, as Duet lists them."""
+    found = {}
+    for notes in noted().values():
+        for name, entry in _named(notes.get(PROJECTS, ())).items():
+            _later(found, name, entry, entry)
+    return {name: entry for name, (_, entry) in found.items()}
+
+
+def _talks():
+    """For every account and team what it saw last, and its channels and main chat by id: the entry and the file of each.
 
     Never a Project, also where Duet should list one among the channels: its words are not read.
     """
     others = projects()
     for (account, team), notes in noted().items():
         folder = LIBRARY / TALKS.format(account=account, team=team)
-        listed = {name: entry for name, entry in _named(notes.get(CHANNELS, ())).items() if not entry.get("is_archived")}
         home = {name: {**entry, "name": UNNAMED if entry["name"] == INSIDE else entry["name"]} for name, entry in _named(notes.get(HOME, ()), "channelId").items()}
-        for name, entry in {**home, **listed}.items():
-            if name in others:
-                continue
-            yield name, clean(entry["name"], 96), folder / (name + ".json")
+        seen = {entry["channel"]: entry.get("message") for entry in notes.get(LAST_SEEN, ()) if isinstance(entry.get("channel"), str)}
+        yield seen, {name: (entry, folder / (name + ".json")) for name, entry in {**home, **_named(notes.get(CHANNELS, ()))}.items() if name not in others}
 
 
-def projects():
-    """The user's Projects of Claude, by id, as Duet lists them."""
-    return {name: entry for notes in noted().values() for name, entry in _named(notes.get(PROJECTS, ())).items()}
-
-
-def _look(entry):
-    names = {field: LOOK.fullmatch(entry[field]) for field in ("icon", "color") if isinstance(entry.get(field), str)}
-    return {field: match[1][0].lower() + match[1][1:] for field, match in names.items() if match}
+def channels():
+    """Every channel in use and the user's main chat with their Duet: its id, its name and the file its messages are in."""
+    for _, talks in _talks():
+        yield from ((name, clean(entry["name"], 96), path) for name, (entry, path) in talks.items() if not entry.get("is_archived"))
 
 
 def looks():
@@ -152,10 +177,11 @@ def looks():
     for notes in noted().values():
         folders = {name: clean(folder["name"], 96) for folder in notes.get(FOLDERS, ()) if isinstance(folder.get("name"), str) and isinstance(folder.get("channels"), list)
                    for name in folder["channels"] if isinstance(name, str)}
-        found.update((name, {}) for name in _named(notes.get(HOME, ()), "channelId"))
-        found.update((name, {**_look(entry), **({"folder": folders[name]} if name in folders else {})}) for name, entry in _named(notes.get(CHANNELS, ())).items())
-    found.update((name, {**_look(entry), "project": True}) for name, entry in projects().items())
-    return found
+        for name, entry in _named(notes.get(HOME, ()), "channelId").items():
+            _later(found, name, entry, {})
+        for name, entry in _named(notes.get(CHANNELS, ())).items():
+            _later(found, name, entry, {**_look(entry), **({"folder": folders[name]} if name in folders else {})})
+    return {**{name: look for name, (_, look) in found.items()}, **{name: {**_look(entry), "project": True} for name, entry in projects().items()}}
 
 
 def _message(raw):
@@ -248,16 +274,15 @@ def viewed(groups):
 
     A mark that names no message in the channel's file says nothing.
     """
-    seen = {entry["channel"]: entry.get("message") for notes in noted().values() for entry in notes.get(LAST_SEEN, ()) if isinstance(entry.get("channel"), str)}
-    places = {name: path for name, _, path in channels()}
     listed = projects()
-    for target, notes in groups.items():
-        if target in listed:
-            yield from _old_news(listed[target], notes)
-        elif target in places and target in seen:
+    for target in groups.keys() & listed.keys():
+        yield from _old_news(listed[target], groups[target])
+    # Each account has its own mark and its own file, and a channel the user has put away since was seen all the same.
+    for seen, talks in _talks():
+        for target in groups.keys() & talks.keys() & seen.keys():
             try:
-                order = [key for key, _, _ in messages(places[target])]
+                order = [key for key, _, _ in messages(talks[target][1])]
             except (OSError, ValueError):
                 continue
             read = {SAID + key for key in order[:order.index(seen[target]) + 1]} if seen[target] in order else ()
-            yield from (key for key, _ in notes if key in read)
+            yield from (key for key, _ in groups[target] if key in read)

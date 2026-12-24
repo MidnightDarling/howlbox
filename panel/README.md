@@ -224,7 +224,7 @@ The ring of an agent at work, measured in the same way on 2026-12-23 but over 6 
 - `scripts/strings.js`: every word the panel says, in each language.
 - `scripts/data/mock.js`: the made-up data, in the shape of the real data.
 - `app-marks/`: the small mark of each app, one PNG each, used as a mask, so what counts is its shape on a transparent ground. They belong to their makers and are here only to name the apps; [CONTRIBUTING.md](../CONTRIBUTING.md#product-rules) says what they may and may not be used for.
-- `marks/`: yours, and not in the repository. A PNG you put there under the name ours has (`claude.png`, `gpt.png`, `ag.png`, `hermes-girl.png`, `grok.png`, `muse.png`, `duet.png`) takes the place of ours for that app (`scripts/own-marks.js`). Git passes over the folder, so no upgrade writes over what you put there.
+- `marks/`: yours, and not in the repository. A PNG you put there under the name ours has (`claude.png`, `gpt.png`, `ag.png`, `hermes-girl.png`, `grok.png`, `muse.png`) takes the place of ours for that app (`scripts/own-marks.js`). Git passes over the folder, so no upgrade writes over what you put there.
 - `fonts/`: Workbench, Inter and JetBrains Mono as variable fonts, each under the SIL Open Font License (`OFL-*.txt`), from [the Google Fonts repository](https://github.com/google/fonts).
 
 ## Tests

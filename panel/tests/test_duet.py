@@ -46,6 +46,30 @@ class Channels(Folder):
         self.assertEqual([(reply["thread"], reply["at"], reply["news"], reply["channel"]) for reply in shown],
                          [("chan_plan", now, True, LOOKS["chan_plan"]), ("chan_gone", now - 9, True, {"project": True})])
 
+    def test_news_that_is_read_takes_the_earlier_news_of_its_project_with_it(self):
+        now = time.time()
+        for at in range(3):
+            self.note(f"{duet.NEWS}chan_plan:{at}", "chan_plan", now - 100 + at)
+        self.note(f"{duet.NEWS}chan_other:1", "chan_other", now - 200)
+        self.note("d:cmsg_a", "chan_plan", now - 300)
+        subject = self.duet()
+        subject.read(f"{duet.NEWS}chan_plan:1")
+        store = subject.store()
+        self.addCleanup(store.c.close)
+        self.assertEqual({note.key: note.unread for note in store.items(DUET)},
+                         {f"{duet.NEWS}chan_plan:0": 0, f"{duet.NEWS}chan_plan:1": 0, f"{duet.NEWS}chan_plan:2": 1, f"{duet.NEWS}chan_other:1": 1, "d:cmsg_a": 1})
+
+    def test_it_cannot_be_connected_in_setup_where_its_app_is_not(self):
+        for there in (False, True):
+            with self.subTest(there=there), patch.object(duet, "here", return_value=there):
+                subject = self.service(visible=["Claude Code"])
+                subject.save({"hidden": {"duet": False}})
+                self.assertEqual("Claude Duet" in subject.prefs()["visible"], there)
+        with patch.object(duet, "here", return_value=False):
+            subject = self.service(visible=["Claude Duet"])
+            subject.save({"volume": 30})
+            self.assertIn("Claude Duet", subject.prefs()["visible"], "one that is connected stays so until the user ends it")
+
     def test_replies_of_the_other_apps_carry_nothing_of_it(self):
         self.note("c:a", "local_x", time.time(), app=service.IDS.index("claude"))
         [reply] = self.duet(visible=["Claude Code"]).snapshot()["replies"]

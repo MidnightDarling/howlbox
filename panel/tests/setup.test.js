@@ -144,7 +144,7 @@ test('Claude has one line in setup, with a check for each of its apps and one so
 test('Duet cannot be switched on where its app is not, but one that is on can be switched off', (t) => {
   const apps = FAMILY.map((app) => (app.id === 'duet' ? { ...app, missing: true } : app));
   const { root, store } = setup(t, { apps, settings: { hidden: { claude: false, duet: true } } });
-  assert.deepEqual(boxes(root)[1], [text.showApp('Claude Duet'), 'false', true]);
+  assert.deepEqual(boxes(root)[1], [`${text.showApp('Claude Duet')}, ${text.needsApp}`, 'false', true]);
   root.querySelectorAll('.ck')[1].click();
   assert.equal(store.get().settings.hidden.duet, true);
   assert.ok(root.querySelectorAll('small').some((node) => node.textContent === text.needsApp && !node.hidden));

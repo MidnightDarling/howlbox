@@ -19,7 +19,7 @@ function place(id, sign, store) {
     check.classList.toggle('on', shown);
     flag(check, 'aria-checked', shown);
     flag(check, 'aria-disabled', away);
-    mark(check, 'aria-label', text.showApp(app.name));
+    mark(check, 'aria-label', away ? `${text.showApp(app.name)}, ${text.needsApp}` : text.showApp(app.name));
     node.classList.toggle('away', away);
     say(name, app.label ?? app.name);
     say(note, away ? text.needsApp : '');

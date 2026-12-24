@@ -38,7 +38,7 @@ from vendor_tool import SignedOut  # noqa: E402
 from panel_links import address, jump  # noqa: E402,F401
 from panel_asking import Asked, LastAnswer  # noqa: E402
 from panel_shapes import bot_looks, fresher, reply, usage_entry  # noqa: E402
-from panel_duet import newest_news  # noqa: E402
+from panel_duet import EARLIER_NEWS, newest_news  # noqa: E402
 from panel_handed import HANDED, NEWEST, SAID  # noqa: E402
 from panel_hermes import Faces  # noqa: E402
 from panel_muse import OWN, Portrait  # noqa: E402
@@ -317,6 +317,9 @@ class Service(Steps, Kept):
         """Mark one reply read."""
         with closing(self.store().c) as connection, connection:
             connection.execute("update notes set unread=0 where k=?", (_key(key),))
+            if key.startswith(duet.NEWS):
+                # The page has the newest news of a Project alone, so that is read for all before it.
+                connection.execute(EARLIER_NEWS, {"key": key, "news": duet.NEWS})
         return True
 
     def reading(self, key):

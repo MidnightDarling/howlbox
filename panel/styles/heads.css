@@ -70,9 +70,10 @@
    its color. Both of his eyes stay free. */
 .duo {
   position: relative;
+  top: -2.5px;
+  left: -2.5px;
   flex: none;
   display: block;
-  transform: translate(-2.5px, -2.5px);
 }
 
 .chan {

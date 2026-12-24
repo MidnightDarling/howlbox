@@ -86,7 +86,7 @@ function leaveOf(app, usage, { text, connect, disconnect }) {
  * inside `within`, the part of the page the list stands in; `hide()` puts it away, and the focus it held goes
  * back to `from`, the name it was opened from. `held` is the app whose switch the focus goes to instead of the key.
  */
-export function mountLeave(root, within, { text, connect, disconnect, allow, place }) {
+export function mountLeave(root, within, { text, connect, disconnect, allow, place, trying }) {
   const name = el('p', { class: 'leave-name' });
   const body = el('div', { class: 'leave-lines' });
   const foot = el('div', { class: 'leave-foot' });
@@ -98,7 +98,7 @@ export function mountLeave(root, within, { text, connect, disconnect, allow, pla
       const usage = usageLines(app, text, allow, (id, kept) => { if (open?.id === id) open.settle(kept); });
       // Beside the name, and never below the plate's lower edge: a tall sheet reaches up over the poem.
       const moved = () => root.style.setProperty('--top', `${Math.min(y - ABOVE, within.clientHeight - root.offsetHeight)}px`);
-      const acts = { text, connect, disconnect, place, moved };
+      const acts = { text, connect, disconnect, place, moved, trying };
       const { rows, key, settle, begin } = app.places ? familyLeave(app, usage, CHECK, acts) : leaveOf(app, usage, acts);
       open = { id: app.id, settle };
       say(name, app.label);

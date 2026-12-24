@@ -44,9 +44,14 @@ def kin(name):
     return tuple(other for other in shown_here() if WITHIN.get(other, other) == home)
 
 
+def absent():
+    """The apps that are shown where they are not, and then cannot be connected."""
+    return set() if duet.here() else {"duet"}
+
+
 def listed():
     """Those apps as the page is told of them: each with its name, and which of them stand under one."""
-    missing = {"duet"} - ({"duet"} if duet.here() else set())
+    missing = absent()
     return [{"id": name, "name": feeds.NAMES[IDS.index(name)], **({"within": WITHIN[name], "label": LABEL[name]} if name in WITHIN else {}),
              **({"family": FAMILY[name]} if name in FAMILY else {}), **({"missing": True} if name in missing else {})} for name in shown_here()]
 
@@ -184,6 +189,9 @@ def merged(prefs, settings):
         now["tones"] = _tones(now["tones"], tones)
     if isinstance(hidden, dict):
         now["hidden"] = {name: hidden[name] if isinstance(hidden.get(name), bool) else off for name, off in now["hidden"].items()}
+        # One that is not here can be disconnected, and not connected.
+        was = page_settings(prefs)["hidden"]
+        now["hidden"].update((name, True) for name in absent() if was[name])
     visible = [feeds.NAMES[at] for at, name in enumerate(IDS) if not now["hidden"][name]]
     # Leave to ask a vendor ends when its app is disconnected: connecting the app again asks the user again.
     asking = [name for name, on in zip(feeds.NAMES, allowed(prefs)) if on and name in visible]

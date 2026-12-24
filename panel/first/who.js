@@ -188,10 +188,8 @@ export function mountWho(root, given, { text, host, changed, lit, chose, still }
   const acts = deciding({ host, set, choose, struck, get: (id) => apps[at(id)], refused: (id, held) => choose(home(id), held ? id : null) });
   return {
     ...acts,
-    connect: (id, asking) => {
-      tried = [...tried.filter((other) => other !== id), id];
-      return acts.connect(id, asking);
-    },
+    /** Which apps under one name are asked to be connected now: these alone are chosen if their leave comes back. */
+    trying: (ids) => { tried = ids; },
     /** The names are said, one after another. */
     arrive: () => named().forEach((app, index) => setTimeout(() => speak(keys.get(app.id), app.label, still), still ? 0 : FIRST + index * BETWEEN)),
     any: () => anyConnected(apps),
