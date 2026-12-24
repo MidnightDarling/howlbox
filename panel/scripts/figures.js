@@ -1,4 +1,4 @@
-// The small figure that stands for each app beside a reply: Clawd for Claude,
+// The small figure that stands for each app beside a reply: Clawd for Claude, Jolly for Muse,
 // the four-point star for Antigravity, the head or photo of the bot that spoke for Grok, the face the user gave their Muse, the face of
 // the agent that spoke for Hermes, and the app's own mark for the rest.
 
@@ -16,8 +16,22 @@ const CLAWD = `
   <rect class="ce" x="8" y="1" width="1" height="1"/>
 </svg>`;
 
+// Jolly, whom every Muse is until its user gives it another look. Our own drawing: a coat of plush with a face looking out.
+const JOLLY = `
+<svg class="jolly" width="18" height="18" viewBox="0 0 24 24">
+  <path class="jb" d="M12 .8C6.4.8 3.9 4.8 3.6 9.8 3.4 13.6.9 15.8.9 20c0 2.4 1.5 3.2 3.6 3.2h15c2.1 0 3.6-.8 3.6-3.2 0-4.2-2.5-6.4-2.7-10.2C20.1 4.8 17.6.8 12 .8z"/>
+  <path class="ja" d="M5.3 15.4c-.9 1.7-1.3 3.5-1.2 5.6M18.7 15.4c.9 1.7 1.3 3.5 1.2 5.6"/>
+  <rect class="jf" x="5.4" y="3.9" width="13.2" height="9.2" rx="4.6"/>
+  <ellipse class="jc" cx="7.7" cy="10.2" rx="1.5" ry="1"/>
+  <ellipse class="jc" cx="16.3" cy="10.2" rx="1.5" ry="1"/>
+  <circle class="je" cx="8.8" cy="8.1" r="1.15"/>
+  <circle class="je" cx="15.2" cy="8.1" r="1.15"/>
+  <path class="js" d="M10.5 9.9q1.5 1.35 3 0"/>
+</svg>`;
+
 const OWN = {
   claude: () => picture(CLAWD),
+  muse: () => picture(JOLLY),
   ag: () => el('span', { class: 'gem' }, el('i', { class: 'gw' }, el('b')), el('i', { class: 'gm' }, el('b')), el('b', { class: 'gs' })),
 };
 

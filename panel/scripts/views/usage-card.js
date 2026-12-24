@@ -134,12 +134,16 @@ export function cardFace(appId, env, instrument) {
 /** Whether the vendor's tool cannot answer until the user has done something about it. */
 const helpless = (card) => card.signedOut === true || card.tooOld === true;
 
+/** Whether what the user has to do is to sign in, in a window that the switch opens. For the others it takes a command in a terminal. */
+const signsInHere = (card, text) => card.signedOut === true && !text.signIn[card.app.id];
+
 /** What the switch for asking does, in full: through which tool, and whose usage. Hermes has none of its own; it is asked for that of a plan it runs on. */
 const askWords = ({ app }, text) => text.askOnlineOf(text.plans?.[app.id] ?? app.name, text.tools?.[app.id]);
 
 /** What a card says of the vendor's tool in the place of its switch, or beside it: what the user has to do for it, that an answer is awaited, or that it can be asked. */
 function toolWords(card, text) {
   const tool = text.tools?.[card.app.id];
+  if (signsInHere(card, text)) return text.signInHere(card.app.name);
   if (card.signedOut) return text.signedOut(tool, text.signIn[card.app.id]);
   if (card.tooOld) return text.tooOld(tool, text.update[card.app.id]);
   if (card.waits) return text.waitsFor(tool);
@@ -156,7 +160,7 @@ export function askLine(appId, env) {
   const node = el('div', { class: 'uask uask-live' }, words, flip);
   const update = (card, text) => {
     node.hidden = !card.canAsk && !card.waits && !helpless(card);
-    flip.hidden = !card.canAsk;
+    flip.hidden = !card.canAsk && !signsInHere(card, text);
     say(words, toolWords(card, text));
     mark(flip, 'aria-label', askWords(card, text));
   };
@@ -220,7 +224,7 @@ export function askCard(appId, env) {
   const flip = el('button', { type: 'button', class: 'usw', role: 'switch', 'aria-checked': 'false', on: { click: () => env.allow(appId) } }, el('i'));
   const node = el('div', { class: 'uask' }, el('span', { class: 'gslot' }, face.node), words, flip);
   const update = (card, text) => {
-    flip.hidden = card.waits === true || helpless(card);
+    flip.hidden = !signsInHere(card, text) && (card.waits === true || helpless(card));
     say(words, toolWords(card, text));
     mark(flip, 'aria-label', askWords(card, text));
   };

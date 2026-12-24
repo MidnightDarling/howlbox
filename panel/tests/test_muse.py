@@ -132,7 +132,7 @@ class InThePanel(Folder):
                 self.assertEqual("muse" in [app["id"] for app in self.service().snapshot()["apps"]], there)
                 self.assertEqual("muse" in [app["id"] for app in panel_first.offered({}, [True] * len(service.IDS))], there)
 
-    def test_it_has_no_usage_and_asks_nobody(self):
+    def test_its_records_here_hold_no_usage(self):
         subject = self.muse(lambda: None)
         self.assertIsNone(subject.usage_route("muse"))
         self.assertNotIn("muse", subject.snapshot()["usage"])

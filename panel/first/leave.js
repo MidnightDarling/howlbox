@@ -58,7 +58,7 @@ function lines(app, text, allow, answered) {
       // The sheet was put away and opened again meanwhile: the line that stands there now shows what was kept.
       if (!check.isConnected) answered(app.id, kept);
     };
-    // Hermes has no usage of its own. Its line says whose is asked for.
+    // Hermes has no usage of its own. Its line says whose is asked for; that of Muse, that the user signs in for it.
     const asks = text.usagePlans[app.id] ?? { line: text.usageAsks, tip: text.usageAsksTip };
     const row = line(asks.line, asks.tip, state.on, flip);
     const check = row.querySelector('.ck');
