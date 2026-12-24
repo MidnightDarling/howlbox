@@ -49,7 +49,7 @@ def reply(note, bots=None, portrait=None):
     if note.app == MUSE and portrait:
         bot = {"id": IDS[MUSE], "face": OWN}
     return {"id": note.key, "app": IDS[note.app], "thread": note.target or None,
-            "title": note.title, "body": note.body, "full": note.body, "steps": [],
+            "title": note.title, "body": note.body, "full": note.body,
             "at": note.at, "unread": bool(note.unread), "agent": hermes_agent(note), "bot": bot,
             # A question is not a finished reply: the agent is waiting for the user to choose.
             "question": note.key.startswith(QUESTION)}

@@ -13,6 +13,7 @@ Ein Ort, um sie zu sehen, nie eine Kiste, um sie festzuhalten.</p>
 </p>
 
 <p align="center">
+  <a href="https://howlbox.vercel.app/?lang=de"><strong>Website</strong></a> ·
   <a href="#installation"><strong>Installation</strong></a> ·
   <a href="#dokumentation">Dokumentation</a> ·
   <a href="docs/gallery.de.md">Die Galerie</a> ·
@@ -46,7 +47,8 @@ Howlbox ist aus [Mings Agent Inbox](#mit-ming-fing-es-an) entstanden und überni
 
 ## Wofür es steht (und was du bekommst)
 
-- **Exakt 220 Zeichen vom Gesagten, null Spionage im Entwurf.** Behält von jeder fertigen Antwort genau die ersten 220 Zeichen — genug, um den Tonfall zu erkennen, einen Satz zu wenig, um dein Gespräch aus seinem angestammten Haus zu schleppen —, rührt verborgene Gedankengänge nicht an und zeigt auch offene Auswahlfragen von **GPT**. Ein Klick klappt den Anfang auf; **Unterhaltung öffnen** bringt App oder Gesprächsfaden nach vorn.
+- **Exakt 220 Zeichen vom Gesagten, null Spionage im Entwurf.** Behält von jeder fertigen Antwort genau die ersten 220 Zeichen — genug, um den Tonfall zu erkennen, einen Satz zu wenig, um dein Gespräch aus seinem angestammten Haus zu schleppen —, zeigt nie verborgene Gedankengänge, wohl aber offene Auswahlfragen von **GPT**. Ein Klick klappt den Anfang auf; **Unterhaltung öffnen** bringt App oder Gesprächsfaden nach vorn.
+- **Du siehst, was sie tun, und nie, was sie ungesagt ließen.** Bei **Claude** siehst du auch den Weg zu einer Antwort: was es gelesen, geändert und ausgeführt hat und wo es gerade ist, als Licht auf einer Linie. Was es denkt und entwirft, wird nie gezeigt.
 - **Reine Mathematik fürs Ohr, und jedem seinen eigenen Kopf.** Keine Audiodateien: In reinem Python rechnet Howlbox sieben Klänge aus Sinuswellen — Holzblock für **GPT**, Tropfen für **Antigravity**, gezupfte Saiten für **Claude**, Flöte für **Hermes**, Impuls für **Grok**, Glasspiel für **Muse**, dazu Trommel oder **Stumm**, pro App wählbar mit einem Regler für die Lautstärke. Jeder **Grok**-Bot trägt seinen eigenen kleinen Kopf oder sein Foto, jedes **Hermes**-Profil spricht unter eigenem Namen und Gesicht, und dein **Muse** unter denen, die du ihm gegeben hast.
 - **Gelesen heißt gelesen — geraten wird nicht.** Maßgeblich ist der Lesevermerk der jeweiligen App (bei Claude auch eine Antwortzeile von dir oder auf dem Mac der Mauszeiger im Eingabefeld — ein bloß offenes Fenster beweist nichts, und Bildschirm-Überwachungsrechte verlangt Howlbox nie); Ungewisses bleibt ungelesen. Alle Apps zusammen zeigen 24 Stunden; in „Setup“ reicht der Blick für eine einzelne App 1, 3, 7 oder 30 Tage zurück — oder durch alles —, während Ungelesenes unabhängig vom Alter sichtbar bleibt.
 - **Ebbe im Kontingent sehen, bevor der Satz um zwei Uhr nachts abreißt.** Zeigt Zeitfenster, Einzelmodell-Wochenlimits, Ausgabenlimits und Rücksetzzeiten für **Claude**, **GPT**, **Antigravity**, **Grok** und (mit kleinem Plugin) den Kimi-Plan hinter **Hermes**, samt Frühwarnung vor dem Trockenlaufen. Aufgeklappt stapeln die Karten (außer Grok) die lokalen Token der letzten sieben Tage zu Punktsäulen, schlüsseln sie bei Antigravity und Hermes nach Modellen auf und trennen bei Antigravity Unterhaltungen, Subagenten und Komprimierung ([`docs/usage.de.md`](docs/usage.de.md)).
@@ -72,7 +74,15 @@ Howlbox ist aus [Mings Agent Inbox](#mit-ming-fing-es-an) entstanden und überni
 
 Das neue Panel, ganz in Schwarz, als eigene App: `Howlbox.app` in einem Disk-Image, das du öffnest, um die App auf „Programme“ zu ziehen. Die App bringt alles mit, was sie braucht; auf dem Mac, auf dem sie läuft, muss kein Python installiert sein. Getestet unter macOS 26 auf Apple Silicon.
 
-Lade [Howlbox-2.0.0-arm64.dmg](https://github.com/MidnightDarling/howlbox/releases/download/v2.0.0/Howlbox-2.0.0-arm64.dmg) für einen Mac mit Apple Silicon herunter, dazu seine [Prüfsummendatei](https://github.com/MidnightDarling/howlbox/releases/download/v2.0.0/Howlbox-2.0.0-arm64.dmg.sha256). Prüf den Download, bevor du ihn öffnest. Wechsle im Terminal in den Ordner, in dem beide Dateien liegen, hier „Downloads“, und prüf ihn dort:
+**Überlass es deinem Agenten.** Schick das hier an Claude Code, Codex, Antigravity, Grok Build, Hermes oder einen anderen Agenten, der auf deinem Mac Befehle ausführen kann:
+
+```text
+Installiere Howlbox für mich. Folge https://github.com/MidnightDarling/howlbox/tree/main/plugins/howlbox-guide und führ mich Schritt für Schritt hindurch.
+```
+
+Er fragt dich zuerst, lädt dann die App, vergleicht sie mit ihrer Prüfsumme, legt sie an ihren Platz und öffnet sie. Welche Apps Howlbox lesen darf, entscheidest weiterhin du. Apple hat Howlbox nicht geprüft: Eine Kopie, die dein Browser gespeichert hat, hält macOS auf, eine so geladene nicht.
+
+**Oder mach es selbst.** Lade [Howlbox-2.0.0-arm64.dmg](https://github.com/MidnightDarling/howlbox/releases/download/v2.0.0/Howlbox-2.0.0-arm64.dmg) für einen Mac mit Apple Silicon herunter, dazu seine [Prüfsummendatei](https://github.com/MidnightDarling/howlbox/releases/download/v2.0.0/Howlbox-2.0.0-arm64.dmg.sha256). Prüf den Download, bevor du ihn öffnest. Wechsle im Terminal in den Ordner, in dem beide Dateien liegen, hier „Downloads“, und prüf ihn dort:
 
 ```bash
 cd ~/Downloads
@@ -106,7 +116,7 @@ Danach liegen in `dist/` die `Howlbox.app` und ein Disk-Image, das nach der Vers
 Wenn du dich erst umsehen möchtest, öffne die App mit erfundenen Daten. Deine eigenen werden dabei nicht gelesen:
 
 ```bash
-open /Applications/Howlbox.app --args --mock
+open /Applications/Howlbox.app --args --mock --language=de
 ```
 
 Es ist noch jung. Ein Symbol in der Menüleiste fehlt noch, daher beendet das Weglegen des Panels derzeit das Programm. Wie das Panel aus dem Quelltext läuft und welche Optionen es hat, steht in den [Notizen zum neuen Panel](panel/README.md).
@@ -151,8 +161,9 @@ Es hängt auch in der Galerie, am Ende des Gangs, darunter eure beiden Namen und
 - [Abo-Nutzung](docs/usage.de.md)
 - [Datenschutz](PRIVACY.md) und [Mitwirken](CONTRIBUTING.md) (Englisch)
 - [Notizen zum Panel](panel/README.md) (Englisch): Optionen, Dateien und Tests
+- [`howlbox-guide`](plugins/howlbox-guide/README.md) (Englisch): der Skill, mit dem ein Agent Howlbox für dich installiert
 - [`howl`](plugins/howl/README.md) (Englisch): das Atelier-Plugin (`/howl`), das einen Agenten zu einem Werk aus Zeichen einlädt
-- [`kimi-coding-usage`](plugins/kimi-coding-usage/README.md) (Englisch): ein kleines Plugin für Hermes, mit dem Howlbox zeigen kann, wie viel von einem Kimi-Coding-Plan verbraucht ist
+- [`kimi-coding-usage`](integrations/hermes/kimi-coding-usage/README.md) (Englisch): ein kleines Plugin für Hermes, mit dem Howlbox zeigen kann, wie viel von einem Kimi-Coding-Plan verbraucht ist
 
 ## Mit Ming fing es an
 
