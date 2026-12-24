@@ -11,7 +11,7 @@ export const TEXTS = {
     repliesTip: '只在这台电脑上读。不上传，也不碰它的登录信息。',
     usageHere: '读它记在这台电脑上的用量',
     usageHereTip: '同样只读本机的记录，不联网。',
-    read: { claude: { replies: '读它留在这台电脑上的回复和步骤' }, grok: { replies: '读 Grok Bot 留在这台电脑上的回复', usageHere: '读 Grok Bot 记在这台电脑上的用量' }, muse: { replies: '读 Muse 主聊天留在这台电脑上的回复，以及名字和头像' } },
+    read: { claude: { replies: '读它留在这台电脑上的回复和步骤' }, grok: { replies: '读 Grok Bot 留在这台电脑上的回复', usageHere: '读 Grok Bot 记在这台电脑上的用量' }, muse: { replies: '读取 Muse 的主聊天、名字和头像' } },
     usageAsks: '向它厂商自己的工具询问用量',
     usageAsksTip: '这一项会联网：由厂商自己的工具去问，面板每次启动、收到新回复、你来看用量页或点刷新时问一次，平时大约每五分钟一次。不打开就不问；断开应用时一起收回。',
     usagePlans: {
@@ -21,7 +21,7 @@ export const TEXTS = {
       },
       muse: {
         line: '显示 Muse 的用量',
-        tip: '联网查询。在 muse.ai 登录一次，之后自动更新。断开 Muse 时，登录一并删除。',
+        tip: '联网，需登录 muse.ai',
       },
     },
     connect: '连接',
@@ -37,7 +37,7 @@ export const TEXTS = {
     repliesTip: 'Read on this computer only. Nothing is sent anywhere, and its login is not touched.',
     usageHere: 'Read the usage it records on this computer',
     usageHereTip: 'Also read from this computer only, without the network.',
-    read: { claude: { replies: 'Read the replies and steps it leaves on this computer' }, grok: { replies: 'Read the replies Grok Bot leaves on this computer', usageHere: 'Read the usage Grok Bot records on this computer' }, muse: { replies: 'Read the replies of Muse\'s main chat on this computer, and its name and picture' } },
+    read: { claude: { replies: 'Read the replies and steps it leaves on this computer' }, grok: { replies: 'Read the replies Grok Bot leaves on this computer', usageHere: 'Read the usage Grok Bot records on this computer' }, muse: { replies: 'Read Muse\'s main chat, name and picture' } },
     usageAsks: 'Ask its vendor\'s own tool for the usage',
     usageAsksTip: 'This line uses the network: the vendor\'s own tool asks when the panel starts, after a new reply, when you look at the usage view or refresh it, and otherwise about every five minutes. Left off, nothing is asked; disconnecting the app takes it back.',
     usagePlans: {
@@ -46,8 +46,8 @@ export const TEXTS = {
         tip: 'This line uses the network: hermes asks Kimi, with the key it keeps for itself. The figures are those of the whole plan, so they include whoever shares it with you. It asks when the panel starts, after a new reply, when you look at the usage view or refresh it, and otherwise about every five minutes. Left off, nothing is asked; disconnecting the app takes it back.',
       },
       muse: {
-        line: 'Show the usage of Muse',
-        tip: 'Uses the network. Sign in at muse.ai once, and it keeps itself up to date. Disconnecting Muse deletes the sign-in.',
+        line: 'Show Muse usage',
+        tip: 'Online, requires a muse.ai sign-in',
       },
     },
     connect: 'Connect',
@@ -63,7 +63,7 @@ export const TEXTS = {
     repliesTip: 'Nur auf diesem Computer gelesen. Nichts wird versendet, die Anmeldung bleibt unberührt.',
     usageHere: 'Die Nutzung lesen, die es auf diesem Computer festhält',
     usageHereTip: 'Ebenfalls nur von diesem Computer gelesen, ohne Netzwerk.',
-    read: { claude: { replies: 'Die Antworten und Schritte lesen, die es auf diesem Computer hinterlässt' }, grok: { replies: 'Die Antworten lesen, die Grok Bot auf diesem Computer hinterlässt', usageHere: 'Die Nutzung lesen, die Grok Bot auf diesem Computer festhält' }, muse: { replies: 'Die Antworten aus dem Hauptchat von Muse auf diesem Computer lesen, dazu Namen und Bild' } },
+    read: { claude: { replies: 'Die Antworten und Schritte lesen, die es auf diesem Computer hinterlässt' }, grok: { replies: 'Die Antworten lesen, die Grok Bot auf diesem Computer hinterlässt', usageHere: 'Die Nutzung lesen, die Grok Bot auf diesem Computer festhält' }, muse: { replies: 'Hauptchat, Namen und Bild von Muse lesen' } },
     usageAsks: 'Das eigene Werkzeug des Anbieters nach der Nutzung fragen',
     usageAsksTip: 'Diese Zeile nutzt das Netzwerk: Das Werkzeug des Anbieters fragt beim Start des Panels, nach einer neuen Antwort, wenn du die Nutzungsansicht ansiehst oder aktualisierst, und sonst etwa alle fünf Minuten. Ausgeschaltet wird nichts gefragt; mit dem Trennen der App endet es.',
     usagePlans: {
@@ -72,8 +72,8 @@ export const TEXTS = {
         tip: 'Diese Zeile nutzt das Netzwerk: hermes fragt Kimi, mit dem Schlüssel, den es selbst aufbewahrt. Die Werte gelten für den ganzen Plan, also auch für alle, die ihn mit dir teilen. Gefragt wird beim Start des Panels, nach einer neuen Antwort, wenn du die Nutzungsansicht ansiehst oder aktualisierst, und sonst etwa alle fünf Minuten. Ausgeschaltet wird nichts gefragt; mit dem Trennen der App endet es.',
       },
       muse: {
-        line: 'Die Nutzung von Muse anzeigen',
-        tip: 'Nutzt das Netzwerk. Einmal bei muse.ai anmelden, danach aktualisiert es sich selbst. Beim Trennen von Muse wird die Anmeldung gelöscht.',
+        line: 'Muse-Nutzung anzeigen',
+        tip: 'Online, erfordert Anmeldung bei muse.ai',
       },
     },
     connect: 'Verbinden',
