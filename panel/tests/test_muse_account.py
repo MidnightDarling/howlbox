@@ -72,14 +72,15 @@ class Asking(unittest.TestCase):
         self.account.ask()
         self.assertIsNone(self.account._known)
 
-    def test_when_the_window_is_gone_the_week_is_asked_for_on_another_thread(self):
+    def test_when_the_window_is_gone_what_it_learned_is_told_on_another_thread(self):
         self.account.follow(True)
-        for answer in (TOLD, None):
-            came, where = threading.Event(), []
-            self.account.sign_in("Sign in", lambda: where.append(threading.current_thread()) or came.set())
+        for answer, used in ((TOLD, [4.0]), (None, None), ({**TOLD, "used": "odd"}, None)):
+            came, heard = threading.Event(), []
+            self.account.sign_in("Sign in", lambda told: heard.extend((told, threading.current_thread())) or came.set())
             self.site.sign_in.call_args.args[1](answer)
             self.assertTrue(came.wait(5))
-            self.assertIsNot(where[0], threading.current_thread())
+            self.assertEqual(None if heard[0] is None else [window.used for window in heard[0]], used)
+            self.assertIsNot(heard[1], threading.current_thread())
 
     def test_a_window_shut_because_the_leave_is_gone_asks_nobody(self):
         self.account.follow(True)
@@ -128,14 +129,33 @@ class Switch(Folder):
         self.muse.sign_in.assert_not_called()
 
     def test_switching_it_on_opens_the_window_and_the_sign_in_asks_at_once(self):
-        panel = self.panel([SignedOut(), account.windows({**TOLD, "resetsAt": time.time() + 86400}, time.time())])
+        panel = self.panel([SignedOut()])
         panel.allow("muse")
         (title, then), _ = self.muse.sign_in.call_args
         self.assertEqual(title, "Sign in to Muse")
         self.assertEqual(self.settled(panel), {"windows": [], "onRequest": True, "signedOut": True})
+        # The first question is only a moment old, and no other may follow it yet: the figure is the one the window learned.
+        then(account.windows({**TOLD, "resetsAt": time.time() + 86400}, time.time()))
+        entry = self.settled(panel)
+        self.assertEqual(([window["used"] for window in entry["windows"]], entry.get("signedOut")), ([4.0], None))
+        self.assertEqual(self.muse.ask.call_count, 1)
+
+    def test_a_window_that_was_shut_without_a_figure_has_it_asked_for(self):
+        panel = self.panel([SignedOut(), account.windows({**TOLD, "resetsAt": time.time() + 86400}, time.time())])
+        panel.allow("muse")
+        self.settled(panel)
         panel._asking[MUSE]._asked_at -= 60
-        then()
+        self.muse.sign_in.call_args.args[1](None)
         self.assertEqual([window["used"] for window in self.settled(panel)["windows"]], [4.0])
+
+    def test_a_figure_that_comes_after_the_leave_was_taken_back_is_not_taken_in(self):
+        panel = self.panel([SignedOut()])
+        panel.allow("muse")
+        self.settled(panel)
+        panel.save({"hidden": {"muse": True}})
+        self.muse.sign_in.call_args.args[1](account.windows({**TOLD, "resetsAt": time.time() + 86400}, time.time()))
+        self.assertEqual(panel._asking[MUSE]._answer, ())
+        self.assertFalse((self.folder / "muse-usage.json").exists())
 
     def test_while_the_window_is_open_the_card_says_so_and_the_switch_brings_it_to_the_front(self):
         panel = self.panel([()], usage_allowed=["Muse"])

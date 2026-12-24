@@ -130,7 +130,7 @@ class Service(Steps, Kept):
         self._days = _aside(DAYS, days, figures is None)
         self._ledgers = _aside(LEDGERS, ledgers, figures is None)
         accounts = {app: make(folder) for app, make in (ACCOUNTS if asking is None else {}).items()} if accounts is None else accounts
-        self._accounts = Accounts(accounts, self.refresh, lambda: page_settings(self.prefs())["language"])
+        self._accounts = Accounts(accounts, self._signed_in, lambda: page_settings(self.prefs())["language"])
         self._asking = {app: Asked(reader, failed=f"Usage of {feeds.NAMES[app]} could not be asked for: %s", check=self._may_ask, kept=LastAnswer(folder / TOLD.format(feeds.NAMES[app].lower()),
                                                                                 partial(self._while_allowed, app)))
                         for app, reader in ({**ASKING, **{app: account.ask for app, account in accounts.items()}} if asking is None else asking).items()}
@@ -273,6 +273,14 @@ class Service(Steps, Kept):
         here = app in self._figures or app in self._ledgers
         asks = app in self._asking and self._able(app)
         return "both" if here and asks else "here" if here else "asks" if asks else None
+
+    def _signed_in(self, app, windows):
+        """The window to sign in to an app's account is gone. What it learned is shown at once; else the vendor is asked."""
+        may = self._may_ask()
+        if app in may and windows is not None:
+            self._asking[app].take(windows, may[app])
+        elif app in may:
+            self._asking[app].refresh(may[app])
 
     def refresh(self, name):
         """Ask one allowed app's vendor for fresh usage figures ahead of schedule."""
