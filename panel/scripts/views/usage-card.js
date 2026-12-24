@@ -6,7 +6,7 @@ import { el, flag, mark, picture, replay, resize, say } from '../dom.js';
 import { figure } from '../figures.js';
 import { ALL } from '../model/inbox.js';
 import { withUi } from '../store.js';
-import { ledgerPlate, withSpread } from './ledger.js';
+import { ledgerPlate, spreadWord } from './ledger.js';
 
 const line = 'fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"';
 const CHEVRON = `<svg aria-hidden="true" class="chev2" width="12" height="12" viewBox="0 0 12 12"><path d="M2.5 4.5L6 8l3.5-3.5" stroke-width="1.5" ${line}/></svg>`;
@@ -140,19 +140,19 @@ const signsInHere = (card, text) => card.signingIn === true || (card.signedOut =
 /** What the switch for asking does, in full: through which tool, and whose usage. Hermes has none of its own; it is asked for that of a plan it runs on. */
 const askWords = ({ app }, text) => text.askOnlineOf(text.plans?.[app.id] ?? app.name, text.tools?.[app.id]);
 
-/** What a card says of the vendor's tool in the place of its switch, or beside it: what the user has to do for it, that an answer is awaited, or that it can be asked. */
+/** What a card says of the vendor's tool in the place of its switch, or beside it: what the user has to do for it, that there is no limit to show yet, or that it can be asked. */
 function toolWords(card, text) {
   const tool = text.tools?.[card.app.id];
   if (card.signingIn) return text.signingIn(card.app.name);
   if (signsInHere(card, text)) return text.signInHere(card.app.name);
-  if (card.signedOut) return text.signedOut(tool, text.signIn[card.app.id]);
-  if (card.tooOld) return text.tooOld(tool, text.update[card.app.id]);
-  if (card.waits) return text.waitsFor(tool);
+  if (card.signedOut) return text.signedOut(text.signIn[card.app.id]);
+  if (card.tooOld) return text.tooOld(text.update[card.app.id]);
+  if (card.waits) return text.noLimit;
   return text.plans?.[card.app.id] ? askWords(card, text) : text.askOnline(tool);
 }
 
 /**
- * The line that offers to ask the app's vendor as well: its switch is the permission. Given, it says so until there is
+ * The line that offers to ask the app's vendor as well: its switch is the permission. Given, it says that no limit is known until there is
  * an answer to show, and says what to do where the tool cannot answer without that.
  */
 export function askLine(appId, env) {
@@ -191,7 +191,7 @@ export function quotaCard(appId, env) {
     say(refresh.age, card.updated);
     say(daysName, text.lastDays);
     say(daysSum, card.days?.total ?? '');
-    mark(daysTitle, 'title', withSpread(text.lastDaysTip, card.ledger, text));
+    mark(daysTitle, 'title', spreadWord(card.ledger, text));
     mark(dayRow, 'aria-label', card.days?.aria ?? '');
     say(resetTitle, text.resets);
     drawWells(dayRow, resetList, card);
@@ -218,7 +218,7 @@ export function agentsCard(appId) {
   return { nodes: [node], update };
 }
 
-/** The inside of the card of an app that has nothing to show yet: one switch, which is the permission. Once it is given, the card says that an answer is awaited, or what the tool needs for one. */
+/** The inside of the card of an app that has nothing to show yet: one switch, which is the permission. Once it is given, the card says that there is no limit to show yet, or what the tool needs for one. */
 export function askCard(appId, env) {
   const face = figure(appId);
   face.light(false);

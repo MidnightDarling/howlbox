@@ -42,10 +42,10 @@ test('every on-off setting has its switch, and a press changes that setting alon
   }
 });
 
-test('only what nobody would guess is explained under the pointer: how long replies are kept, and that GitHub is asked', (t) => {
+test('only that GitHub is asked is said under the pointer', (t) => {
   const { root } = setup(t);
   const said = root.querySelectorAll('.tt').filter((tip) => !tip.hidden).map((tip) => tip.textContent);
-  assert.deepEqual(said, [text.recentTip, text.updatesTip]);
+  assert.deepEqual(said, [text.updatesTip]);
 });
 
 test('a switch the window has no use for yet is left out', (t) => {

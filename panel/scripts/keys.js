@@ -72,11 +72,11 @@ function mountThree(store, ready) {
     pin.key.classList.toggle('on', pinned);
     mark(pin.key, 'aria-label', text.pin);
     flag(pin.key, 'aria-pressed', pinned);
-    say(pin.tip, pinned ? text.pinOnTip : text.pinOffTip);
+    say(pin.tip, pinned ? text.pinOnTip : text.pin);
     compact.key.classList.toggle('on', small);
     mark(compact.key, 'aria-label', text.compact);
     flag(compact.key, 'aria-pressed', small);
-    say(compact.tip, small ? text.expandTip : text.compactTip);
+    say(compact.tip, small ? text.expandTip : text.compact);
     mark(away.key, 'aria-label', text.putAway);
     say(away.tip, text.putAwayTip);
   };

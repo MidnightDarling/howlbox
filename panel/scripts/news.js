@@ -44,7 +44,7 @@ function sheet(onSkip, onGo) {
     const title = `Howlbox ${text.isOut(version)}`;
     mark(node, 'aria-label', title);
     say(name, title);
-    say(words, failed ? text.notOpened : text.stillYours(ours));
+    say(words, failed ? text.notOpened : text.current(ours));
     say(skip, text.skipVersion);
     say(go, text.toDownload);
   };

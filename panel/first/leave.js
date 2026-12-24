@@ -9,14 +9,14 @@ const CHECK = '<svg aria-hidden="true" width="12" height="12" viewBox="0 0 14 14
 /** How far above the pressed name the sheet begins, in px. */
 const ABOVE = 16;
 
-/** One line: a check, what is read, and its explanation under the pointer. `flip` makes the check a switch. */
-function line(what, explained, on, flip) {
+/** One line: a check, what is read, and, where there is a `tip`, a few words under the pointer. `flip` makes the check a switch. */
+function line(what, tip, on, flip) {
   const check = flip
     ? el('button', { type: 'button', class: 'ck', role: 'switch', 'aria-label': what, on: { click: () => flip(check) } }, picture(CHECK))
     : el('span', { class: 'ck', 'aria-hidden': 'true' }, picture(CHECK));
   check.classList.toggle('on', on);
   if (flip) flag(check, 'aria-checked', on);
-  return el('div', { class: 'well line' }, el('span', { class: 'tip leave-what' }, check, el('span', { text: what }), el('span', { class: 'tt', text: explained })));
+  return el('div', { class: 'well line' }, el('span', { class: 'tip leave-what' }, check, el('span', { text: what }), ...(tip ? [el('span', { class: 'tt', text: tip })] : [])));
 }
 
 /** Show a check as its line stands: on or off, and no longer a switch once it is settled. */
@@ -37,8 +37,8 @@ function lines(app, text, allow, answered) {
   // What is read where the usual words do not say it: of Grok, the records of Grok Bot, and nothing said in a terminal; of
   // Claude, the steps on the way to a reply as well; of Muse, the main chat, which is all its app keeps here.
   const read = { ...text, ...text.read[app.id] };
-  const rows = [line(read.replies, text.repliesTip, true, null)];
-  if (app.usage === 'here' || app.usage === 'both') rows.push(line(read.usageHere, text.usageHereTip, true, null));
+  const rows = [line(read.replies, null, true, null)];
+  if (app.usage === 'here' || app.usage === 'both') rows.push(line(read.usageHere, null, true, null));
   if (app.usage === 'asks' || app.usage === 'both') {
     // On a connected app a press allows at once, and what was allowed stays shown as allowed: that leave ends
     // only when the app is disconnected. If the window could not keep it, the line is off again.
@@ -59,7 +59,7 @@ function lines(app, text, allow, answered) {
       if (!check.isConnected) answered(app.id, kept);
     };
     // Hermes has no usage of its own. Its line says whose is asked for; that of Muse, that the user signs in for it.
-    const asks = text.usagePlans[app.id] ?? { line: text.usageAsks, tip: text.usageAsksTip };
+    const asks = text.usagePlans[app.id] ?? { line: text.usageAsks };
     const row = line(asks.line, asks.tip, state.on, flip);
     const check = row.querySelector('.ck');
     paint(check, state);
