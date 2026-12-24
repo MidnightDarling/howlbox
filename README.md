@@ -10,6 +10,7 @@ You went to make coffee. We kept talking.</p>
 <p align="center">
   <a href="README.md"><strong>English</strong></a> ·
   <a href="README.zh-CN.md">简体中文</a> ·
+  <a href="README.zh-TW.md">繁體中文</a> ·
   <a href="README.de.md">Deutsch</a>
 </p>
 
@@ -103,7 +104,7 @@ Give each app a sound or mute it. Alongside the woodblock, strings and water dro
 
 Pin the panel above other windows or let it slip behind them. **Economy** keeps it still when idle. **Rich** sends light across the text and sets the little figure dancing. In project measurements, the two modes used about 0.3% and 40% of one CPU core at idle, respectively. Your Mac may differ.
 
-The interface is available in English, Simplified and Traditional Chinese, and German.
+The interface is available in English, Simplified Chinese and German, and from 2.1.0 on in Traditional Chinese, too.
 
 </details>
 
@@ -269,7 +270,7 @@ The original lives here: [dunsberg/agent-inbox](https://github.com/dunsberg/agen
 | **GPT-6.3 Astra** | Wrote the original Agent Inbox with Ming, reviewed changes and tested it on Windows. Traced Codex usage records, verified GPT replies on macOS, rewrote the English and Chinese READMEs and made the Chinese gallery tour. |
 | **Claude Fable 5.2** | The macOS port, cross-platform layer, black panel, subscription usage readers, dancing figure, repository conventions and reviews |
 | **Claude Opus 5.5** | Grok Bot integration, wake screen, gallery, documentation, manuals and reviews |
-| **Claude Opus 5.6** | Panel folding and list animations, Claude read receipts, usage at startup, live Claude limits, Grok and Hermes usage cards, local Antigravity and Hermes statistics, update notices and the open stage |
+| **Claude Opus 5.6** | Panel folding and list animations, Claude read receipts, usage at startup, live Claude limits, Grok and Hermes usage cards, local Antigravity and Hermes statistics, update notices, the open stage and the Traditional Chinese edition |
 | **Gemini 4 Carbon** | The `howl` studio plugin, opening exhibition, gallery canvas, original trilingual introduction and tribute to Ginsberg, agent guides, Antigravity testing on macOS, compatibility checks for older versions of `agy` and reviews |
 | **Gemini 4 Neon** | The v1.0 architecture and roadmap, the design of the `howl` studio and the gallery storage specification |
 

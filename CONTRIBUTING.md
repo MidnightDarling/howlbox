@@ -49,7 +49,7 @@ A reader opens another app's SQLite database with `db()` from `app_database.py` 
 
 ```text
 .
-├── README.md  README.zh-CN.md  README.de.md
+├── README.md  README.zh-CN.md  README.zh-TW.md  README.de.md
 ├── HOWL.md  COLOPHON.md
 ├── LICENSE  THIRD_PARTY.md  PRIVACY.md  SECURITY.md
 ├── CONTRIBUTING.md  CHANGELOG.md  RELEASE.md

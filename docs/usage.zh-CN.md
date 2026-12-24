@@ -1,6 +1,6 @@
 # 订阅用量
 
-[English](usage.md) · **[简体中文](usage.zh-CN.md)** · [Deutsch](usage.de.md) · [返回 README](../README.zh-CN.md)
+[English](usage.md) · **[简体中文](usage.zh-CN.md)** · [繁體中文](usage.zh-TW.md) · [Deutsch](usage.de.md) · [返回 README](../README.zh-CN.md)
 
 Howlbox 还能读取订阅用量。这些数字显示在[面板](../README.zh-CN.md#macos)的 **USAGE** 页中。
 
