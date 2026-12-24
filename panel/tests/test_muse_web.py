@@ -204,11 +204,16 @@ class SigningIn(Windowed):
         self.windows[0].setSubtitle_.assert_called_with("")
 
     def test_the_user_can_shut_it_and_open_it_again(self):
+        self.assertFalse(self.site.signing())
         self.open()
-        self.open()
+        with patch.dict(sys.modules, AppKit=MagicMock()):
+            self.open()
         self.assertEqual(len(self.windows), 1, "one at a time")
+        self.windows[0].makeKeyAndOrderFront_.assert_called_once_with(None)
+        self.assertTrue(self.site.signing())
         self.keeper.done(self.windows[0])
         self.over.assert_called_once_with(None)
+        self.assertFalse(self.site.signing())
         self.open()
         self.assertEqual(len(self.windows), 2)
 

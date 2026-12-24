@@ -21,7 +21,7 @@ export const TEXTS = {
       },
       muse: {
         line: '显示 Muse 的用量',
-        tip: '这一项会联网：勾上后会打开 muse.ai，由你自己登录，之后面板去问这一周用了多少。登录只留在这个窗口里，Howlbox 不读它。面板每次启动、收到新回复、你来看用量页或点刷新时问一次，平时大约每五分钟一次。Muse 没有公开的接口，它的网页一改，用量可能会断一阵。不打开就不问；断开应用时一起收回，登录也一起删掉。',
+        tip: '联网查询。在 muse.ai 登录一次，之后自动更新。断开 Muse 时，登录一并删除。',
       },
     },
     connect: '连接',
@@ -47,7 +47,7 @@ export const TEXTS = {
       },
       muse: {
         line: 'Show the usage of Muse',
-        tip: 'This line uses the network: muse.ai opens, you sign in there yourself, and from then on the panel asks it how much of the week is used. The sign-in stays in that window, and Howlbox does not read it. It asks when the panel starts, after a new reply, when you look at the usage view or refresh it, and otherwise about every five minutes. Muse has no published way to ask, so a change of its page can interrupt this for a while. Left off, nothing is asked; disconnecting the app takes it back and deletes the sign-in.',
+        tip: 'Uses the network. Sign in at muse.ai once, and it keeps itself up to date. Disconnecting Muse deletes the sign-in.',
       },
     },
     connect: 'Connect',
@@ -73,7 +73,7 @@ export const TEXTS = {
       },
       muse: {
         line: 'Die Nutzung von Muse anzeigen',
-        tip: 'Diese Zeile nutzt das Netzwerk: muse.ai öffnet sich, du meldest dich dort selbst an, und danach fragt das Panel, wie viel von der Woche verbraucht ist. Die Anmeldung bleibt in diesem Fenster, Howlbox liest sie nicht. Gefragt wird beim Start des Panels, nach einer neuen Antwort, wenn du die Nutzungsansicht ansiehst oder aktualisierst, und sonst etwa alle fünf Minuten. Muse bietet dafür keine veröffentlichte Schnittstelle, eine Änderung seiner Seite kann das eine Weile unterbrechen. Ausgeschaltet wird nichts gefragt; mit dem Trennen der App endet es, und die Anmeldung wird gelöscht.',
+        tip: 'Nutzt das Netzwerk. Einmal bei muse.ai anmelden, danach aktualisiert es sich selbst. Beim Trennen von Muse wird die Anmeldung gelöscht.',
       },
     },
     connect: 'Verbinden',

@@ -170,8 +170,12 @@ test('for Muse the switch is what opens the window to sign in, on a card without
   const words = () => line().children.map((part) => part.textContent).join('');
   assert.equal(line().querySelector('.usw').hidden, false);
   assert.ok(words().includes('Muse') && !words().includes('undefined'));
+  const before = words();
+  give({ windows: [], onRequest: true, signedOut: true, signingIn: true }, true);
+  assert.deepEqual([line().querySelector('.usw').hidden, line().querySelector('.usw').getAttribute('aria-checked')], [false, 'true'], 'it is on while the window is open');
+  assert.notEqual(words(), before);
   give({ ...told(300), signedOut: true }, true);
-  assert.deepEqual([line().hidden, line().querySelector('.usw').hidden], [false, false]);
+  assert.deepEqual([line().hidden, line().querySelector('.usw').hidden, line().querySelector('.usw').getAttribute('aria-checked')], [false, false, 'false']);
   give(told(300), true);
   assert.equal(line().hidden, true);
 });

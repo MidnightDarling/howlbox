@@ -39,7 +39,7 @@ class Answer(unittest.TestCase):
 
 class Asking(unittest.TestCase):
     def setUp(self):
-        self.site = Mock(spec=["ask", "sign_in", "erase", "keep"])
+        self.site = Mock(spec=["ask", "sign_in", "erase", "keep", "signing"])
         self.account = account.Account(Path("/made/up"), self.site)
         self.enterContext(patch.object(account, "find", lambda: True))
 
@@ -109,7 +109,7 @@ class Offered(unittest.TestCase):
 
 class Switch(Folder):
     def panel(self, answers, **prefs):
-        self.muse = Mock(spec=["ask", "sign_in", "follow"], ask=Mock(side_effect=answers))
+        self.muse = Mock(spec=["ask", "sign_in", "follow", "signing"], ask=Mock(side_effect=answers), signing=Mock(return_value=False))
         (self.folder / "panel.json").write_text(json.dumps({"visible": ["Muse"], "language": "en", **prefs}), "utf8")
         return service.Service(self.folder, figures={}, roster=list, asking={MUSE: self.muse.ask}, tools={MUSE: lambda: True},
                                accounts={MUSE: self.muse}, portrait=lambda: None)
@@ -136,6 +136,18 @@ class Switch(Folder):
         panel._asking[MUSE]._asked_at -= 60
         then()
         self.assertEqual([window["used"] for window in self.settled(panel)["windows"]], [4.0])
+
+    def test_while_the_window_is_open_the_card_says_so_and_the_switch_brings_it_to_the_front(self):
+        panel = self.panel([()], usage_allowed=["Muse"])
+        self.settled(panel)
+        store = self.store(panel)
+        for opened, said in ((True, {"windows": [], "onRequest": True, "signingIn": True}), (False, {"windows": [], "onRequest": True})):
+            panel.scan(store, [lambda since: ()] * len(service.IDS), None, None)
+            self.muse.signing.return_value = opened
+            self.assertTrue(panel.scan(store, [lambda since: ()] * len(service.IDS), None, None), "the page is told")
+            self.assertEqual(panel.snapshot()["usage"]["muse"], said)
+            panel.allow("muse")
+        self.muse.sign_in.assert_called_once()
 
     def test_a_sign_in_that_has_run_out_is_renewed_with_the_same_switch(self):
         panel = self.panel([SignedOut()], usage_allowed=["Muse"])

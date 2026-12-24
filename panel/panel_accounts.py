@@ -22,6 +22,10 @@ class Accounts:
         if account:
             account.sign_in(SIGN_IN[self._language()], lambda: self._refresh(IDS[app]))
 
+    def signing(self):
+        """The apps whose window to sign in is open."""
+        return {app for app, account in self._made.items() if account.signing()}
+
     def follow(self, leave):
         """Tell each account whether there is leave to ask it, if that has changed.
 

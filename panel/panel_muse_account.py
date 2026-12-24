@@ -68,8 +68,12 @@ class Account:
         self._known = answer.get("id") if answer and self._leave else None
         return windows(answer, time.time())
 
+    def signing(self):
+        """Whether the user is at it: the window to sign in is open."""
+        return self._site.signing()
+
     def sign_in(self, title, then):
-        """Open the window to sign in, unless it is open. `then` is called when it is gone: somebody may have signed in."""
+        """Open the window to sign in, or bring the open one to the front. `then` is called when it is gone: somebody may have signed in."""
         def over(answer):
             if self._leave:
                 self._known = answer.get("id") if answer else None

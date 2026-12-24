@@ -226,7 +226,8 @@ class Service(Steps, Kept):
 
     def _helpless(self):
         """The apps whose vendor could not be asked the last time until the user does something, each with what the page is told of it."""
-        return {app: why for app, asking in self._asking.items() for kind, why in HELPLESS.items() if asking.failed_with(kind)}
+        failed = {app: why for app, asking in self._asking.items() for kind, why in HELPLESS.items() if asking.failed_with(kind)}
+        return {**failed, **dict.fromkeys(self._accounts.signing(), "signingIn")}
 
     def _may_ask(self):
         """The apps whose vendor may be asked by what the settings' file says now, each with the turn of its asking (`Asked`).
@@ -301,7 +302,7 @@ class Service(Steps, Kept):
                 raise ValueError("not an app that can be allowed now")
             return allowing(prefs, app)
         self.change(alter)
-        if self._asking[app].failed_with(SignedOut):
+        if self._asking[app].failed_with(SignedOut) or app in self._accounts.signing():
             self._accounts.sign_in(app)
         return True
 

@@ -132,10 +132,10 @@ export function cardFace(appId, env, instrument) {
 }
 
 /** Whether the vendor's tool cannot answer until the user has done something about it. */
-const helpless = (card) => card.signedOut === true || card.tooOld === true;
+const helpless = (card) => card.signedOut === true || card.signingIn === true || card.tooOld === true;
 
 /** Whether what the user has to do is to sign in, in a window that the switch opens. For the others it takes a command in a terminal. */
-const signsInHere = (card, text) => card.signedOut === true && !text.signIn[card.app.id];
+const signsInHere = (card, text) => card.signingIn === true || (card.signedOut === true && !text.signIn[card.app.id]);
 
 /** What the switch for asking does, in full: through which tool, and whose usage. Hermes has none of its own; it is asked for that of a plan it runs on. */
 const askWords = ({ app }, text) => text.askOnlineOf(text.plans?.[app.id] ?? app.name, text.tools?.[app.id]);
@@ -143,6 +143,7 @@ const askWords = ({ app }, text) => text.askOnlineOf(text.plans?.[app.id] ?? app
 /** What a card says of the vendor's tool in the place of its switch, or beside it: what the user has to do for it, that an answer is awaited, or that it can be asked. */
 function toolWords(card, text) {
   const tool = text.tools?.[card.app.id];
+  if (card.signingIn) return text.signingIn(card.app.name);
   if (signsInHere(card, text)) return text.signInHere(card.app.name);
   if (card.signedOut) return text.signedOut(tool, text.signIn[card.app.id]);
   if (card.tooOld) return text.tooOld(tool, text.update[card.app.id]);
@@ -162,6 +163,7 @@ export function askLine(appId, env) {
     node.hidden = !card.canAsk && !card.waits && !helpless(card);
     flip.hidden = !card.canAsk && !signsInHere(card, text);
     say(words, toolWords(card, text));
+    flag(flip, 'aria-checked', card.signingIn === true);
     mark(flip, 'aria-label', askWords(card, text));
   };
   return { node, update };
@@ -226,6 +228,7 @@ export function askCard(appId, env) {
   const update = (card, text) => {
     flip.hidden = !signsInHere(card, text) && (card.waits === true || helpless(card));
     say(words, toolWords(card, text));
+    flag(flip, 'aria-checked', card.signingIn === true);
     mark(flip, 'aria-label', askWords(card, text));
   };
   return { nodes: [node], update };

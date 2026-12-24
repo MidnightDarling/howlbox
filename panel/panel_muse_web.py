@@ -215,6 +215,14 @@ class SignIn:
         window.makeKeyAndOrderFront_(None)
         AppKit.NSApplication.sharedApplication().activateIgnoringOtherApps_(True)
 
+    def forward(self):
+        """Bring the window the user is to go on in to the front."""
+        import AppKit
+
+        if self._windows:
+            self._windows[-1][0].makeKeyAndOrderFront_(None)
+            AppKit.NSApplication.sharedApplication().activateIgnoringOtherApps_(True)
+
     def _asked(self, setup, action):
         """A page wants a window. A link the user pressed is for their browser; what else a page opens belongs to signing in."""
         import AppKit
@@ -299,6 +307,10 @@ class Site:
         self._leave = True
         self._turn += 1
 
+    def signing(self):
+        """Whether the window to sign in is open."""
+        return self._window is not None
+
     def ask(self, known):
         """Put the question and wait for its answer. Called on a thread of its own."""
         question = self._question = Question(self._store, known)
@@ -307,10 +319,12 @@ class Site:
         return question.wait()
 
     def sign_in(self, title, over):
-        """Open the window to sign in, unless it is open."""
+        """Open the window to sign in. One that is open comes to the front."""
         def begin():
-            if self._window or not self._leave:
+            if not self._leave:
                 return
+            if self._window:
+                return self._window.forward()
 
             def ended(answer):
                 self._window = None

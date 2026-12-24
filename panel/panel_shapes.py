@@ -106,7 +106,7 @@ def usage_entry(windows, on_request=False, askable=False, days=(), ledger=None, 
     model, for an app that records it on this computer; that is shown where no allowance is known, too. An app that has
     neither has the switch for asking its vendor and nothing else, or, once that is on (`on_request`), the word that an
     answer is awaited. `helpless` names why there will be none until the user does something about the tool that asks:
-    sign in to it (`signedOut`), or bring it up to date (`tooOld`).
+    sign in to it (`signedOut`), go on with that in the window that is open for it (`signingIn`), or bring it up to date (`tooOld`).
     """
     beside = {**({"askable": True} if askable else {}), **({helpless: True} if helpless else {})}
     if not windows and not ledger:
