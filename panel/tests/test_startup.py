@@ -94,7 +94,7 @@ class OnlyTheUser(OnThisComputer):
                 panel = self.panel()
                 self.assertIs(self.shown(panel), False)
                 self.look(panel)
-                bridge = first.FirstBridge(panel, "# HOWL\n", lambda: [True] * 5, lambda: None, lambda: None)
+                bridge = first.FirstBridge(panel, "# HOWL\n", lambda: [True] * len(service.IDS), lambda: None, lambda: None)
                 bridge.first()
                 bridge.connect("claude", True)
                 bridge.done()

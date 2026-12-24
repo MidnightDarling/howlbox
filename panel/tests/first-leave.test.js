@@ -152,18 +152,28 @@ test('the leave for Grok names Grok Bot, whose records are read, and does not pr
     const [replies, here, asks] = says('grok');
     assert.deepEqual([replies, here].map((what) => what.includes('Grok Bot')), [true, true]);
     assert.equal(asks, text.usageAsks);
+    assert.equal(says('muse')[0], text.read.muse.replies);
+    assert.equal(says('muse').at(-1), text.usagePlans.muse.line);
+    assert.ok(text.usagePlans.muse.tip.includes('muse.ai'), 'it says where the sign-in is');
+    assert.notEqual(text.read.muse.replies, text.replies, 'of Muse it is the main chat alone, with its name and picture');
   }
 });
 
-test('the line on the sheet of Hermes names the plan that is asked for, and says that others may share it', (t) => {
+test('the line on the sheet of Hermes names the plan that is asked for, and every line that goes online says so', (t) => {
   const { root, leave } = sheetOf(t, { id: 'hermes', label: 'Hermes' });
   leave.show({ id: 'hermes', label: 'Hermes', usage: 'asks', connected: false, asking: false }, 0, null);
   // A stand-in tells its own text only, so the words of all its parts are put together.
   const words = (node) => [node.textContent, ...node.children.map(words)].join(' ');
   const said = () => words(root.querySelector('.leave-lines'));
-  assert.match(said(), /Have hermes ask for the usage of a Kimi plan/);
-  assert.doesNotMatch(said(), /vendor's own tool/);
+  assert.match(said(), /Query Kimi usage online via hermes/);
+  assert.doesNotMatch(said(), /vendor tool/);
   leave.show({ id: 'ag', label: 'Antigravity', usage: 'asks', connected: false, asking: false }, 0, null);
-  assert.match(said(), /Ask its vendor's own tool for the usage/);
-  for (const text of Object.values(TEXTS)) assert.match(text.usagePlans.hermes.tip, /Kimi/);
+  assert.match(said(), /Query usage online via vendor tool/);
+  for (const text of Object.values(TEXTS)) {
+    assert.match(text.usagePlans.hermes.line, /Kimi/);
+    for (const line of [text.usageAsks, text.usagePlans.hermes.line, text.usagePlans.muse.tip]) assert.match(line, /联网|online/i);
+  }
+  assert.equal(root.querySelectorAll('.tt').length, 0, 'a line that says it all has nothing under the pointer');
+  leave.show({ id: 'muse', label: 'Muse', usage: 'asks', connected: false, asking: false }, 0, null);
+  assert.deepEqual(root.querySelectorAll('.tt').map((tip) => tip.textContent), [TEXTS.en.usagePlans.muse.tip], 'and that of Muse says there that it goes online');
 });

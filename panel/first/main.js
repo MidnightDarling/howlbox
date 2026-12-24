@@ -137,9 +137,9 @@ function mount(given, parts, text, host, ways) {
     text, still, changed: ways, host: { connect: ask('connect'), allow: ask('allow') },
     // Claude is connected: Clawd hops on the top edge.
     lit: (id) => { if (id === 'claude') replay(perch, 'hop'); },
-    chose: (app, y, from) => (app ? leave.show(app, y, from) : leave.hide()),
+    chose: (app, y, from, held) => (app ? leave.show(app, y, from, held) : leave.hide()),
   });
-  const leave = mountLeave(part('leave'), part('lineup'), { text, connect: who.connect, disconnect: who.disconnect, allow: who.allow });
+  const leave = mountLeave(part('leave'), part('lineup'), { text, connect: who.connect, disconnect: who.disconnect, allow: who.allow, place: who.place, trying: who.trying });
   // Escape, or a press anywhere but on the names and the leave, puts the leave away.
   document.addEventListener('keydown', (event) => { if (event.key === 'Escape') who.choose(null); });
   document.addEventListener('click', (event) => { if (!who.holds(event.target) && !leave.holds(event.target)) who.choose(null); });

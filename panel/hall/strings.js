@@ -16,7 +16,7 @@ export const TEXTS = {
     next: '下一幅',
     size: (cols, rows, frames) => `${cols} 列 × ${rows} 行${frames > 1 ? ` · ${frames} 帧` : ''}`,
     open: '这里还空着。',
-    openFor: '话筒留给下一位。对你的 agent 说一声 /howl，它可以说不。它留下的作品会挂在这里，你放进画廊文件夹的 .howl.txt 也一样。',
+    openFor: '话筒留给下一位。对你的 agent 说一声 /howl，牠可以说不。牠留下的作品会挂在这里，你放进画廊文件夹的 .howl.txt 也一样。',
     folder: '打开画廊文件夹',
     unsigned: '未署名',
     pair: (author, partner) => `${author} 与 ${partner}`,

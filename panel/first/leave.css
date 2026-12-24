@@ -79,6 +79,7 @@
 }
 
 .leave-what {
+  display: flex;
   align-items: center;
   gap: 12px;
 }
@@ -91,7 +92,7 @@
 
 .leave .tip > .tt {
   bottom: calc(100% + 12px);
-  width: 296px;
+  max-width: 296px;
 }
 
 .leave-foot {
@@ -122,4 +123,39 @@
 .leave-go:focus-visible {
   outline: 2px solid #fff;
   outline-offset: 3px;
+}
+
+/* One of several apps under a name: what it is called, and more quietly what is read of it. */
+.leave-place {
+  flex: none;
+}
+
+.leave-note {
+  margin-left: -2px;
+  font-size: 12px;
+  font-weight: 400;
+  color: rgb(var(--ink-rgb) / .5);
+}
+
+/* A check that is off is a choice still open, so its rim is seen. */
+.leave button.ck:not(.on, :disabled) {
+  box-shadow: inset 0 0 0 1.25px rgb(var(--ink-rgb) / .42), inset 0 1px 3px rgba(0, 0, 0, .8);
+}
+
+/* An app that is not here. */
+.leave .away .leave-place {
+  color: rgb(var(--ink-rgb) / .36);
+}
+
+.leave .away .ck {
+  opacity: .35;
+}
+
+.leave .line[hidden] {
+  display: none;
+}
+
+.leave-go:disabled {
+  opacity: .32;
+  cursor: default;
 }

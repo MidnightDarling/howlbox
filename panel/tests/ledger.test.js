@@ -75,8 +75,7 @@ test('what the app took to compact conversations is a line of its own after the 
   const compacting = took(6, 1.2e6, 1.02e6, 0.03e6);
   const told = ledger({ ...TOLD, compacting }, en, 'en');
   assert.deepEqual(told.lines.map((line) => [line.name, line.share]), [['All', ''], ['gemini-4-neon-xhigh', '80%'], ['claude-opus-5-5-high', '16%'], ['Compaction', '4%']], '80.2, 16.0 and 3.7');
-  assert.deepEqual(told.lines.at(-1), { name: 'Compaction', share: '4%', in: '1.2M', out: '30K', cached: '85%', tip: en.compactingTip });
-  assert.deepEqual(told.lines.slice(0, -1).filter((line) => 'tip' in line), [], 'only that line needs a word more');
+  assert.deepEqual(told.lines.at(-1), { name: 'Compaction', share: '4%', in: '1.2M', out: '30K', cached: '85%' });
   const names = (more) => ledger({ ...TOLD, compacting, ...more }, zh, 'zh-CN').lines.map((line) => line.name);
   assert.deepEqual(names({ models: models('a', 'b', 'c', 'd', 'e') }), ['全部', 'a', 'b', 'c', 'd', 'e', '压缩'], 'it takes no line from the models');
   assert.deepEqual(names({ models: models('a', 'b', 'c', 'd', 'e', 'f') }), ['全部', 'a', 'b', 'c', 'd', '另外 2 个', '压缩'], 'and is not one of the others');
@@ -169,7 +168,7 @@ test('on a quota card the plate stands under the two small wells, and is not the
   assert.equal(root.querySelector('.ubtn').getAttribute('aria-label'), 'Antigravity 的用量, 5 小时已用 27%, 1 分后重置', 'its face is as it was');
   const kinds = plate().querySelector('.lkinds').children;
   assert.deepEqual(kinds.map((kind) => kind.children.map((word) => word.textContent)), [['对话 ×5', '56%'], ['子代理等 ×7', '44%']]);
-  assert.deepEqual(kinds.map((kind) => kind.getAttribute('title')), ['300万 token', `240万 token · ${zh.helpersTip}`]);
+  assert.deepEqual(kinds.map((kind) => kind.getAttribute('title')), ['300万 token', '240万 token']);
   assert.equal(plate().querySelector('.pl').getAttribute('aria-label'), '对话 ×5 56%, 子代理等 ×7 44%');
   assert.equal(plate().querySelector('.pl i').style.width, '56%');
   assert.deepEqual(plate().querySelector('thead tr').children.map((head) => head.textContent), ['近 7 天', '占比', '读入', '写出', '缓存']);
@@ -177,12 +176,6 @@ test('on a quota card the plate stands under the two small wells, and is not the
   assert.deepEqual(rows.map((row) => row.children.map((cell) => cell.textContent)), [
     ['全部', '', '3710万', '90万', '88%'], ['gemini-4-neon-xhigh', '83%', '3320万', '80万', '89%'], ['claude-opus-5-5-high', '17%', '390万', '10万', '79%']]);
   assert.deepEqual(rows.map((row) => row.classList.contains('sum')), [true, false, false]);
-  const tips = () => plate().querySelector('tbody').children.map((row) => row.getAttribute('title'));
-  assert.deepEqual(tips(), [null, null, null]);
-  update(quota({ windows, days: DAYS, ledger: { ...TOLD, models: models('a'), compacting: took(1, 9, 0, 1) } }, NOW, zh, 'zh-CN'));
-  assert.deepEqual(tips(), [null, null, zh.compactingTip], 'what compacting is, is said where it is asked for');
-  update(quota({ windows, days: DAYS, ledger: { ...TOLD, models: models('a', 'b') } }, NOW, zh, 'zh-CN'));
-  assert.deepEqual(tips(), [null, null, null], 'and does not stay with the line when a model takes it');
   update(quota({ windows, days: DAYS, ledger: { ...TOLD, parts: null, models: models('<b>a</b>') } }, NOW, zh, 'zh-CN'));
   assert.equal(plate().querySelector('.lkinds').hidden, true);
   assert.equal(plate().querySelector('.pl').hidden, true);
@@ -203,7 +196,7 @@ test('the card without an allowance has a skyline for a ruler, and the switch on
   const line = () => { const node = root.querySelector('.uask-live'); return [node.hidden, node.children[0].textContent, node.children[1].hidden]; };
   assert.deepEqual(line(), [false, '通过 agy 联网查询用量', false]);
   update(local({ ...entry, askable: false, onRequest: true }, zh, 'zh-CN'));
-  assert.deepEqual(line(), [false, '已允许，agy 还没有给出限额', true], 'allowed: the line says so until the answer comes');
+  assert.deepEqual(line(), [false, zh.noLimit, true], 'allowed: the line says so until the answer comes');
   update(local({ ...entry, askable: false }, zh, 'zh-CN'));
   assert.equal(line()[0], true, 'nobody to ask');
 });

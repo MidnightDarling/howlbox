@@ -11,7 +11,7 @@ CODEX = HOME / '.codex'
 AG = HOME / '.gemini/antigravity/conversation_summaries.db'
 CLAUDE = HOME / '.claude/projects'
 DESKTOP = system.client_data() / 'Claude/claude-code-sessions'
-NAMES = ['GPT','Antigravity','Claude Code','Hermes','Grok']
+NAMES = ['GPT','Antigravity','Claude Code','Hermes','Grok','Muse','Claude Duet']
 UUID = r'[a-fA-F0-9]{8}-(?:[a-fA-F0-9]{4}-){3}[a-fA-F0-9]{12}'
 
 def clean(s, n=220):
@@ -235,6 +235,9 @@ class Store:
         entries=sorted((n for n in found if not isinstance(n,PARTS)),key=lambda n:n.at,reverse=True)
         if not row:
             entries=[n for n in entries if n.at>=born]+[n for n in entries if n.at<born][:3]
+        elif getattr(reader,'whole',False):
+            # This reader hands over all its records hold. What was said before the app was connected was sorted out then.
+            entries=[n for n in entries if n.at>=born]
         changed=False
         unwanted=self.sift(app,getattr(reader,'unwanted',None))
         with self.c:

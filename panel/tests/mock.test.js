@@ -35,7 +35,7 @@ test('the made-up data speaks every language the panel speaks', () => {
   for (const code of CODES) {
     const state = snapshot(NOW, code);
     assert.equal(state.settings.language, code);
-    for (const reply of state.replies) assert.ok(reply.title && reply.body, `${code}: ${reply.id} has a title and first words`);
+    for (const reply of state.replies) assert.ok(reply.title && (reply.body || reply.news), `${code}: ${reply.id} has a title and first words`);
   }
 });
 
@@ -69,9 +69,9 @@ test('without a language, or with one the panel does not speak, the made-up data
   assert.equal(arrival(0, NOW).title, arrival(0, NOW, 'zh-CN').title);
 });
 
-test('the made-up data shows only the five apps we use ourselves', () => {
+test('the made-up data shows only the seven apps we use ourselves', () => {
   // In the order the panel shows them in (panel_prefs.py).
-  const ours = ['claude', 'gpt', 'ag', 'grok', 'hermes'];
+  const ours = ['claude', 'duet', 'gpt', 'ag', 'grok', 'hermes', 'muse'];
   for (const code of CODES) {
     const state = snapshot(NOW, code);
     assert.deepEqual(state.apps.map((app) => app.id), ours);
@@ -82,11 +82,11 @@ test('the made-up data shows only the five apps we use ourselves', () => {
 
 test('the made-up data shows the usage of every app that has any, and only where a switch was needed is one pressed already', () => {
   const { usage, usageAllowed } = snapshot(NOW, 'en');
-  assert.deepEqual(Object.keys(usage).sort(), ['ag', 'claude', 'gpt', 'grok', 'hermes']);
+  assert.deepEqual(Object.keys(usage).sort(), ['ag', 'claude', 'gpt', 'grok', 'hermes', 'muse']);
   assert.deepEqual(usage.grok.windows.map((window) => window.kind), ['seven_day'], 'Grok Bot writes down its week and nothing else');
   assert.deepEqual([usage.grok.days, usage.grok.onRequest, usageAllowed.grok], [null, false, true]);
   // The week of a single model, Antigravity's limits and those of the plan behind Hermes are known to the vendor's tool alone.
-  assert.deepEqual(Object.keys(usage).filter((app) => usage[app].onRequest).sort(), ['ag', 'claude', 'hermes']);
+  assert.deepEqual(Object.keys(usage).filter((app) => usage[app].onRequest).sort(), ['ag', 'claude', 'hermes', 'muse']);
 });
 
 test('Claude has the week of a single model under its own', () => {

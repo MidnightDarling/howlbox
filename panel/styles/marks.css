@@ -35,6 +35,10 @@
   --mask: var(--own-grok, url(../app-marks/grok.png));
 }
 
+.m-muse {
+  --mask: var(--own-muse, url(../app-marks/muse.png));
+}
+
 .m-all {
   --mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cg fill='none' stroke='%23000' stroke-width='1.6'%3E%3Crect x='2.3' y='2.3' width='5.2' height='5.2' rx='1.4'/%3E%3Crect x='10.5' y='2.3' width='5.2' height='5.2' rx='1.4'/%3E%3Crect x='2.3' y='10.5' width='5.2' height='5.2' rx='1.4'/%3E%3Crect x='10.5' y='10.5' width='5.2' height='5.2' rx='1.4'/%3E%3C/g%3E%3C/svg%3E");
 }
@@ -108,6 +112,39 @@
 .g3.off .mk {
   background: linear-gradient(180deg, #3b3b3f, #222224);
 }
+
+/* Muse is Jolly: a coat of plush, a face, two eyes like beads. */
+.jolly {
+  flex: none;
+  display: block;
+  overflow: visible;
+  filter: drop-shadow(0 1px 0 rgba(0, 0, 0, .9)) drop-shadow(0 3px 4px rgba(0, 0, 0, .5));
+}
+
+.jolly .jb { fill: #d8c4a6; }
+.jolly .jf { fill: #f7e3c2; }
+.jolly .jc { fill: #eb9a85; opacity: .7; }
+.jolly .je { fill: #17110e; }
+
+.jolly .ja,
+.jolly .js {
+  fill: none;
+  stroke: #b39c7b;
+  stroke-width: 1;
+  stroke-linecap: round;
+}
+
+.jolly .js { stroke: #4a352a; }
+
+.jolly.off {
+  filter: drop-shadow(0 1px 0 rgba(255, 255, 255, .13)) drop-shadow(0 -1px 0 rgba(0, 0, 0, .9));
+}
+
+.jolly.off .jb { fill: #2b2b2e; }
+.jolly.off .jf { fill: #3b3b3f; }
+.jolly.off .jc { fill: transparent; }
+.jolly.off .je { fill: #141416; }
+.jolly.off :is(.ja, .js) { stroke: #18181a; }
 
 /* Claude is Clawd. */
 .clawd {

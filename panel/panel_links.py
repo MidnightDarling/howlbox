@@ -2,6 +2,7 @@
 import logging
 import re
 
+import duet
 import feeds
 import grok
 import system
@@ -9,6 +10,7 @@ from desktop_feeds import HERMES_ID
 
 GROK = feeds.NAMES.index("Grok")
 HERMES = feeds.NAMES.index("Hermes")
+CLAUDE = feeds.NAMES.index("Claude Code")
 
 
 def address(note):
@@ -21,18 +23,29 @@ def address(note):
         return "codex://threads/" + note.target
     if note.app == 2 and re.fullmatch("local_" + feeds.UUID, note.target):
         return "claude://claude.ai/epitaxy/" + note.target
+    if note.app == duet.APP and duet.CHANNEL_ID.fullmatch(note.target):
+        # A Project is at home in Claude's own app, and there its words are. A channel has an address on the web.
+        return ("claude://claude.ai/epitaxy/project/" if _is_news(note) else "https://claude.ai/duet/") + note.target
     return None
+
+
+def _is_news(note):
+    return note.app == duet.APP and note.key.startswith(duet.NEWS)
 
 
 def _bring_forward(note):
     link = address(note)
     if link:
         try:
-            system.open_uri(link)
+            if link.startswith("https:"):
+                # The browser has web addresses, unless they are handed to the app itself.
+                system.open_in(note.app, link)
+            else:
+                system.open_uri(link)
             return
         except OSError:
             logging.warning("The link for %s could not be opened", feeds.NAMES[note.app])
-    system.foreground(note.app)
+    system.foreground(CLAUDE if _is_news(note) else note.app)
     if not note.target:
         return
     if note.app == 1 and re.fullmatch(feeds.UUID, note.target):

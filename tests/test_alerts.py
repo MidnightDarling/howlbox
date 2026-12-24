@@ -10,7 +10,7 @@ import alerts
 
 class AlertTests(unittest.TestCase):
     def test_seven_short_distinct_pcm_sounds(self):
-        self.assertEqual(alerts.DEFAULT_TONES, ("wood", "water", "strings", "flute", "pulse"))
+        self.assertEqual(alerts.DEFAULT_TONES, ("wood", "water", "strings", "flute", "pulse", "glass", "strings"))
         self.assertEqual(len(alerts.AVAILABLE_TONES), 7)
         self.assertTrue(set(alerts.DEFAULT_TONES) <= set(alerts.AVAILABLE_TONES))
         sounds = set()
@@ -30,20 +30,27 @@ class AlertTests(unittest.TestCase):
     def test_migrate_settings_and_validate_values(self):
         self.assertEqual(alerts.read_options({"compact": True}), (True, list(alerts.DEFAULT_TONES), 55))
         prefs = {"sound": False, "volume": 500, "tones": ["off", None, "wood"]}
-        self.assertEqual(alerts.read_options(prefs), (False, ["off", "water", "wood", "flute", "pulse"], 100))
+        self.assertEqual(alerts.read_options(prefs), (False, ["off", "water", "wood", "flute", "pulse", "glass", "strings"], 100))
 
     def test_saved_assignments_win_over_new_defaults_and_legacy_seven_app_profiles_migrate(self):
         for saved in (["wood"] * 5, ["wood", "water", "strings", "drum", "glass"]):
-            self.assertEqual(alerts.read_options({"tones": saved})[1], saved)
+            self.assertEqual(alerts.read_options({"tones": saved})[1], [*saved, "glass", "strings"])
         # Earlier 7-app profiles stored ZCode and Kimi at places 3 and 4, and 6-app profiles predated Grok.
         self.assertEqual(
             alerts.read_options({"tones": ["off", "water", "glass", "drum", "glass", "wood", "strings"]})[1],
-            ["off", "water", "glass", "wood", "strings"],
+            ["off", "water", "glass", "wood", "strings", "glass", "strings"],
         )
         self.assertEqual(
             alerts.read_options({"tones": ["off", "water", "glass", "drum", "glass", "wood"]})[1],
-            ["off", "water", "glass", "wood", "pulse"],
+            ["off", "water", "glass", "wood", "pulse", "glass", "strings"],
         )
+
+    def test_the_sound_of_a_later_app_is_saved_beside_the_five_and_never_moves_theirs(self):
+        five = ["off", "water", "glass", "drum", "wood"]
+        self.assertEqual(alerts.read_options({"tones": five, "more_tones": ["flute"]})[1], [*five, "flute", "strings"])
+        for odd in (["siren"], [5], [], "drum", None):
+            self.assertEqual(alerts.read_options({"tones": five, "more_tones": odd})[1], [*five, "glass", "strings"])
+        self.assertEqual(alerts.read_options({"tones": ["off"], "more_tones": ["drum"]})[1], ["off", "water", "strings", "flute", "pulse", "drum", "strings"])
 
     def test_only_new_unread_replies_sound(self):
         old = SimpleNamespace(key="old", at=1, unread=True)

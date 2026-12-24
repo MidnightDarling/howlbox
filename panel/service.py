@@ -2,8 +2,8 @@
 
 It reuses what the project already has, unchanged: the readers that find each app's replies,
 the store that keeps them, the checks that mark a reply read once it was seen in its own app,
-the sounds, and the usage figures. Nothing here draws anything. The one thing it asks of the network is the number of
-the newest version (`panel_update.py`).
+the sounds, and the usage figures. Nothing here draws anything. What it asks of the network is the number of the
+newest version (`panel_update.py`) and, once the user switched that on, the week of Muse (`panel_muse_account.py`).
 
 An app is read only once the user has connected it: an app that is not ticked in the setup
 view is never read at all.
@@ -20,78 +20,48 @@ import time
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src" / "howlbox"))
 
 import alerts  # noqa: E402
+import duet  # noqa: E402
 import feeds  # noqa: E402
 import grok  # noqa: E402
+import muse  # noqa: E402
 import system  # noqa: E402
-import usage  # noqa: E402
-import usage_antigravity  # noqa: E402
-import usage_claude  # noqa: E402
-import usage_codex  # noqa: E402
-import usage_days  # noqa: E402
-import usage_grok  # noqa: E402
-import usage_hermes  # noqa: E402
-import usage_ledger  # noqa: E402
-import usage_ledger_hermes  # noqa: E402
+import usage  # noqa: E402,F401
+import usage_claude  # noqa: E402,F401
+import usage_grok  # noqa: E402,F401
+import usage_hermes  # noqa: E402,F401
+import usage_ledger_hermes  # noqa: E402,F401
 from desktop_feeds import hermes  # noqa: E402
 from questions import Questions  # noqa: E402
 from receipts import Receipts  # noqa: E402
-from vendor_tool import SignedOut, TooOld  # noqa: E402
+from vendor_tool import SignedOut  # noqa: E402
 
 from panel_links import address, jump  # noqa: E402,F401
 from panel_asking import Asked, LastAnswer  # noqa: E402
 from panel_shapes import bot_looks, fresher, reply, usage_entry  # noqa: E402
+from panel_duet import EARLIER_NEWS, newest_news  # noqa: E402
+from panel_handed import HANDED, NEWEST, SAID  # noqa: E402
 from panel_hermes import Faces  # noqa: E402
+from panel_muse import OWN, Portrait  # noqa: E402
 from panel_photos import Photos  # noqa: E402
 from panel_keeping import Kept  # noqa: E402
 from panel_moving import Move  # noqa: E402
 from panel_steps import Steps  # noqa: E402
 from panel_update import Updates, is_version  # noqa: E402
 from panel_startup import Startup  # noqa: E402
-from panel_prefs import HELD, IDS, RECENT, SHOWN, allowed as _allowed, allowing, connected as _connected, page_settings  # noqa: E402
+from panel_accounts import Accounts  # noqa: E402
+from panel_sources import ACCOUNTS, ASKING, DAYS, FIGURES, HELPLESS, LEDGERS, TOLD, TOOLS, aside as _aside  # noqa: E402
+from panel_prefs import HELD, IDS, RECENT, WITHIN, allowed as _allowed, allowing, connected as _connected, listed, page_settings  # noqa: E402
 
 GROK = IDS.index("grok")
 HERMES = IDS.index("hermes")
+MUSE = IDS.index("muse")
+DUET = IDS.index("duet")
 # Seconds between two looks at the records, as in the old panel.
 PAUSE = 2.5
 # After how many seconds without news the page is told who is at work all the same. Told anything, it works out anew how long ago everybody spoke.
 SILENCE = 60
-# How many of an app's newest replies are handed to the page. Every reply that is still unread is handed over
-# besides, however old: the page counts the unread ones, and what it counts must be there to be opened. So are the
-# last few of every conversation within the days the user chose, for the page shows them (SAID in model/inbox.js).
-NEWEST = 50
-SAID = 3
-HANDED = ("select * from notes where app=?1 and (unread or rowid in "
-          "(select rowid from notes where app=?1 order by at desc,rowid desc limit ?2) or rowid in "
-          "(select id from (select id,row_number() over (partition by talk order by at desc,id desc) as place,"
-          "max(at) over (partition by talk) as latest from (select rowid as id,at,"
-          "case target when '' then k else target end as talk from notes where app=?1)) "
-          "where place<=?4 and latest>=?3)) order by at desc,rowid desc")
 DAY = 86400
 LONGEST_KEY = 400
-
-
-# What reads each app's usage from the records it leaves on this computer, by the app's place in feeds.NAMES.
-FIGURES = {0: usage_codex.codex, 2: usage.claude, 4: usage_grok.grok_bot}
-# What asks an app's vendor for its usage, through the vendor's own tool. Only for an app the user has allowed.
-ASKING = {0: usage_codex.ask, 1: usage_antigravity.read, 2: usage_claude.ask, 3: usage_hermes.ask, 4: usage_grok.ask}
-# The file, beside the panel's settings, that keeps what an app's vendor last told, by the app's name in lower case.
-TOLD = "{}-usage.json"
-# What finds that tool on this computer. Where it is missing there is nothing to allow, so the switch is not offered.
-TOOLS = {0: usage_codex.find, 1: usage_antigravity.find, 2: usage_claude.find, 3: usage_hermes.find, 4: usage_grok.find}
-# Why such a tool cannot answer where only the user can change that, and by which name the page is told.
-HELPLESS = {SignedOut: "signedOut", TooOld: "tooOld"}
-# What adds up an app's tokens by day from its records here. A week of records takes a while, so it has a thread of its
-# own, and is looked through again this many seconds later.
-DAYS = {0: usage_days.codex_days, 2: usage_days.claude_days}
-# The same for an app whose records also tell who took the tokens, and with which model.
-LEDGERS = {1: usage_ledger.antigravity, 3: usage_ledger_hermes.hermes}
-ADD_UP = 60
-
-
-def _aside(ours, given, real):
-    """What adds up each app's tokens on a thread of its own: the readers `given`, or `ours` where the real records are read."""
-    readers = {app: make() for app, make in ours.items()} if given is None and real else given or {}
-    return {app: Asked(reader, every=ADD_UP, failed="Tokens by day could not be added up: %s") for app, reader in readers.items()}
 
 
 def _new_reply(before, after, started):
@@ -102,7 +72,7 @@ def _new_reply(before, after, started):
 
 def readers():
     """What finds each app's replies, in the order of feeds.NAMES."""
-    return (feeds.gpt, feeds.antigravity, feeds.Claude().scan, hermes, grok.Grok().scan)
+    return (feeds.gpt, feeds.antigravity, feeds.Claude().scan, hermes, grok.Grok().scan, muse.Muse().scan, duet.scan)
 
 
 def _key(value):
@@ -132,12 +102,13 @@ class Service(Steps, Kept):
 
     `folder` holds the panel's history and settings; `figures` maps an app to what reads its usage from this
     computer, `asking` an app to what asks its vendor for it, `tools` such an app to what finds the vendor's
-    tool, `roster` reads Grok's bots, `faces` finds the faces of Hermes's agents by their names, and `startup`
-    knows whether the system starts the panel at sign-in.
+    tool, `roster` reads Grok's bots, `faces` finds the faces of Hermes's agents by their names, `portrait`
+    that of the user's Muse, `channels` the icons, colours and folders of Duet's channels, and `startup` knows
+    whether the system starts the panel at sign-in.
     """
 
     def __init__(self, folder=None, figures=None, roster=grok.bots, asking=None, tools=None, faces=None,
-                 photos=None, days=None, ledgers=None, startup=None):
+                 photos=None, days=None, ledgers=None, startup=None, portrait=None, accounts=None, channels=None):
         default_folder = folder is None
         folder = Path(folder) if folder else system.data_dir()
         folder.mkdir(parents=True, exist_ok=True)
@@ -145,6 +116,8 @@ class Service(Steps, Kept):
         self._move = Move(folder, self.started, default_folder)
         super().__init__(folder, Startup() if startup is None and figures is None else startup)
         self._errors = {}
+        # The apps as the page was last told of them. One can be installed, or go, while the panel runs.
+        self._apps = listed()
         self._usage = None
         # Which apps were connected at the last look, and since when each app connected later has been.
         self._was = None
@@ -154,11 +127,15 @@ class Service(Steps, Kept):
         self._looks = {}
         self._faces = Faces() if faces is None else faces
         self._photos = Photos() if photos is None else photos
+        self._portrait = Portrait() if portrait is None else portrait
+        self._channels = duet.looks if channels is None else channels
         self._days = _aside(DAYS, days, figures is None)
         self._ledgers = _aside(LEDGERS, ledgers, figures is None)
+        accounts = {app: make(folder) for app, make in (ACCOUNTS if asking is None else {}).items()} if accounts is None else accounts
+        self._accounts = Accounts(accounts, self._signed_in, lambda: page_settings(self.prefs())["language"])
         self._asking = {app: Asked(reader, failed=f"Usage of {feeds.NAMES[app]} could not be asked for: %s", check=self._may_ask, kept=LastAnswer(folder / TOLD.format(feeds.NAMES[app].lower()),
                                                                                 partial(self._while_allowed, app)))
-                        for app, reader in (ASKING if asking is None else asking).items()}
+                        for app, reader in ({**ASKING, **{app: account.ask for app, account in accounts.items()}} if asking is None else asking).items()}
         self._tools = (TOOLS if asking is None else {}) if tools is None else tools
         self._updates = Updates(folder)
         # When the last look began that could read the settings.
@@ -187,12 +164,14 @@ class Service(Steps, Kept):
         with closing(self.store().c) as connection:
             rows = [connection.execute(HANDED, (app, NEWEST, _since(settings["recent"]), SAID)).fetchall() for app in sorted(connected)]
         bots = self._bots() if GROK in connected else {}
-        replies = sorted((reply(feeds.Note(*row), bots) for group in rows for row in group), key=lambda item: -item["at"])
+        portrait = self._attempt(MUSE, "face", self._portrait) if any(row[0] == MUSE for group in rows for row in group) else None
+        channels = (self._attempt(DUET, "channels", self._channels) or {}) if DUET in connected else {}
+        replies = newest_news(sorted((reply(feeds.Note(*row), bots, portrait, channels) for group in rows for row in group), key=lambda item: -item["at"]))
         # Each face once, for all the replies of its agent: a picture is too large to hand over with every reply.
         named = {item["agent"]["face"] for item in replies if item["agent"]}
         faces = (self._attempt(HERMES, "faces", lambda: self._faces(named)) or {}) if named else {}
-        shown = {item["bot"]["face"] for item in replies if item["bot"] and item["bot"].get("face")}
-        faces = {**faces, **((self._attempt(GROK, "photos", lambda: self._photos(shown)) or {}) if shown else {})}
+        shown = {item["bot"]["face"] for item in replies if item["app"] == IDS[GROK] and item["bot"].get("face")}
+        faces = {**faces, **((self._attempt(GROK, "photos", lambda: self._photos(shown)) or {}) if shown else {}), **({OWN: portrait} if portrait else {})}
         figures = self._usages(connected)
         latest = self.prefs()
         now_connected = connected & _on(_connected(latest))
@@ -206,7 +185,7 @@ class Service(Steps, Kept):
                                             days=days, ledger=ledger, helpless=helpless.get(app))
         return {
             "version": alerts.VERSION,
-            "apps": [{"id": name, "name": feeds.NAMES[IDS.index(name)]} for name in SHOWN],
+            "apps": listed(),
             "replies": replies,
             "working": self.working(),
             "faces": faces,
@@ -245,7 +224,8 @@ class Service(Steps, Kept):
 
     def _helpless(self):
         """The apps whose vendor could not be asked the last time until the user does something, each with what the page is told of it."""
-        return {app: why for app, asking in self._asking.items() for kind, why in HELPLESS.items() if asking.failed_with(kind)}
+        failed = {app: why for app, asking in self._asking.items() for kind, why in HELPLESS.items() if asking.failed_with(kind)}
+        return {**failed, **dict.fromkeys(self._accounts.signing(), "signingIn")}
 
     def _may_ask(self):
         """The apps whose vendor may be asked by what the settings' file says now, each with the turn of its asking (`Asked`).
@@ -262,6 +242,7 @@ class Service(Steps, Kept):
         leave = _leave(prefs)
         for app in self._asking.keys() - leave:
             self._asking[app].forget()
+        self._accounts.follow(lambda: _leave(self.prefs()))
         return self._asking.keys() & leave
 
     def _while_allowed(self, app, write):
@@ -295,6 +276,14 @@ class Service(Steps, Kept):
         asks = app in self._asking and self._able(app)
         return "both" if here and asks else "here" if here else "asks" if asks else None
 
+    def _signed_in(self, app, windows):
+        """The window to sign in to an app's account is gone. What it learned is shown at once; else the vendor is asked."""
+        may = self._may_ask()
+        if app in may and windows is not None:
+            self._asking[app].take(windows, may[app])
+        elif app in may:
+            self._asking[app].refresh(may[app])
+
     def refresh(self, name):
         """Ask one allowed app's vendor for fresh usage figures ahead of schedule."""
         if not isinstance(name, str) or name not in IDS or IDS.index(name) not in self._asking:
@@ -319,6 +308,8 @@ class Service(Steps, Kept):
                 raise ValueError("not an app that can be allowed now")
             return allowing(prefs, app)
         self.change(alter)
+        if self._asking[app].failed_with(SignedOut) or app in self._accounts.signing():
+            self._accounts.sign_in(app)
         return True
 
     def look(self):
@@ -336,6 +327,9 @@ class Service(Steps, Kept):
         """Mark one reply read."""
         with closing(self.store().c) as connection, connection:
             connection.execute("update notes set unread=0 where k=?", (_key(key),))
+            if key.startswith(duet.NEWS):
+                # The page has the newest news of a Project alone, so that is read for all before it.
+                connection.execute(EARLIER_NEWS, {"key": key, "news": duet.NEWS})
         return True
 
     def reading(self, key):
@@ -387,9 +381,13 @@ class Service(Steps, Kept):
     def change(self, alter):
         """Keep the settings as `Kept.change` does, and let go at once of what the new ones no longer allow to be held."""
         self._settle()
-        kept = super().change(alter)
+        had = []
+        kept = super().change(lambda prefs: had.append(_leave(prefs)) or alter(prefs))
         self._let_go(_on(_connected(kept)))
         self._with_leave(kept)
+        # Only where the user has just given the leave does a window open, and not in another panel that hears of it.
+        for app in _leave(kept) - had[-1]:
+            self._accounts.sign_in(app)
         return kept
 
     def _attempt(self, app, step, call):
@@ -444,6 +442,9 @@ class Service(Steps, Kept):
         store.hold = None if RECENT[page_settings(prefs)["recent"]] is None else HELD * DAY
         # A newer version is looked for only while the settings say so, and never by settings that could not be read.
         changed = self._updates.daily(sure and page_settings(prefs)["updates"])
+        apps = listed()
+        if apps != self._apps:
+            self._apps, changed = apps, True
         fresh = set()
         for app in sorted(connected):
             lists = self._look(store, app, readers[app], receipts, questions, sync)
@@ -463,7 +464,8 @@ class Service(Steps, Kept):
     def _ring(self, app, before, after, prefs):
         sound, tones, volume = alerts.read_options(prefs)
         if sound and alerts.fresh_reply(before, after, self.started):
-            self._player.play(tones[app], volume)
+            # Apps that stand under one name have one sound.
+            self._player.play(tones[IDS.index(WITHIN.get(IDS[app], IDS[app]))], volume)
 
     def watch(self, push, pause=PAUSE):
         """Keep looking at the records until stopped, and hand `push` a new snapshot whenever something changed.

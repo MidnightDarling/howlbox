@@ -21,11 +21,11 @@ from sign_in import NotInstalled, OPTION, SwitchedOff
 
 __all__ = [
     "client_data", "data_dir", "user", "preferred_languages",
-    "app_files", "foreground", "open_uri",
+    "app_files", "foreground", "open_uri", "open_in",
     "open_antigravity", "play_wave",
     "startup_command", "current_startup", "set_startup", "open_again", "open_already",
     "claude_foreground", "in_text_box", "last_used", "codex_foreground", "visible_questions",
-    "hermes_data", "leads_to",
+    "hermes_data", "muse_cache", "duet_library", "small_picture", "leads_to",
 ]
 
 LABEL = "io.github.midnightdarling.howlbox"
@@ -36,7 +36,8 @@ SWITCHED_OFF = 2
 # ships as ChatGPT.app, so its name alone would also match the ordinary ChatGPT app.
 APPS = (("ChatGPT", "com.openai.codex"), ("Antigravity", "com.google.antigravity"),
         ("Claude", CLAUDE), ("Hermes", None),
-        ("Grok Bot", "com.anysphere.sand"))
+        ("Grok Bot", "com.anysphere.sand"), ("Muse", "com.meta.endo"),
+        ("Claude Duet", "com.anthropic.aibo.macOS"))
 
 
 def client_data():
@@ -51,6 +52,29 @@ def data_dir():
 
 def hermes_data():
     return Path.home() / ".hermes"
+
+
+def muse_cache():
+    """Where Muse's desktop app keeps what it shows before its servers have answered."""
+    return Path.home() / "Library/Caches/com.meta.endo/HatchEmbedDurableCache"
+
+
+def duet_library():
+    """Where Claude Duet's desktop app keeps its settings and what was said."""
+    return Path.home() / "Library/Group Containers/Q6L2SF6YDW.com.anthropic.aibo.macOS.v2/Library"
+
+
+def small_picture(data, side):
+    """A picture as a PNG whose longer side is `side` points, or None when it is none. A moving one stands still in it."""
+    with tempfile.TemporaryDirectory() as folder:
+        given, made = Path(folder) / "given", Path(folder) / "made.png"
+        given.write_bytes(data)
+        try:
+            subprocess.run(["/usr/bin/sips", "-s", "format", "png", "-Z", str(side), str(given), "--out", str(made)],
+                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=10)
+            return made.read_bytes()
+        except (OSError, subprocess.TimeoutExpired):
+            return None
 
 
 def user():
@@ -121,6 +145,13 @@ def foreground(app):
 def open_uri(uri):
     if not _open(uri):
         raise OSError("No app opened " + uri.split(":", 1)[0] + " links")
+
+
+def open_in(app, uri):
+    """Hand a link to one app, whoever else opens links of its kind. A web address would go to the browser otherwise."""
+    name, identifier = APPS[app]
+    if not _open("-b", identifier, uri):
+        raise FileNotFoundError(name)
 
 
 def leads_to(address):

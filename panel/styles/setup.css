@@ -348,3 +348,46 @@
   height: 100%;
   color: var(--ink);
 }
+
+/* Apps under one name: a check for each, under the name and its sound. */
+.line.family {
+  flex-wrap: wrap;
+  row-gap: 10px;
+  padding-top: 5px;
+  padding-bottom: 12px;
+}
+
+.places {
+  flex: 0 0 100%;
+  display: flex;
+  gap: 26px;
+  padding-top: 11px;
+  border-top: 1px solid rgba(255, 255, 255, .055);
+}
+
+.place-of {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12.5px;
+  color: rgb(var(--ink-rgb) / .86);
+}
+
+.place-of small {
+  font-size: 11.5px;
+  font-weight: 400;
+  color: rgb(var(--ink-rgb) / .42);
+}
+
+/* A check that is off among others is a choice still open, so its rim is seen. */
+.place-of:not(.away) .ck:not(.on) {
+  box-shadow: inset 0 0 0 1.25px rgb(var(--ink-rgb) / .42), inset 0 1px 3px rgba(0, 0, 0, .8);
+}
+
+.place-of.away {
+  color: rgb(var(--ink-rgb) / .36);
+}
+
+.place-of.away .ck {
+  opacity: .35;
+}

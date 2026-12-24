@@ -9,6 +9,7 @@ import { tonesChanged } from '../model/tones.js';
 import { withSettings, withUi } from '../store.js';
 import { LANGUAGES } from '../strings.js';
 import { explained, level, segment, toggle } from './controls.js';
+import { familyLine } from './family-line.js';
 import { foot } from './foot.js';
 import { scrollBody } from './inbox.js';
 import { toneSelect } from './tone-select.js';
@@ -54,7 +55,7 @@ function general(store) {
   language.node.classList.add('names');
   const motionLabel = el('span', { class: 'line-label' });
   const motion = segment(MOTIONS, (value) => set(store, { motion: value }));
-  const recentLabel = explained();
+  const recentLabel = el('span', { class: 'line-label' });
   const recent = segment(Object.keys(RANGES), (value) => set(store, { recent: value }));
   // Five short words: each needs less room than the two or three of the lines above.
   recent.node.classList.add('many');
@@ -66,7 +67,7 @@ function general(store) {
   const refusal = startupRefusal(switches.find(({ name }) => name === 'startup').node);
   const hallLabel = el('span', { class: 'line-label' });
   const hall = el('button', { type: 'button', class: 'tl', on: { click: () => host.hall() } });
-  const node = section(cap, line(languageLabel, language.node), line(motionLabel, motion.node), line(recentLabel.node, recent.node), ...switches.map((entry) => entry.node), line(hallLabel, hall));
+  const node = section(cap, line(languageLabel, language.node), line(motionLabel, motion.node), line(recentLabel, recent.node), ...switches.map((entry) => entry.node), line(hallLabel, hall));
   const update = (state, text) => {
     const { settings } = state;
     say(cap, text.general);
@@ -74,7 +75,7 @@ function general(store) {
     language.update(settings.language, LANGUAGE_NAMES, text.language);
     say(motionLabel, text.motion);
     motion.update(settings.motion, text.motions, text.motion);
-    recentLabel.update(text.recent, text.recentTip);
+    say(recentLabel, text.recent);
     recent.update(settings.recent, text.ranges, text.recent);
     say(hallLabel, text.hall);
     say(hall, text.hallGo);
@@ -127,6 +128,10 @@ function appLine(app, row, store) {
   return { node, update };
 }
 
+/** The apps that have a line of their own: those that stand under the name of no other. */
+const named = (state) => state.apps.filter((app) => !app.within);
+const isShared = (state, app) => state.apps.some((one) => one.within === app.id);
+
 function apps(store) {
   const cap = el('p', { class: 'cap' });
   const restore = el('button', { type: 'button', class: 'tl', on: { click: () => set(store, { tones: {} }) } });
@@ -136,7 +141,8 @@ function apps(store) {
   let words = null;
   // The list of apps can arrive after the view was made, when the first look at the records failed.
   const make = (app) => {
-    const line = appLine(app, current.apps.indexOf(app), store);
+    const [row, shared] = [named(current).indexOf(app), isShared(current, app)];
+    const line = shared ? familyLine(app, row > 0, CHECK, store) : appLine(app, row, store);
     return { node: line.node, update: () => line.update(current, words) };
   };
   const update = (state, text) => {
@@ -146,7 +152,8 @@ function apps(store) {
     say(restore, text.resetSounds);
     restore.classList.toggle('gone', !changed);
     restore.disabled = !changed;
-    lines = arrange(node, lines, state.apps, (app) => app.id, make, 1);
+    // A line is made anew when another app comes to stand under its name, or leaves it.
+    lines = arrange(node, lines, named(state), (app) => `${app.id}${isShared(state, app) ? '+' : ''}`, make, 1);
   };
   return { node, update };
 }

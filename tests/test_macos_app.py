@@ -119,7 +119,7 @@ class InsideTheApp(unittest.TestCase):
     def test_the_marks_the_style_sheet_names_are_in_the_app(self):
         sheet = (self.resources / "panel" / "styles" / "marks.css").read_text("utf8")
         named = set(re.findall(r"url\(\.\./app-marks/([\w-]+\.png)\)", sheet))
-        self.assertEqual(len(named), 5)
+        self.assertIn("claude.png", named)
         self.assertEqual({path.name for path in (self.resources / "panel" / "app-marks").iterdir()}, named)
 
     def test_the_folder_for_a_users_own_marks_is_not_in_the_app(self):
@@ -202,7 +202,7 @@ class WhatWasThereBefore(unittest.TestCase):
     def test_history_and_settings_of_an_earlier_install_load_as_they_do_from_source(self):
         self.keep("settings.json", {"pos": [40, 60], "compact": False, "pinned": False, "rows": 5, "sound": True, "volume": 30,
                                     "tones": ["off", "water", "glass", "drum", "glass", "flute", "pulse"],
-                                    "visible": [*feeds.NAMES, "ZCode", "Kimi"], "sync_reads": False, "language": "zh-CN"})
+                                    "visible": [*feeds.NAMES[:5], "ZCode", "Kimi"], "sync_reads": False, "language": "zh-CN"})
         source, app = self.both()
         self.assertEqual(app, source)
         self.assertEqual(app["connected"], ["gpt", "ag", "claude", "hermes", "grok"])

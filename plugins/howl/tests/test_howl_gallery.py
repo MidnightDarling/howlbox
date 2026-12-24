@@ -47,9 +47,8 @@ class TestTriHostPluginPackaging(unittest.TestCase):
         self.assertLessEqual(len(agy["suggestedPrompts"]), 3)
         for prompt in codex["interface"]["defaultPrompt"]:
             self.assertLessEqual(len(prompt), 128)
+        self.assertEqual({codex["interface"]["logo"], codex["interface"]["composerIcon"]}, {f"./{agy['logo']}"})
         self.assertTrue((PLUGIN_ROOT / agy["logo"]).is_file())
-        self.assertTrue((PLUGIN_ROOT / codex["interface"]["logo"]).is_file())
-        self.assertTrue((PLUGIN_ROOT / codex["interface"]["composerIcon"]).is_file())
 
     def test_skill_frontmatter_matches_directory(self) -> None:
         skill_dir = PLUGIN_ROOT / "skills" / "howl"

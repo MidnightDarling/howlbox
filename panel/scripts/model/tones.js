@@ -24,5 +24,5 @@ export const bars = (tone) => (SHAPES[tone] ?? SHAPES.off).map((height) => Math.
 /** The sound an app plays: the user's choice, or the app's own default. */
 export const toneOf = (state, id) => state.settings.tones[id] ?? state.defaults.tones[id] ?? 'off';
 
-/** Whether any app plays something other than its default. */
-export const tonesChanged = (state) => state.apps.some((app) => toneOf(state, app.id) !== (state.defaults.tones[app.id] ?? 'off'));
+/** Whether any app plays something other than its default. One that stands under the name of another has the sound of that one. */
+export const tonesChanged = (state) => state.apps.some((app) => !app.within && toneOf(state, app.id) !== (state.defaults.tones[app.id] ?? 'off'));

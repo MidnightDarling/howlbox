@@ -104,7 +104,8 @@ button:focus-visible,
   left: 0;
   bottom: calc(100% + 10px);
   z-index: 6;
-  width: 236px;
+  width: max-content;
+  max-width: 236px;
   box-sizing: border-box;
   padding: 11px 13px;
   border-radius: 12px;
@@ -132,7 +133,7 @@ button:focus-visible,
   right: 0;
   top: calc(100% + 8px);
   bottom: auto;
-  width: 232px;
+  max-width: 232px;
 }
 
 .tip:hover > .tt,

@@ -17,8 +17,16 @@ export const RANGES = { '1d': 1, '3d': 3, '7d': 7, '30d': 30, all: Infinity };
 /** The range until the user picks another. */
 export const USUAL_RANGE = '7d';
 
-/** The apps the user has not unticked in the setup view, in their fixed order. */
-export const shownApps = (state) => state.apps.filter((app) => !state.settings.hidden[app.id]);
+/** The apps that share a tab and that the user has not unticked in the setup view: the tab's own and those `within` it. */
+export const sharing = (state, id) => state.apps.filter((app) => (app.within ?? app.id) === id && !state.settings.hidden[app.id]);
+
+/**
+ * The apps that have a tab, in their fixed order: those of which the user has not unticked everyone who shares it. A tab
+ * that anyone but its own app is in goes by the name of the family.
+ */
+export const shownApps = (state) => state.apps
+  .filter((app) => !app.within && sharing(state, app.id).length > 0)
+  .map((app) => (app.family && sharing(state, app.id).some((one) => one !== app) ? { ...app, name: app.family } : app));
 
 const newestFirst = (a, b) => b.at - a.at;
 
@@ -67,9 +75,17 @@ function talkRows(talk, least, openReply, appName, ways) {
     question: newest.question,
     agent: newest.agent,
     bot: newest.bot,
+    channel: newest.channel,
     lit: said.some((reply) => reply.lit),
   };
   return [head, ...said];
+}
+
+/** The talks that are shown of an app's `talks` while every app is on screen: the last one of each app that shares its tab, and then the newest. */
+function few(talks) {
+  const firsts = talks.filter(([newest], at) => talks.findIndex(([other]) => other.app === newest.app) === at);
+  const picked = new Set([...new Set([...firsts, ...talks])].slice(0, PEEK));
+  return (talk) => picked.has(talk);
 }
 
 /**
@@ -95,18 +111,24 @@ export function groups(state, now, standing = []) {
       const live = (talk) => talk.some((reply) => reply.live);
       const reads = (talk) => talk.some((reply) => reply.id === openReply);
       const current = (talk) => talk[0].at >= since || live(talk) || reads(talk) || talk.some((reply) => reply.unread);
-      const mine = conversations(lines.filter((reply) => reply.app === app.id)).filter(current);
+      const names = new Map(sharing(state, app.id).map((one) => [one.id, one.name]));
+      const mine = conversations(lines.filter((reply) => names.has(reply.app))).filter(current);
       const others = mine.filter((talk) => !live(talk));
-      const talks = [...mine.filter(live), ...(whole ? others : others.filter((talk, at) => at < PEEK || reads(talk)))];
+      const picked = few(others);
+      const talks = [...mine.filter(live), ...(whole ? others : others.filter((talk) => picked(talk) || reads(talk)))];
       // Beside its newest replies a conversation at work has one line more, that of the work.
-      const rows = talks.flatMap((talk) => talkRows(talk, whole ? SAID + Number(live(talk)) : 1, openReply, app.name, state.ways));
+      const rows = talks.flatMap((talk) => talkRows(talk, whole ? SAID + Number(live(talk)) : 1, openReply, names.get(talk[0].app), state.ways));
       return { app, rows, at: mine[0]?.[0].at, shown: whole || chosen === ALL };
     })
     .filter((group) => group.rows.length > 0)
     .sort((a, b) => held(a) - held(b) || newestFirst(a, b));
 }
 
-const unread = (state, id) => state.replies.filter((reply) => reply.unread && reply.app === id).length;
+/** How many replies in an app's tab are unread. */
+function unread(state, id) {
+  const names = new Set(sharing(state, id).map((app) => app.id));
+  return state.replies.filter((reply) => reply.unread && names.has(reply.app)).length;
+}
 
 /** The app bar's tabs with their unread counts. `hasUsage` says whether an app has a usage card. */
 export function tabs(state, hasUsage) {
@@ -191,9 +213,10 @@ export function atWork(state, working) {
   return { ...state, working, ui: gone ? { ...state.ui, openReply: null } : state.ui };
 }
 
-/** The state with other settings. An app that is hidden in them cannot stay the chosen one, nor a reply of it the open one. */
+/** The state with other settings. A tab whose apps are all hidden in them cannot stay the chosen one, nor a reply of it the open one. */
 export function goBySettings(state, settings) {
-  const chosen = settings.hidden[state.ui.app] ? ALL : state.ui.app;
+  const stands = !settings.hidden[state.ui.app] || shownApps({ ...state, settings }).some((app) => app.id === state.ui.app);
+  const chosen = stands ? state.ui.app : ALL;
   return { ...state, settings, ui: { ...state.ui, app: chosen, openReply: openUnder(state, settings.hidden) } };
 }
 

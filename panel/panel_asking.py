@@ -101,6 +101,8 @@ class Asked:
         self._again = AGAIN
         self.turn = 0
         self._asking = False
+        # How many answers were had without a question. One that was put before the last of them says nothing new.
+        self._taken = 0
         # What kind of error the last question ended in, or None when it was answered.
         self._failure = None
 
@@ -109,7 +111,7 @@ class Asked:
         # The time is taken now, so that a reader that fails is not asked again at every look.
         self._asked_at = self._clock()
         self._pause = self._every
-        threading.Thread(target=self._ask, args=(self.turn,), name=THREAD, daemon=True).start()
+        threading.Thread(target=self._ask, args=(self.turn, self._taken), name=THREAD, daemon=True).start()
 
     def _may_start(self, pause, turn):
         due = self._asked_at is None or self._clock() - self._asked_at >= pause
@@ -150,13 +152,27 @@ class Asked:
             if self._kept:
                 self._kept.clear()
 
-    def _ask(self, turn):
+    def take(self, answer, turn):
+        """Take in an answer that was had without a question put here. The next question is due as after one."""
+        with self._lock:
+            if turn != self.turn:
+                return
+            self._answer, self._taken = tuple(answer), self._taken + 1
+            self._asked_at, self._pause = self._clock(), self._every
+            self._failure, self._again = None, AGAIN
+            if self._kept:
+                self._kept.save(self._answer)
+
+    def _ask(self, turn, taken):
         try:
             answer, failure = tuple(self._reader()), None
             self._check()
         except Exception as error:  # Whatever the vendor's tool does, the panel carries on with what it had.
             answer, failure = None, type(error)
         with self._lock:
+            if taken != self._taken:
+                self._asking = False
+                return
             if failure and failure != self._failure:
                 logging.warning(self._failed, failure.__name__)
             self._failure = failure

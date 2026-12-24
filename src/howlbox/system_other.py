@@ -10,11 +10,11 @@ from landing import leads_to
 
 __all__ = [
     "client_data", "data_dir", "user", "preferred_languages",
-    "app_files", "foreground", "open_uri",
+    "app_files", "foreground", "open_uri", "open_in",
     "open_antigravity", "play_wave",
     "startup_command", "current_startup", "set_startup", "open_again", "open_already",
     "claude_foreground", "in_text_box", "last_used", "codex_foreground", "visible_questions",
-    "hermes_data", "leads_to",
+    "hermes_data", "muse_cache", "duet_library", "small_picture", "leads_to",
 ]
 
 
@@ -30,6 +30,20 @@ def hermes_data():
     return Path.home() / ".hermes"
 
 
+def muse_cache():
+    """Where Muse keeps its chat here is not known yet, so it is not offered."""
+    return None
+
+
+def duet_library():
+    """Duet has no desktop app here that is known, so it is not offered."""
+    return None
+
+
+def small_picture(data, side):
+    return None
+
+
 def user():
     return getpass.getuser()
 
@@ -41,7 +55,7 @@ def preferred_languages():
 
 def app_files():
     # One entry per app, in the order of feeds.NAMES.
-    return [None] * 5
+    return [None] * 7
 
 
 def foreground(app):
@@ -50,6 +64,11 @@ def foreground(app):
 
 def open_uri(uri):
     raise OSError("No handler for " + uri.split(":", 1)[0] + " links on this system")
+
+
+def open_in(app, uri):
+    """Only Claude Duet is handed a link this way, and it is not known here."""
+    raise FileNotFoundError(uri.split(":", 1)[0])
 
 
 def open_antigravity(conversation):
