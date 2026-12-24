@@ -34,7 +34,8 @@ function paint(check, state) {
  */
 function lines(app, text, allow, answered) {
   let state = asksLine(app);
-  // Whose records are read where the app's name does not say it: of Grok, those of Grok Bot, and nothing said in a terminal.
+  // Whose records are read where the app's name does not say it: of Grok, those of Grok Bot, and nothing said in a terminal;
+  // of Muse, the main chat, which is all its app keeps here.
   const read = text.read[app.id] ?? text;
   const rows = [line(read.replies, text.repliesTip, true, null)];
   if (app.usage === 'here' || app.usage === 'both') rows.push(line(read.usageHere, text.usageHereTip, true, null));

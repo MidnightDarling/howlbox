@@ -3,12 +3,14 @@ from dataclasses import replace
 
 from desktop_feeds import hermes_profile
 import usage
+from panel_muse import OWN
 from panel_photos import BOT_FACE, photo_name
 from panel_prefs import IDS
 from questions import PREFIX as QUESTION
 
 GROK = IDS.index("grok")
 HERMES = IDS.index("hermes")
+MUSE = IDS.index("muse")
 
 
 def hermes_agent(note):
@@ -37,12 +39,15 @@ def bot_looks(rows):
     return looks
 
 
-def reply(note, bots=None):
-    """A stored reply in the shape the page draws. A reply from one of Grok's bots carries that bot, for its head.
+def reply(note, bots=None, portrait=None):
+    """A stored reply in the shape the page draws. A reply from one of Grok's bots carries that bot, for its head, and
+    one of Muse, where the user's own has a face (`portrait`), names that face.
 
     `thread` names the conversation the reply belongs to, so the page can keep a conversation's replies together.
     """
     bot = (bots or {}).get(note.target, {"id": note.target}) if note.app == GROK else None
+    if note.app == MUSE and portrait:
+        bot = {"id": IDS[MUSE], "face": OWN}
     return {"id": note.key, "app": IDS[note.app], "thread": note.target or None,
             "title": note.title, "body": note.body, "full": note.body, "steps": [],
             "at": note.at, "unread": bool(note.unread), "agent": hermes_agent(note), "bot": bot,

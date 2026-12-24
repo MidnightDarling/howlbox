@@ -18,7 +18,10 @@ TONE_NAMES = {
 }
 AVAILABLE_TONES = tuple(key for key in TONE_NAMES if key != "off")
 # Match the app order in feeds.NAMES. Saved choices take precedence.
-DEFAULT_TONES = ("wood", "water", "strings", "flute", "pulse")
+DEFAULT_TONES = ("wood", "water", "strings", "flute", "pulse", "glass")
+# So many sounds are saved under "tones", and those of later apps under "more_tones". A longer list there is one of an
+# earlier version that had ZCode and Kimi, and every Howlbox up to 2.0.0 reads it so.
+FIRST_TONES = 5
 TONE_LEVELS = {  # Duration in seconds and peak level at full volume.
     "wood": (.39, .86), "water": (.49, .53), "strings": (.78, .65),
     "drum": (.47, .89), "glass": (.82, .53), "flute": (.52, .48),
@@ -34,7 +37,10 @@ def read_options(prefs):
     elif len(stored) in (6, 7):
         # Earlier profiles saved tones with ZCode and Kimi at places 3 and 4.
         stored = stored[:3] + stored[5:7]
-    stored = stored + list(DEFAULT_TONES[len(stored):])
+    stored = stored[:FIRST_TONES] + list(DEFAULT_TONES[len(stored):FIRST_TONES])
+    more = prefs.get("more_tones")
+    stored += more if isinstance(more, list) else []
+    stored += DEFAULT_TONES[len(stored):]
     tones = [t if isinstance(t, str) and t in TONE_NAMES else d
              for t, d in zip(stored, DEFAULT_TONES)]
     volume = prefs.get("volume", 55)

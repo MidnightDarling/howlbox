@@ -141,7 +141,7 @@ class AsIf(Moving):
                 yield from said(HERMES, self.SCOUT, begin, "scout-")
                 yield Read("scout")
         hermes.parts = True
-        return tuple({AG: antigravity, HERMES: hermes}.get(app) or (lambda since, app=app: said(app, self.SAID[app], since)) for app in range(5))
+        return tuple({AG: antigravity, HERMES: hermes}.get(app) or (lambda since, app=app: said(app, self.SAID.get(app, ()), since)) for app in range(len(service.IDS)))
 
     def look(self, live, *minutes):
         store = live.store()
@@ -157,7 +157,8 @@ class AsIf(Moving):
             shutil.rmtree(folder, ignore_errors=True)
         self.now = self.at(0)
         before = self.service(self.old)
-        before.save({"sync": False, "hidden": dict.fromkeys(service.IDS, False)})
+        # The panel of that time knew no Muse.
+        before.save({"sync": False, "hidden": {**dict.fromkeys(service.IDS, False), "muse": True}})
         with self.assertLogs(level="WARNING"):
             self.look(before, 0, 10)
         before.save({"hidden": {"grok": True}})

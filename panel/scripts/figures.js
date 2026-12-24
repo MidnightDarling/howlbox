@@ -1,5 +1,5 @@
 // The small figure that stands for each app beside a reply: Clawd for Claude,
-// the four-point star for Antigravity, the head or photo of the bot that spoke for Grok, the face of
+// the four-point star for Antigravity, the head or photo of the bot that spoke for Grok, the face the user gave their Muse, the face of
 // the agent that spoke for Hermes, and the app's own mark for the rest.
 
 import { el, picture, shape } from './dom.js';

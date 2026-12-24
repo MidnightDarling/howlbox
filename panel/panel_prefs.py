@@ -8,11 +8,12 @@ import logging
 import alerts
 import feeds
 import languages
+import muse
 
 # The panel's name for each app, in the order of feeds.NAMES.
-IDS = ("gpt", "ag", "claude", "hermes", "grok")
-# The order a person sees the apps in, on the first run and in the panel: the everyday three, then Grok and Hermes.
-SHOWN = ("claude", "gpt", "ag", "grok", "hermes")
+IDS = ("gpt", "ag", "claude", "hermes", "grok", "muse")
+# The order a person sees the apps in, on the first run and in the panel: the everyday three, then Grok, Hermes and Muse.
+SHOWN = ("claude", "gpt", "ag", "grok", "hermes", "muse")
 MOTIONS = ("calm", "rich")
 # How many days back the conversations of a chosen app are shown; None is for as long as there are any.
 RECENT = {"1d": 1, "3d": 3, "7d": 7, "30d": 30, "all": None}
@@ -20,6 +21,11 @@ USUAL = "7d"
 # For how many days a read reply is held at least, so that the user can look further back than now. With all of them
 # wanted, none is dropped.
 HELD = max(days for days in RECENT.values() if days)
+
+
+def shown_here():
+    """The apps of SHOWN that can be read on this system. Where Muse keeps its chat is known only for macOS."""
+    return tuple(name for name in SHOWN if name != "muse" or muse.CACHE is not None)
 
 
 def load(path):
@@ -158,5 +164,6 @@ def merged(prefs, settings):
     visible = [feeds.NAMES[at] for at, name in enumerate(IDS) if not now["hidden"][name]]
     # Leave to ask a vendor ends when its app is disconnected: connecting the app again asks the user again.
     asking = [name for name, on in zip(feeds.NAMES, allowed(prefs)) if on and name in visible]
+    tones = [now["tones"][name] for name in IDS]
     return {**prefs, "language": now["language"], "motion": now["motion"], "recent": now["recent"], "sync_reads": now["sync"], "wake": now["wake"], "perch": now["perch"], "updates": now["updates"],
-            "sound": now["sound"], "volume": now["volume"], "tones": [now["tones"][name] for name in IDS], "visible": visible, "usage_allowed": asking}
+            "sound": now["sound"], "volume": now["volume"], "tones": tones[:alerts.FIRST_TONES], "more_tones": tones[alerts.FIRST_TONES:], "visible": visible, "usage_allowed": asking}

@@ -35,6 +35,10 @@
   --mask: var(--own-grok, url(../app-marks/grok.png));
 }
 
+.m-muse {
+  --mask: var(--own-muse, url(../app-marks/muse.png));
+}
+
 .m-all {
   --mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cg fill='none' stroke='%23000' stroke-width='1.6'%3E%3Crect x='2.3' y='2.3' width='5.2' height='5.2' rx='1.4'/%3E%3Crect x='10.5' y='2.3' width='5.2' height='5.2' rx='1.4'/%3E%3Crect x='2.3' y='10.5' width='5.2' height='5.2' rx='1.4'/%3E%3Crect x='10.5' y='10.5' width='5.2' height='5.2' rx='1.4'/%3E%3C/g%3E%3C/svg%3E");
 }
@@ -103,6 +107,10 @@
 .mk.m-hermes {
   background: linear-gradient(180deg, #2230ff, #1a24e8);
   transform-origin: 50% 85%;
+}
+
+.mk.m-muse {
+  background: linear-gradient(180deg, #0082fb, #0064e0);
 }
 
 .g3.off .mk {

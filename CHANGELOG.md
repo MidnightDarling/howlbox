@@ -10,6 +10,7 @@ Howlbox is a desktop panel for macOS and Windows that shows what your AI agents 
 
 ### Added
 
+- **Muse.** The replies of Muse, Meta's agent, are in the panel on macOS, under the name and with the picture you gave yours. Connect it in setup. Only its main chat is shown, because that is all its app keeps on your Mac, and new replies come in while that app is open. A press on a reply opens Muse. A reply counts as read once you wrote in the chat after it was finished. Muse notes that moment a little later, and it does not note here what you only looked at, so some replies stay unread until you open them in the panel. It has no usage card. It has a sound of its own, the glass chime, and the other apps keep theirs; settings and history from earlier versions load unchanged. Muse keeps these records for itself and may change them with any update; then its replies stop until Howlbox has caught up. Where they are on Windows is not known, so there Muse is not offered.
 - **Start at login.** Setup has a switch for it, off until you turn it on. Settings and history from earlier versions load unchanged. Not tried on Windows.
 
 ### Changed

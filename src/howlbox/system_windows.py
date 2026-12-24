@@ -16,7 +16,7 @@ __all__ = [
     "open_antigravity", "play_wave",
     "startup_command", "current_startup", "set_startup", "open_again", "open_already",
     "claude_foreground", "in_text_box", "last_used", "codex_foreground", "visible_questions",
-    "hermes_data", "leads_to",
+    "hermes_data", "muse_cache", "small_picture", "leads_to",
 ]
 
 START_KEY = r"Software\Microsoft\Windows\CurrentVersion\Run"
@@ -43,6 +43,15 @@ def data_dir():
 
 def hermes_data():
     return Path(os.environ.get("LOCALAPPDATA", Path.home()/"AppData/Local")) / "hermes"
+
+
+def muse_cache():
+    """Where Muse keeps its chat here is not known yet, so it is not offered."""
+    return None
+
+
+def small_picture(data, side):
+    return None
 
 
 def user():
@@ -85,7 +94,7 @@ def _on_this_computer(path):
 def app_files():
     """One executable per app, or None."""
     import psutil
-    files = [None, _antigravity(), None, None, _grok()]
+    files = [None, _antigravity(), None, None, _grok(), None]
     for p in psutil.process_iter(["exe", "name"]):
         path = p.info["exe"] or ""
         if "windowsapps" not in path.lower():
@@ -137,6 +146,8 @@ def foreground(app):
     if app == 4:
         os.startfile("grokbot://app/v1/open")
         return
+    if app == 5:
+        raise FileNotFoundError("Muse")
     antigravity = _antigravity()
     found = []
 

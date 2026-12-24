@@ -748,17 +748,19 @@ class Agents(Folder):
 class Order(Folder):
     def test_the_panel_shows_the_apps_in_the_order_the_first_run_offers_them_in(self):
         shown = [app["id"] for app in self.service().snapshot()["apps"]]
-        self.assertEqual(shown, ["claude", "gpt", "ag", "grok", "hermes"])
+        self.assertEqual([name for name in shown if name != "muse"], ["claude", "gpt", "ag", "grok", "hermes"])
         self.assertEqual(shown, [app["id"] for app in panel_first.offered({}, [True] * len(service.IDS))])
 
     def test_every_per_app_list_has_one_entry_per_app_in_the_same_order(self):
         sources = service.readers()
         self.assertEqual(len(sources), len(service.feeds.NAMES))
         self.assertEqual(len(service.IDS), len(service.feeds.NAMES))
-        self.assertEqual(set(service.SHOWN), set(service.IDS))
+        self.assertEqual(set(panel_first.SHOWN), set(service.IDS))
         self.assertIs(sources[0], service.feeds.gpt)
         self.assertEqual(sources[service.GROK].__self__.__class__.__name__, "Grok")
         self.assertEqual(service.feeds.NAMES[service.GROK], "Grok")
+        self.assertEqual(sources[service.MUSE].__self__.__class__.__name__, "Muse")
+        self.assertEqual(service.feeds.NAMES[service.MUSE], "Muse")
         self.assertEqual(len(service.alerts.DEFAULT_TONES), len(service.IDS))
 
 

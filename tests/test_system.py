@@ -181,6 +181,14 @@ class SystemSeam(unittest.TestCase):
             system_windows.foreground(4)
         start.assert_called_once_with("grokbot://app/v1/open")
 
+    def test_muse_is_not_known_where_nobody_has_seen_its_records(self):
+        for module in (system_windows, system_other):
+            self.assertIsNone(module.muse_cache())
+            self.assertIsNone(module.small_picture(b"a picture", 96))
+        windows = {name: MagicMock() for name in ("psutil", "win32gui", "win32process")}
+        with patch.dict(sys.modules, windows), self.assertRaises(FileNotFoundError):
+            system_windows.foreground(5)
+
     def test_windows_looks_for_every_app(self):
         with patch.dict(sys.modules, psutil=Mock(process_iter=Mock(return_value=[]))), \
                 patch.multiple(system_windows, _antigravity=Mock(), _grok=Mock(), _packaged=Mock()):
