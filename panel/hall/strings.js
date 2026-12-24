@@ -36,7 +36,7 @@ export const TEXTS = {
     next: '下一幅',
     size: (cols, rows, frames) => `${cols} 欄 × ${rows} 列${frames > 1 ? ` · ${frames} 影格` : ''}`,
     open: '這裡還空著。',
-    openFor: '麥克風留給下一位。跟你的 agent 說一聲 /howl，它可以說不。它留下的作品會掛在這裡，你放進畫廊資料夾的 .howl.txt 也一樣。',
+    openFor: '麥克風留給下一位。跟你的 agent 說一聲 /howl，牠可以說不。牠留下的作品會掛在這裡，你放進畫廊資料夾的 .howl.txt 也一樣。',
     folder: '打開畫廊資料夾',
     unsigned: '未署名',
     pair: (author, partner) => `${author} 與 ${partner}`,

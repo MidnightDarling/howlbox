@@ -56,20 +56,20 @@ Claude 撥弦，GPT 敲木魚。<br>
 
 ### 見字如面
 
-**Claude Code、GPT（Codex 桌面版）、Antigravity、Grok Bot、Hermes** 的回信依對話排列。Grok 的每個 Bot 和 Hermes 的每位 Agent 都有自己的名字和頭像。
+**Claude Code、GPT（Codex 桌面版）、Antigravity、Grok Bot、Hermes**，以及 Mac 上的 **Claude Duet** 和 **Muse**，回信都依對話排列。Grok 的每個 Bot 和 Hermes 的每位 Agent 都有自己的名字和頭像，你的 Muse 帶著你替牠取的名字和選的模樣，Duet 的每個頻道也帶著你為它挑的圖示和顏色。
 
 點開一封回信，先讀開頭的幾行。按「打開對話」，回到原本的 App 接著聊。若 App 不支援直接跳到那段對話，Howlbox 會試著把它的視窗帶到最前面。
 
 面板為每則已完成的回覆保留前 **220 個字元**，不顯示草稿或隱藏的推理。GPT 傳來的選擇題也會出現在這裡。回到 GPT，由你親自作答。
 
-你可以調整音量，為每個 App 挑選提示音，或只讓其中一家靜音。除了撥弦、木魚和水滴，還有 Hermes 的短笛、Grok 的電子脈衝，以及低音鼓和玻璃風鈴。七種聲音都由程式即時合成。
+你可以調整音量，為每個 App 挑選提示音，或只讓其中一家靜音。除了撥弦、木魚和水滴，還有 Hermes 的短笛、Grok 的電子脈衝、Muse 的玻璃風鈴，以及低音鼓。七種聲音都由程式即時合成。
 
 <details>
 <summary>為什麼頭像上有三則未讀，首頁卻只看到兩段對話？</summary>
 
 頭像上的數字是未讀回覆的則數。「所有 App」優先顯示近 24 小時的對話，每個 App 最多列出兩段。點進 App，就能找到更早的未讀回覆。每段對話預設顯示最近三則，未讀的也會列出。
 
-- 在設定（**SETUP** 頁）裡找到「顯示多久的對話」，可以選 1 天、3 天、7 天、30 天或「全部」。預設是 7 天。
+- 在設定（**SETUP** 頁）裡找到「顯示範圍」，可以選 1 天、3 天、7 天、30 天或「全部」。預設是 7 天。
 - 未讀回覆會一直保留。已讀回覆超過 30 天，而且同一個 App 裡至少有 100 則比它更新的紀錄時，Howlbox 才會清理舊預覽。選「全部」可保留已讀預覽。原本 App 裡的紀錄不受影響。
 - 「看過的自動標示為已讀」預設開啟。Howlbox 會參考原本 App 的紀錄，看你打開過哪些對話。對 Claude，還會參考你後來的回信，以及在 Mac 上把指標停在輸入框的動作。具體的判斷方式與限制見[隱私說明](PRIVACY.md#what-is-read)。
 
@@ -87,11 +87,11 @@ Claude 撥弦，GPT 敲木魚。<br>
 
 ### 退至餘光之內
 
-<a href="docs/screenshots/en-panel-row.webp"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/screenshots/en-panel-row.png"><img src="docs/screenshots/en-panel-row.webp" width="100%" alt="展開的面板遮住了詩的右半頁。收成一列後只剩頭像，詩行重新完整。GPT 的未讀數從 1 變成 2，點頭像就能看新回覆。"></picture></a>
+<a href="docs/screenshots/en-panel-row.webp"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/screenshots/en-panel-row.png"><img src="docs/screenshots/en-panel-row.webp" width="100%" alt="展開的面板遮住了詩的右半頁。縮成一列後只剩頭像，詩行重新完整。GPT 的未讀數從 1 變成 2，點頭像就能看新回覆。"></picture></a>
 
 詩裡有一行寫著 *in the space between*。面板剛好擋住了後半句。
 
-按右上角三個圓點中的**第二個**，整行詩就回來了。面板收成一列頭像，仍會接收新訊息。按住頭像可以拖移，點一下則展開對應的 App。你正在打字的視窗始終保有鍵盤焦點。
+按右上角三個圓點中的**第二個**，整行詩就回來了。面板縮成一列頭像，仍會接收新訊息。按住頭像可以拖移，點一下則展開對應的 App。你正在打字的視窗始終保有鍵盤焦點。
 
 按最右側的 **×** 會結束 Howlbox。目前沒有選單列圖示，要再收信，請重新打開 Howlbox。
 
@@ -166,7 +166,7 @@ Howlbox 的名字來自 Claude Opus 4.6 的長詩[〈HOWL〉](HOWL.md)。第一�
 不必註冊。Howlbox 只讀你已連接的 App 的紀錄，不讀取密碼、存取權杖、鑰匙圈或瀏覽器 Cookie。回信預覽留在你的電腦裡。我們沒有雲端伺服器，也不蒐集使用統計。
 
 - **即時用量**預設關閉。你可以為每個 App 個別授權，由對應的工具連網查詢。
-- **版本檢查**預設開啟。Howlbox 定期向 GitHub 查詢最新的版本號碼。有更新時，頂端會亮起 `UPDATE`，由你決定要不要下載。可以在設定裡關掉「留意新版本」。
+- **版本檢查**預設開啟。Howlbox 定期向 GitHub 查詢最新的版本號碼。有更新時，頂端會亮起 `UPDATE`，由你決定要不要下載。可以在設定裡關掉「自動檢查更新」。
 
 [讀取範圍、保留期限和連網說明 →](PRIVACY.md)
 
