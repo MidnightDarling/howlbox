@@ -49,10 +49,14 @@ function channel(raw) {
   return { icon: text(raw.icon), color: text(raw.color), folder: text(raw.folder), project: raw.project === true };
 }
 
-/** An app, and where it shares a tab, whose that is (`within`) and what the tab is called then (`family`). */
+/**
+ * An app. One that stands under the name of another says under whose (`within`) and what it is called beside it (`label`),
+ * and that other what they are called together (`family`). One whose records are not here is `missing`.
+ */
 function app(raw) {
-  const shares = only({ within: raw.within, family: raw.family }, (name) => typeof name === 'string' && name !== '');
-  return { id: raw.id, name: text(raw.name) || raw.id, ...shares };
+  const { label, family, within } = raw;
+  const shares = only({ label, family, within }, (name) => typeof name === 'string' && name !== '');
+  return { id: raw.id, name: text(raw.name) || raw.id, ...shares, ...(raw.missing === true ? { missing: true } : {}) };
 }
 
 function reply(raw, faces) {

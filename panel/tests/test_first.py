@@ -172,6 +172,26 @@ class Offered(unittest.TestCase):
                          [("claude", "here", False), ("duet", None, False), ("gpt", None, False), ("ag", "asks", True)])
 
 
+class Family(unittest.TestCase):
+    """Claude Code and Duet stand under one name, so each is offered where the other is here."""
+
+    def offered(self, *here, prefs=None):
+        return {entry["id"]: entry for entry in first.offered(prefs or {}, [name in here for name in service.IDS])}
+
+    def test_one_that_is_not_here_is_offered_as_missing_beside_the_one_that_is(self):
+        self.assertEqual({name: (entry.get("within"), entry.get("missing", False)) for name, entry in self.offered("claude").items()},
+                         {"claude": (None, False), "duet": ("claude", True)})
+        self.assertEqual({name: entry.get("missing", False) for name, entry in self.offered("duet").items()}, {"claude": True, "duet": False})
+
+    def test_where_neither_is_here_there_is_no_claude(self):
+        self.assertEqual(list(self.offered("gpt")), ["gpt"])
+
+    def test_where_duet_is_not_known_claude_code_stands_alone(self):
+        with patch.object(service.duet, "LIBRARY", None):
+            self.assertEqual(self.offered("claude"), {"claude": {"id": "claude", "name": "Claude Code", "connected": False, "usage": None, "asking": False}})
+            self.assertEqual(self.offered("duet"), {})
+
+
 class Bridge(Folder):
     def bridge(self, live, there=ALL, over=lambda: None, arrived=lambda: None, poem="# HOWL\n"):
         return first.FirstBridge(live, poem, lambda: there, arrived, over)
@@ -189,7 +209,7 @@ class Bridge(Folder):
         given = self.bridge(self.service(language="de", motion="rich", visible=["Hermes"]), there=[True] * 4 + [False] * 3).first()
         self.assertEqual((given["language"], given["motion"]), ("de", "rich"))
         self.assertEqual([(entry["id"], entry["connected"]) for entry in given["apps"]],
-                         [("claude", False), ("gpt", False), ("ag", False), ("hermes", True)])
+                         [("claude", False), ("duet", False), ("gpt", False), ("ag", False), ("hermes", True)])
 
     def test_connecting_an_app_is_saved_and_is_what_the_panel_then_reads(self):
         live = self.service()
@@ -311,6 +331,13 @@ class Bridge(Folder):
         bridge.first()
         bridge.connect("claude", True)
         self.assertFalse(first.seen(self.folder))
+
+    def test_an_app_that_is_not_here_cannot_be_connected_and_can_be_disconnected(self):
+        live = self.service(visible=["Claude Duet"])
+        bridge = self.bridge(live, there=[name == "claude" for name in service.IDS])
+        self.assertFalse(bridge.connect("duet", False)["connected"])
+        with self.assertRaises(ValueError):
+            bridge.connect("duet", True)
 
     def test_with_made_up_data_the_page_speaks_as_the_made_up_panel_does(self):
         given = first.FirstBridge(None, "", lambda: ALL, lambda: None, lambda: None, motion="rich").first()

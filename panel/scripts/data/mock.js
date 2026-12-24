@@ -12,7 +12,7 @@ const DAY = 86400;
 // The seven apps Howlbox reads, in the order the panel shows them in (panel_prefs.py).
 const APPS = [
   { id: 'claude', name: 'Claude Code', family: 'Claude' },
-  { id: 'duet', name: 'Claude Duet', within: 'claude' },
+  { id: 'duet', name: 'Claude Duet', label: 'Duet', within: 'claude' },
   { id: 'gpt', name: 'GPT' },
   { id: 'ag', name: 'Antigravity' },
   { id: 'grok', name: 'Grok' },

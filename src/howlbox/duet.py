@@ -98,6 +98,12 @@ def _noted(path, _marker):
     return found
 
 
+def here():
+    """Whether Duet's app has a folder on this computer. What is inside is not looked at: macOS guards it, and may ask the
+    user about whoever looks there."""
+    return LIBRARY is not None and LIBRARY.parent.exists()
+
+
 def noted():
     if LIBRARY is None:
         raise FileNotFoundError("Duet is not read on this system")

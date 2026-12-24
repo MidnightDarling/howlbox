@@ -73,7 +73,7 @@ class Channels(Folder):
     def test_it_shares_the_tab_of_claude(self):
         with patch.object(duet, "LIBRARY", self.folder):
             apps = {app["id"]: app for app in self.service().snapshot()["apps"]}
-        self.assertEqual((apps["duet"]["name"], apps["duet"]["within"]), ("Claude Duet", "claude"))
+        self.assertEqual((apps["duet"]["name"], apps["duet"]["label"], apps["duet"]["within"]), ("Claude Duet", "Duet", "claude"))
         self.assertEqual((apps["claude"]["name"], apps["claude"]["family"]), ("Claude Code", "Claude"))
         self.assertEqual([name for name, app in apps.items() if "within" in app], ["duet"])
 
@@ -114,6 +114,31 @@ class Channels(Folder):
         for key, app in (("d:cmsg_a", DUET), (duet.NEWS + "chan_a1:1", service.IDS.index("claude"))):
             with self.subTest(key=key), self.assertLogs(level="WARNING"):
                 self.assertEqual(self.jumped(feeds.Note(DUET, key, "chan_a1", "garden", "", 1.0), refused=True)[1], [app])
+
+    def test_the_page_is_told_whether_the_app_is_here(self):
+        for there in (True, False):
+            with patch.object(duet, "LIBRARY", self.folder / ("container" if there else "nowhere") / "Library"):
+                (self.folder / "container").mkdir(exist_ok=True)
+                [entry] = [app for app in self.service().snapshot()["apps"] if app["id"] == "duet"]
+                self.assertEqual(entry.get("missing", False), not there)
+
+    def test_the_page_is_told_when_the_app_comes_or_goes_while_the_panel_runs(self):
+        with patch.object(duet, "LIBRARY", self.folder / "container" / "Library"):
+            subject = self.service(visible=[])
+            store = subject.store()
+            self.addCleanup(store.c.close)
+            look = lambda: subject.scan(store, tuple((lambda since: ()) for _ in service.IDS), None, None)
+            look()
+            self.assertFalse(look())
+            (self.folder / "container").mkdir()
+            self.assertEqual((look(), look()), (True, False))
+
+    def test_it_rings_with_the_sound_of_claude(self):
+        subject = self.service(visible=["Claude Duet"], tones=["wood", "water", "drum", "flute", "pulse"], more_tones=["glass", "wood"])
+        played, now = [], time.time() + 5
+        subject._player = type("Player", (), {"play": lambda _, tone, volume: played.append(tone)})()
+        subject._ring(DUET, [], [feeds.Note(DUET, "d:cmsg_a", "chan_one", "garden", "Done.", now, True)], subject.prefs())
+        self.assertEqual(played, ["drum"])
 
     def test_the_sounds_chosen_before_there_was_duet_are_kept(self):
         subject = self.service(visible=["Muse"], tones=["drum", "drum", "drum", "drum", "drum"], more_tones=["water"])

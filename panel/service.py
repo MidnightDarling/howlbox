@@ -50,7 +50,7 @@ from panel_update import Updates, is_version  # noqa: E402
 from panel_startup import Startup  # noqa: E402
 from panel_accounts import Accounts  # noqa: E402
 from panel_sources import ACCOUNTS, ASKING, DAYS, FIGURES, HELPLESS, LEDGERS, TOLD, TOOLS, aside as _aside  # noqa: E402
-from panel_prefs import HELD, IDS, RECENT, allowed as _allowed, allowing, connected as _connected, listed, page_settings  # noqa: E402
+from panel_prefs import HELD, IDS, RECENT, WITHIN, allowed as _allowed, allowing, connected as _connected, listed, page_settings  # noqa: E402
 
 GROK = IDS.index("grok")
 HERMES = IDS.index("hermes")
@@ -115,6 +115,8 @@ class Service(Steps, Kept):
         self._move = Move(folder, self.started, default_folder)
         super().__init__(folder, Startup() if startup is None and figures is None else startup)
         self._errors = {}
+        # The apps as the page was last told of them. One can be installed, or go, while the panel runs.
+        self._apps = listed()
         self._usage = None
         # Which apps were connected at the last look, and since when each app connected later has been.
         self._was = None
@@ -427,6 +429,9 @@ class Service(Steps, Kept):
         store.hold = None if RECENT[page_settings(prefs)["recent"]] is None else HELD * DAY
         # A newer version is looked for only while the settings say so, and never by settings that could not be read.
         changed = self._updates.daily(sure and page_settings(prefs)["updates"])
+        apps = listed()
+        if apps != self._apps:
+            self._apps, changed = apps, True
         fresh = set()
         for app in sorted(connected):
             lists = self._look(store, app, readers[app], receipts, questions, sync)
@@ -446,7 +451,8 @@ class Service(Steps, Kept):
     def _ring(self, app, before, after, prefs):
         sound, tones, volume = alerts.read_options(prefs)
         if sound and alerts.fresh_reply(before, after, self.started):
-            self._player.play(tones[app], volume)
+            # Apps that stand under one name have one sound.
+            self._player.play(tones[IDS.index(WITHIN.get(IDS[app], IDS[app]))], volume)
 
     def watch(self, push, pause=PAUSE):
         """Keep looking at the records until stopped, and hand `push` a new snapshot whenever something changed.

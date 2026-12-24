@@ -113,24 +113,24 @@ test('moving on goes to the start of the next stanza, and from the last one to t
   assert.equal(next(parts, times, times.at(-1).at), whole(times));
 });
 
-test('the apps stand in their order: the everyday three, then Duet, Grok, Hermes and Muse', () => {
-  const given = ['muse', 'hermes', 'grok', 'duet', 'ag', 'gpt', 'claude'].map((id) => ({ id, name: id.toUpperCase(), connected: false }));
+test('the apps stand in their order: the everyday three, then Grok, Hermes and Muse', () => {
+  const given = ['muse', 'hermes', 'grok', 'ag', 'gpt', 'claude'].map((id) => ({ id, name: id.toUpperCase(), connected: false }));
   const apps = arrange(given);
-  assert.deepEqual(apps.map((app) => app.id), ['claude', 'gpt', 'ag', 'duet', 'grok', 'hermes', 'muse']);
-  assert.deepEqual(apps.map((app) => app.tier), [0, 0, 0, 1, 1, 1, 1]);
+  assert.deepEqual(apps.map((app) => app.id), ['claude', 'gpt', 'ag', 'grok', 'hermes', 'muse']);
+  assert.deepEqual(apps.map((app) => app.tier), [0, 0, 0, 1, 1, 1]);
 });
 
 test('an app the window did not offer is not there, and nothing the window says is taken on trust', () => {
-  assert.deepEqual(arrange([{ id: 'hermes', name: 'Hermes', connected: true }]), [{ id: 'hermes', name: 'Hermes', label: 'Hermes', connected: true, usage: null, asking: false, tier: 1 }]);
+  assert.deepEqual(arrange([{ id: 'hermes', name: 'Hermes', connected: true }]), [{ id: 'hermes', name: 'Hermes', label: 'Hermes', connected: true, usage: null, asking: false, tier: 1, within: null, missing: false }]);
   assert.deepEqual(arrange([{ id: 'other' }, null, 'claude', { id: 'gpt', name: 3, connected: 'yes', usage: 'elsewhere', asking: true }]),
-    [{ id: 'gpt', name: 'gpt', label: 'ChatGPT', connected: false, usage: null, asking: false, tier: 0 }]);
+    [{ id: 'gpt', name: 'gpt', label: 'ChatGPT', connected: false, usage: null, asking: false, tier: 0, within: null, missing: false }]);
   assert.deepEqual(arrange(null), []);
 });
 
 test('every app is called by the name it has on this page, whatever the window calls it', () => {
   assert.deepEqual(Object.keys(LABELS).sort(), TIERS.flat().sort());
   const names = arrange(TIERS.flat().map((id) => ({ id, name: 'something else' }))).map((app) => app.label);
-  assert.deepEqual(names, ['Claude Code', 'ChatGPT', 'Antigravity', 'Claude Duet', 'Grok', 'Hermes', 'Muse']);
+  assert.deepEqual(names, ['Claude Code', 'ChatGPT', 'Antigravity', 'Grok', 'Hermes', 'Muse']);
 });
 
 test('only an app whose usage can be asked for can be asking', () => {

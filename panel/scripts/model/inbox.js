@@ -18,7 +18,7 @@ export const RANGES = { '1d': 1, '3d': 3, '7d': 7, '30d': 30, all: Infinity };
 export const USUAL_RANGE = '7d';
 
 /** The apps that share a tab and that the user has not unticked in the setup view: the tab's own and those `within` it. */
-const sharing = (state, id) => state.apps.filter((app) => (app.within ?? app.id) === id && !state.settings.hidden[app.id]);
+export const sharing = (state, id) => state.apps.filter((app) => (app.within ?? app.id) === id && !state.settings.hidden[app.id]);
 
 /**
  * The apps that have a tab, in their fixed order: those of which the user has not unticked everyone who shares it. A tab

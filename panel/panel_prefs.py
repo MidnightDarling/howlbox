@@ -25,9 +25,11 @@ USUAL = "7d"
 HELD = max(days for days in RECENT.values() if days)
 
 
-# An app that shares the tab of another in the panel, by its own name, and what a tab that is shared is called.
+# An app that stands under the name of another wherever the user sees them: in one tab, on one leave, with one sound. Then
+# what the two are called together, and what it is called beside the other.
 WITHIN = {"duet": "claude"}
 FAMILY = {"claude": "Claude"}
+LABEL = {"duet": "Duet"}
 
 
 def shown_here():
@@ -36,10 +38,17 @@ def shown_here():
     return tuple(name for name in SHOWN if name not in absent)
 
 
+def kin(name):
+    """The apps on this system that stand under one name with this one, itself among them."""
+    home = WITHIN.get(name, name)
+    return tuple(other for other in shown_here() if WITHIN.get(other, other) == home)
+
+
 def listed():
-    """Those apps as the page is told of them: each with its name, and which of them share a tab."""
-    return [{"id": name, "name": feeds.NAMES[IDS.index(name)], **({"within": WITHIN[name]} if name in WITHIN else {}),
-             **({"family": FAMILY[name]} if name in FAMILY else {})} for name in shown_here()]
+    """Those apps as the page is told of them: each with its name, and which of them stand under one."""
+    missing = {"duet"} - ({"duet"} if duet.here() else set())
+    return [{"id": name, "name": feeds.NAMES[IDS.index(name)], **({"within": WITHIN[name], "label": LABEL[name]} if name in WITHIN else {}),
+             **({"family": FAMILY[name]} if name in FAMILY else {}), **({"missing": True} if name in missing else {})} for name in shown_here()]
 
 
 def load(path):

@@ -80,8 +80,8 @@ export function replyPart(reply, env) {
       way = wayPart(env.text);
       node.prepend(way.band);
     }
-    // Everything it said where the record has it, or where to find what is not on this computer.
-    const shape = next.news ? env.text().newsWhere : next.full || next.body;
+    // Everything it said where the record has it. Of news there is nothing here but the way to it.
+    const shape = next.full || next.body;
     if (shape !== drawn) inner.replaceChildren(...drawer(shape, way?.node, open));
     // The way is told of a moment after the row was opened. The words are still coming into sight then, and are left alone.
     else if (way && !inner.contains(way.node)) open.before(way.node);
