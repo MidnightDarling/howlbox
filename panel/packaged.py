@@ -60,9 +60,10 @@ def window(platform=sys.platform):
 def shown(folder):
     """What the panel would show from the history and settings in `folder`, as figures and a fingerprint.
 
-    No app's records are read for it: usage, Grok's bots, the faces of Hermes's agents and the picture of the user's Muse are left out. The folder is not opened as the panel
-    opens it, which would make a history where there is none: the panel's own files are copied aside and looked
-    at there, so that nothing in the folder can change.
+    No app's records are read for it: usage, Grok's bots, the faces of Hermes's agents, the picture of the user's
+    Muse and the channels of their Duet are left out. The folder is not opened as the panel opens it, which would
+    make a history where there is none: the panel's own files are copied aside and looked at there, so that nothing
+    in the folder can change.
     """
     import service
     import panel_aside
@@ -74,7 +75,7 @@ def shown(folder):
             if panel_aside.there(Path(folder) / name):
                 shutil.copyfile(Path(folder) / name, Path(aside) / name)
         snapshot = service.Service(aside, figures={}, roster=tuple, asking={}, faces=lambda names: {},
-                                   portrait=lambda: None).snapshot()
+                                   portrait=lambda: None, channels=dict).snapshot()
     replies, unread = {}, {}
     for reply in snapshot["replies"]:
         replies[reply["app"]] = replies.get(reply["app"], 0) + 1
