@@ -73,15 +73,24 @@ class Account:
         return self._site.signing()
 
     def sign_in(self, title, then):
-        """Open the window to sign in, or bring the open one to the front. `then` is called when it is gone: somebody may have signed in."""
+        """Open the window to sign in, or bring the open one to the front. `then` is called when it is gone, with
+        the week it learned from whoever signed in, or None."""
         def over(answer):
             if self._leave:
                 self._known = answer.get("id") if answer else None
                 # This is the thread that draws the windows, and `then` may have to wait for the settings.
-                threading.Thread(target=then, daemon=True).start()
+                threading.Thread(target=lambda: then(self._learned(answer)), daemon=True).start()
 
         if self._leave:
             self._site.sign_in(title, over)
+
+    @staticmethod
+    def _learned(answer):
+        """The week in the answer that ended the sign-in, or None where there is none to go by."""
+        try:
+            return windows(answer, time.time())
+        except (OSError, ValueError):
+            return None
 
     def follow(self, leave):
         """The leave to ask is given, or it is not. Without it nothing is asked, and no sign-in is kept."""
