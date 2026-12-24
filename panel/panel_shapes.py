@@ -3,6 +3,7 @@ from dataclasses import replace
 
 from desktop_feeds import hermes_profile
 import usage
+from panel_duet import beside
 from panel_muse import OWN
 from panel_photos import BOT_FACE, photo_name
 from panel_prefs import IDS
@@ -11,6 +12,7 @@ from questions import PREFIX as QUESTION
 GROK = IDS.index("grok")
 HERMES = IDS.index("hermes")
 MUSE = IDS.index("muse")
+DUET = IDS.index("duet")
 
 
 def hermes_agent(note):
@@ -39,9 +41,10 @@ def bot_looks(rows):
     return looks
 
 
-def reply(note, bots=None, portrait=None):
+def reply(note, bots=None, portrait=None, channels=None):
     """A stored reply in the shape the page draws. A reply from one of Grok's bots carries that bot, for its head, and
-    one of Muse, where the user's own has a face (`portrait`), names that face.
+    one of Muse, where the user's own has a face (`portrait`), names that face. One of Duet carries its channel, by what
+    the user gave each (`channels`).
 
     `thread` names the conversation the reply belongs to, so the page can keep a conversation's replies together.
     """
@@ -52,7 +55,8 @@ def reply(note, bots=None, portrait=None):
             "title": note.title, "body": note.body, "full": note.body,
             "at": note.at, "unread": bool(note.unread), "agent": hermes_agent(note), "bot": bot,
             # A question is not a finished reply: the agent is waiting for the user to choose.
-            "question": note.key.startswith(QUESTION)}
+            "question": note.key.startswith(QUESTION),
+            **(beside(note, channels or {}) if note.app == DUET else {})}
 
 
 def _length(window):

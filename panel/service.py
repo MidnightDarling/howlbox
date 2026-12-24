@@ -20,6 +20,7 @@ import time
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src" / "howlbox"))
 
 import alerts  # noqa: E402
+import duet  # noqa: E402
 import feeds  # noqa: E402
 import grok  # noqa: E402
 import muse  # noqa: E402
@@ -37,6 +38,8 @@ from vendor_tool import SignedOut  # noqa: E402
 from panel_links import address, jump  # noqa: E402,F401
 from panel_asking import Asked, LastAnswer  # noqa: E402
 from panel_shapes import bot_looks, fresher, reply, usage_entry  # noqa: E402
+from panel_duet import EARLIER_NEWS, newest_news  # noqa: E402
+from panel_handed import HANDED, NEWEST, SAID  # noqa: E402
 from panel_hermes import Faces  # noqa: E402
 from panel_muse import OWN, Portrait  # noqa: E402
 from panel_photos import Photos  # noqa: E402
@@ -47,26 +50,16 @@ from panel_update import Updates, is_version  # noqa: E402
 from panel_startup import Startup  # noqa: E402
 from panel_accounts import Accounts  # noqa: E402
 from panel_sources import ACCOUNTS, ASKING, DAYS, FIGURES, HELPLESS, LEDGERS, TOLD, TOOLS, aside as _aside  # noqa: E402
-from panel_prefs import HELD, IDS, RECENT, allowed as _allowed, allowing, connected as _connected, page_settings, shown_here  # noqa: E402
+from panel_prefs import HELD, IDS, RECENT, WITHIN, allowed as _allowed, allowing, connected as _connected, listed, page_settings  # noqa: E402
 
 GROK = IDS.index("grok")
 HERMES = IDS.index("hermes")
 MUSE = IDS.index("muse")
+DUET = IDS.index("duet")
 # Seconds between two looks at the records, as in the old panel.
 PAUSE = 2.5
 # After how many seconds without news the page is told who is at work all the same. Told anything, it works out anew how long ago everybody spoke.
 SILENCE = 60
-# How many of an app's newest replies are handed to the page. Every reply that is still unread is handed over
-# besides, however old: the page counts the unread ones, and what it counts must be there to be opened. So are the
-# last few of every conversation within the days the user chose, for the page shows them (SAID in model/inbox.js).
-NEWEST = 50
-SAID = 3
-HANDED = ("select * from notes where app=?1 and (unread or rowid in "
-          "(select rowid from notes where app=?1 order by at desc,rowid desc limit ?2) or rowid in "
-          "(select id from (select id,row_number() over (partition by talk order by at desc,id desc) as place,"
-          "max(at) over (partition by talk) as latest from (select rowid as id,at,"
-          "case target when '' then k else target end as talk from notes where app=?1)) "
-          "where place<=?4 and latest>=?3)) order by at desc,rowid desc")
 DAY = 86400
 LONGEST_KEY = 400
 
@@ -79,7 +72,7 @@ def _new_reply(before, after, started):
 
 def readers():
     """What finds each app's replies, in the order of feeds.NAMES."""
-    return (feeds.gpt, feeds.antigravity, feeds.Claude().scan, hermes, grok.Grok().scan, muse.Muse().scan)
+    return (feeds.gpt, feeds.antigravity, feeds.Claude().scan, hermes, grok.Grok().scan, muse.Muse().scan, duet.scan)
 
 
 def _key(value):
@@ -122,6 +115,8 @@ class Service(Steps, Kept):
         self._move = Move(folder, self.started, default_folder)
         super().__init__(folder, Startup() if startup is None and figures is None else startup)
         self._errors = {}
+        # The apps as the page was last told of them. One can be installed, or go, while the panel runs.
+        self._apps = listed()
         self._usage = None
         # Which apps were connected at the last look, and since when each app connected later has been.
         self._was = None
@@ -168,7 +163,8 @@ class Service(Steps, Kept):
             rows = [connection.execute(HANDED, (app, NEWEST, _since(settings["recent"]), SAID)).fetchall() for app in sorted(connected)]
         bots = self._bots() if GROK in connected else {}
         portrait = self._attempt(MUSE, "face", self._portrait) if any(row[0] == MUSE for group in rows for row in group) else None
-        replies = sorted((reply(feeds.Note(*row), bots, portrait) for group in rows for row in group), key=lambda item: -item["at"])
+        channels = (self._attempt(DUET, "channels", duet.looks) or {}) if DUET in connected else {}
+        replies = newest_news(sorted((reply(feeds.Note(*row), bots, portrait, channels) for group in rows for row in group), key=lambda item: -item["at"]))
         # Each face once, for all the replies of its agent: a picture is too large to hand over with every reply.
         named = {item["agent"]["face"] for item in replies if item["agent"]}
         faces = (self._attempt(HERMES, "faces", lambda: self._faces(named)) or {}) if named else {}
@@ -187,7 +183,7 @@ class Service(Steps, Kept):
                                             days=days, ledger=ledger, helpless=helpless.get(app))
         return {
             "version": alerts.VERSION,
-            "apps": [{"id": name, "name": feeds.NAMES[IDS.index(name)]} for name in shown_here()],
+            "apps": listed(),
             "replies": replies,
             "working": self.working(),
             "faces": faces,
@@ -321,6 +317,9 @@ class Service(Steps, Kept):
         """Mark one reply read."""
         with closing(self.store().c) as connection, connection:
             connection.execute("update notes set unread=0 where k=?", (_key(key),))
+            if key.startswith(duet.NEWS):
+                # The page has the newest news of a Project alone, so that is read for all before it.
+                connection.execute(EARLIER_NEWS, {"key": key, "news": duet.NEWS})
         return True
 
     def reading(self, key):
@@ -433,6 +432,9 @@ class Service(Steps, Kept):
         store.hold = None if RECENT[page_settings(prefs)["recent"]] is None else HELD * DAY
         # A newer version is looked for only while the settings say so, and never by settings that could not be read.
         changed = self._updates.daily(sure and page_settings(prefs)["updates"])
+        apps = listed()
+        if apps != self._apps:
+            self._apps, changed = apps, True
         fresh = set()
         for app in sorted(connected):
             lists = self._look(store, app, readers[app], receipts, questions, sync)
@@ -452,7 +454,8 @@ class Service(Steps, Kept):
     def _ring(self, app, before, after, prefs):
         sound, tones, volume = alerts.read_options(prefs)
         if sound and alerts.fresh_reply(before, after, self.started):
-            self._player.play(tones[app], volume)
+            # Apps that stand under one name have one sound.
+            self._player.play(tones[IDS.index(WITHIN.get(IDS[app], IDS[app]))], volume)
 
     def watch(self, push, pause=PAUSE):
         """Keep looking at the records until stopped, and hand `push` a new snapshot whenever something changed.

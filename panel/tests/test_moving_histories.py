@@ -157,8 +157,8 @@ class AsIf(Moving):
             shutil.rmtree(folder, ignore_errors=True)
         self.now = self.at(0)
         before = self.service(self.old)
-        # The panel of that time knew no Muse.
-        before.save({"sync": False, "hidden": {**dict.fromkeys(service.IDS, False), "muse": True}})
+        # The panel of that time knew no Muse and no Duet.
+        before.save({"sync": False, "hidden": {**dict.fromkeys(service.IDS, False), "muse": True, "duet": True}})
         with self.assertLogs(level="WARNING"):
             self.look(before, 0, 10)
         before.save({"hidden": {"grok": True}})

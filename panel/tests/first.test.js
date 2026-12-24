@@ -121,9 +121,9 @@ test('the apps stand in their order: the everyday three, then Grok, Hermes and M
 });
 
 test('an app the window did not offer is not there, and nothing the window says is taken on trust', () => {
-  assert.deepEqual(arrange([{ id: 'hermes', name: 'Hermes', connected: true }]), [{ id: 'hermes', name: 'Hermes', label: 'Hermes', connected: true, usage: null, asking: false, tier: 1 }]);
+  assert.deepEqual(arrange([{ id: 'hermes', name: 'Hermes', connected: true }]), [{ id: 'hermes', name: 'Hermes', label: 'Hermes', connected: true, usage: null, asking: false, tier: 1, within: null, missing: false }]);
   assert.deepEqual(arrange([{ id: 'other' }, null, 'claude', { id: 'gpt', name: 3, connected: 'yes', usage: 'elsewhere', asking: true }]),
-    [{ id: 'gpt', name: 'gpt', label: 'ChatGPT', connected: false, usage: null, asking: false, tier: 0 }]);
+    [{ id: 'gpt', name: 'gpt', label: 'ChatGPT', connected: false, usage: null, asking: false, tier: 0, within: null, missing: false }]);
   assert.deepEqual(arrange(null), []);
 });
 

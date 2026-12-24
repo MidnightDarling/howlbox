@@ -6,14 +6,16 @@ import json
 import logging
 
 import alerts
+import duet
 import feeds
 import languages
 import muse
 
 # The panel's name for each app, in the order of feeds.NAMES.
-IDS = ("gpt", "ag", "claude", "hermes", "grok", "muse")
+IDS = ("gpt", "ag", "claude", "hermes", "grok", "muse", "duet")
 # The order a person sees the apps in, on the first run and in the panel: the everyday three, then Grok, Hermes and Muse.
-SHOWN = ("claude", "gpt", "ag", "grok", "hermes", "muse")
+# Duet is Claude as well, so it stands beside Claude Code.
+SHOWN = ("claude", "duet", "gpt", "ag", "grok", "hermes", "muse")
 MOTIONS = ("calm", "rich")
 # How many days back the conversations of a chosen app are shown; None is for as long as there are any.
 RECENT = {"1d": 1, "3d": 3, "7d": 7, "30d": 30, "all": None}
@@ -23,9 +25,35 @@ USUAL = "7d"
 HELD = max(days for days in RECENT.values() if days)
 
 
+# An app that stands under the name of another wherever the user sees them: in one tab, on one leave, with one sound. Then
+# what the two are called together, and what it is called beside the other.
+WITHIN = {"duet": "claude"}
+FAMILY = {"claude": "Claude"}
+LABEL = {"duet": "Duet"}
+
+
 def shown_here():
-    """The apps of SHOWN that can be read on this system. Where Muse keeps its chat is known only for macOS."""
-    return tuple(name for name in SHOWN if name != "muse" or muse.CACHE is not None)
+    """The apps of SHOWN that can be read on this system. Where Muse and Duet keep what was said is known only for macOS."""
+    absent = {name for name, place in (("muse", muse.CACHE), ("duet", duet.LIBRARY)) if place is None}
+    return tuple(name for name in SHOWN if name not in absent)
+
+
+def kin(name):
+    """The apps on this system that stand under one name with this one, itself among them."""
+    home = WITHIN.get(name, name)
+    return tuple(other for other in shown_here() if WITHIN.get(other, other) == home)
+
+
+def absent():
+    """The apps that are shown where they are not, and then cannot be connected."""
+    return set() if duet.here() else {"duet"}
+
+
+def listed():
+    """Those apps as the page is told of them: each with its name, and which of them stand under one."""
+    missing = absent()
+    return [{"id": name, "name": feeds.NAMES[IDS.index(name)], **({"within": WITHIN[name], "label": LABEL[name]} if name in WITHIN else {}),
+             **({"family": FAMILY[name]} if name in FAMILY else {}), **({"missing": True} if name in missing else {})} for name in shown_here()]
 
 
 def load(path):
@@ -161,6 +189,9 @@ def merged(prefs, settings):
         now["tones"] = _tones(now["tones"], tones)
     if isinstance(hidden, dict):
         now["hidden"] = {name: hidden[name] if isinstance(hidden.get(name), bool) else off for name, off in now["hidden"].items()}
+        # One that is not here can be disconnected, and not connected.
+        was = page_settings(prefs)["hidden"]
+        now["hidden"].update((name, True) for name in absent() if was[name])
     visible = [feeds.NAMES[at] for at, name in enumerate(IDS) if not now["hidden"][name]]
     # Leave to ask a vendor ends when its app is disconnected: connecting the app again asks the user again.
     asking = [name for name, on in zip(feeds.NAMES, allowed(prefs)) if on and name in visible]

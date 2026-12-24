@@ -126,3 +126,42 @@ test('the foot says which version this is and lets the user look for a newer one
   assert.equal(foot.querySelector('.ver').textContent, 'v1.0.0');
   assert.deepEqual(foot.querySelectorAll('button').map((key) => key.textContent), [text.lookNow, text.quit]);
 });
+
+const FAMILY = [{ id: 'claude', name: 'Claude Code', family: 'Claude' }, { id: 'duet', name: 'Claude Duet', label: 'Duet', within: 'claude' }, { id: 'gpt', name: 'GPT' }];
+const boxes = (root) => root.querySelectorAll('.ck').map((box) => [box.getAttribute('aria-label'), box.getAttribute('aria-checked'), box.getAttribute('aria-disabled') === 'true']);
+
+test('Claude has one line in setup, with a check for each of its apps and one sound for both', (t) => {
+  const { root, store } = setup(t, { apps: FAMILY, settings: { hidden: { claude: false, duet: true, gpt: false } } });
+  assert.deepEqual(boxes(root), [[text.showApp('Claude Code'), 'true', false], [text.showApp('Claude Duet'), 'false', false], [text.showApp('GPT'), 'true', false]]);
+  assert.equal(root.querySelectorAll('.trig').length, 2);
+  root.querySelectorAll('.ck')[1].click();
+  assert.deepEqual(store.get().settings.hidden, { claude: false, duet: false, gpt: false });
+  root.querySelectorAll('.ck')[0].click();
+  assert.deepEqual(store.get().settings.hidden, { claude: true, duet: false, gpt: false });
+  assert.equal(root.querySelectorAll('.trig')[0].classList.contains('muted'), false, 'the sound is still that of Duet');
+});
+
+test('Duet cannot be switched on where its app is not, but one that is on can be switched off', (t) => {
+  const apps = FAMILY.map((app) => (app.id === 'duet' ? { ...app, missing: true } : app));
+  const { root, store } = setup(t, { apps, settings: { hidden: { claude: false, duet: true } } });
+  assert.deepEqual(boxes(root)[1], [`${text.showApp('Claude Duet')}, ${text.needsApp}`, 'false', true]);
+  root.querySelectorAll('.ck')[1].click();
+  assert.equal(store.get().settings.hidden.duet, true);
+  assert.ok(root.querySelectorAll('small').some((node) => node.textContent === text.needsApp && !node.hidden));
+  const on = setup(t, { apps, settings: { hidden: { claude: false, duet: false } } });
+  assert.deepEqual(boxes(on.root)[1], [text.showApp('Claude Duet'), 'true', false]);
+});
+
+test('where Claude Code is the only one, its line is like any other', (t) => {
+  const { root } = setup(t, { apps: [{ id: 'claude', name: 'Claude Code', family: 'Claude' }, { id: 'gpt', name: 'GPT' }] });
+  assert.equal(root.querySelectorAll('.family').length, 0);
+});
+
+test('the line of Claude follows which apps there are', (t) => {
+  const { root, store } = setup(t, { apps: FAMILY.filter((app) => app.id !== 'duet') });
+  assert.equal(root.querySelectorAll('.family').length, 0);
+  store.set((now) => ({ ...now, apps: FAMILY }));
+  assert.deepEqual(boxes(root).map(([label]) => label), [text.showApp('Claude Code'), text.showApp('Claude Duet'), text.showApp('GPT')]);
+  store.set((now) => ({ ...now, apps: FAMILY.filter((app) => app.id !== 'duet') }));
+  assert.equal(root.querySelectorAll('.family').length, 0);
+});

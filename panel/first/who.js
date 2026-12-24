@@ -4,7 +4,7 @@
 
 import { el, flag, mark, replay, say } from '../scripts/dom.js';
 import { SIGNS, noise } from './field.js';
-import { anyConnected, withApp } from './order.js';
+import { anyConnected, inFamily, withApp } from './order.js';
 
 /** When the first name is said after the page has opened, the time between two names, and how long one takes, in ms. */
 const FIRST = 700;
@@ -106,6 +106,15 @@ export function deciding({ host, get, set, choose, struck, refused }) {
     set(id, now);
     if (unkept(answer) || now.connected) refused(id);
   };
+  const place = async (id, on, asking) => {
+    const newest = begin(id);
+    set(id, { connected: on, asking });
+    if (on) struck(id);
+    const now = heard(id, await host.connect(id, on, asking));
+    if (!newest()) return;
+    set(id, now);
+    if (now.connected !== on || now.asking !== asking) refused(id, true);
+  };
   const allow = async (id) => {
     const newest = begin(id);
     const now = heard(id, await host.allow(id));
@@ -121,6 +130,8 @@ export function deciding({ host, get, set, choose, struck, refused }) {
     /** Connect an app, and let it ask its vendor too when `asking` was switched on. */
     connect: (id, asking) => track(connect(id, asking)),
     disconnect: (id) => track(disconnect(id)),
+    /** Switch one of the apps that stand under a connected name, while their leave stays open. */
+    place: (id, on, asking) => track(place(id, on, asking)),
     /** Let a connected app ask its vendor. Answers whether the window kept it, or null when a newer decision overtook the question. */
     allow: (id) => track(allow(id)),
     /** Resolves once every decision, and whatever followed from it, has been answered. */
@@ -132,40 +143,55 @@ export function deciding({ host, get, set, choose, struck, refused }) {
  * Bring the names to the page. `host` asks the window: `connect(id, on, asking)` and `allow(id)` answer what it
  * keeps now, or false when it gave no answer. `changed()` is called after every change, `lit(id)` when an app was
  * connected, and `chose(app, y, name)` when a name was pressed (it stands `y` px down the list, and `name` is its
- * key) or, with null, when none is chosen.
+ * key, with the app whose switch has the focus if one has) or, with null, when none is chosen. Apps that stand under one name have one key: `app` then has them all in
+ * `places`, and is connected as soon as one of them is.
  */
 export function mountWho(root, given, { text, host, changed, lit, chose, still }) {
   let [apps, chosen] = [given, null];
-  const press = (id) => choose(chosen === id ? null : id);
-  const keys = apps.map((app, index) => key(app, index, press));
+  // The apps under one name that were last asked to be connected, for a leave that comes back because one could not be.
+  let tried = [];
+  const press = (id) => {
+    tried = [];
+    choose(chosen === id ? null : id);
+  };
+  const named = () => apps.filter((app) => !app.within);
+  const keys = new Map(named().map((app, index) => [app.id, key(app, index, press)]));
   const at = (id) => apps.findIndex((app) => app.id === id);
-  const draw = () => apps.forEach((app, index) => {
-    keys[index].classList.toggle('on', app.connected);
-    keys[index].classList.toggle('chosen', app.id === chosen);
-    flag(keys[index], 'aria-expanded', app.id === chosen);
-    mark(keys[index], 'aria-label', text.state(app.name, app.connected));
+  const home = (id) => apps[at(id)].within ?? id;
+  const draw = () => named().forEach((app) => {
+    const [mine, family] = [keys.get(app.id), inFamily(apps, app.id)];
+    const on = anyConnected(family);
+    mine.classList.toggle('on', on);
+    mine.classList.toggle('chosen', app.id === chosen);
+    flag(mine, 'aria-expanded', app.id === chosen);
+    mark(mine, 'aria-label', text.state(family.length > 1 ? app.label : app.name, on));
   });
   const set = (id, fields) => {
     apps = withApp(apps, id, fields);
     draw();
     changed();
   };
-  function choose(id) {
+  function choose(id, held = null) {
     chosen = id;
     draw();
-    return id === null ? chose(null) : chose(apps[at(id)], keys[at(id)].offsetTop, keys[at(id)]);
+    if (id === null) return chose(null);
+    const family = inFamily(apps, id);
+    return chose(family.length > 1 ? { ...apps[at(id)], places: family.map((app) => ({ ...app, tried: tried.includes(app.id) })) } : apps[at(id)], keys.get(id).offsetTop, keys.get(id), held);
   }
   const struck = (id) => {
-    replay(keys[at(id)], 'struck');
-    lit(id);
+    replay(keys.get(home(id)), 'struck');
+    lit(home(id));
   };
   mark(root, 'aria-label', text.apps);
-  root.append(...keys);
+  root.append(...keys.values());
   draw();
+  const acts = deciding({ host, set, choose, struck, get: (id) => apps[at(id)], refused: (id, held) => choose(home(id), held ? id : null) });
   return {
-    ...deciding({ host, set, choose, struck, get: (id) => apps[at(id)], refused: (id) => choose(id) }),
+    ...acts,
+    /** Which apps under one name are asked to be connected now: these alone are chosen if their leave comes back. */
+    trying: (ids) => { tried = ids; },
     /** The names are said, one after another. */
-    arrive: () => apps.forEach((app, index) => setTimeout(() => speak(keys[index], app.label, still), still ? 0 : FIRST + index * BETWEEN)),
+    arrive: () => named().forEach((app, index) => setTimeout(() => speak(keys.get(app.id), app.label, still), still ? 0 : FIRST + index * BETWEEN)),
     any: () => anyConnected(apps),
     choose,
     holds: (node) => root.contains(node),

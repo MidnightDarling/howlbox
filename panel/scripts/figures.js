@@ -1,7 +1,8 @@
 // The small figure that stands for each app beside a reply: Clawd for Claude, Jolly for Muse,
 // the four-point star for Antigravity, the head or photo of the bot that spoke for Grok, the face the user gave their Muse, the face of
-// the agent that spoke for Hermes, and the app's own mark for the rest.
+// the agent that spoke for Hermes, Clawd with the mark of its channel for Claude Duet, and the app's own mark for the rest.
 
+import { inChannel } from './channels.js';
 import { el, picture, shape } from './dom.js';
 import { dim } from './feel.js';
 import { headOf } from './model/heads.js';
@@ -31,6 +32,7 @@ const JOLLY = `
 
 const OWN = {
   claude: () => picture(CLAWD),
+  duet: () => picture(CLAWD),
   muse: () => picture(JOLLY),
   ag: () => el('span', { class: 'gem' }, el('i', { class: 'gw' }, el('b')), el('i', { class: 'gm' }, el('b')), el('b', { class: 'gs' })),
 };
@@ -64,16 +66,16 @@ function agentFace({ color, picture: image }) {
 
 /**
  * An app's figure, the head of `bot` when the reply came from one of Grok's bots, or the face of
- * the agent that said it when Hermes gave that agent one. `light(on)` makes it bright or sinks it
+ * the agent that said it when Hermes gave that agent one. A conversation with Claude Duet has its `channel`. `light(on)` makes it bright or sinks it
  * into the panel; one that was bright lets go of its light slowly.
  */
-export function figure(id, bot = null, face = null) {
-  const made = bot?.photo ? () => agentFace({ color: null, picture: bot.photo }) : bot && typeof bot === 'object' ? () => head(bot) : face?.picture || face?.color ? () => agentFace(face) : (OWN[id] ?? (() => glyph(id)));
+export function figure(id, bot = null, face = null, channel = null) {
+  const made = channel ? () => inChannel(picture(CLAWD), channel) : bot?.photo ? () => agentFace({ color: null, picture: bot.photo }) : bot && typeof bot === 'object' ? () => head(bot) : face?.picture || face?.color ? () => agentFace(face) : (OWN[id] ?? (() => glyph(id)));
   const node = made();
   node.setAttribute('aria-hidden', 'true');
   let bright = false;
   const light = (on) => {
-    const sink = () => node.classList.toggle('off', !on);
+    const sink = () => [node, ...node.querySelectorAll('.clawd')].forEach((part) => part.classList.toggle('off', !on));
     if (bright && !on) dim(node, sink);
     else sink();
     bright = on;

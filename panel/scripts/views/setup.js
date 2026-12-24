@@ -9,6 +9,7 @@ import { tonesChanged } from '../model/tones.js';
 import { withSettings, withUi } from '../store.js';
 import { LANGUAGES } from '../strings.js';
 import { explained, level, segment, toggle } from './controls.js';
+import { familyLine } from './family-line.js';
 import { foot } from './foot.js';
 import { scrollBody } from './inbox.js';
 import { toneSelect } from './tone-select.js';
@@ -125,6 +126,10 @@ function appLine(app, row, store) {
   return { node, update };
 }
 
+/** The apps that have a line of their own: those that stand under the name of no other. */
+const named = (state) => state.apps.filter((app) => !app.within);
+const isShared = (state, app) => state.apps.some((one) => one.within === app.id);
+
 function apps(store) {
   const cap = el('p', { class: 'cap' });
   const restore = el('button', { type: 'button', class: 'tl', on: { click: () => set(store, { tones: {} }) } });
@@ -134,7 +139,8 @@ function apps(store) {
   let words = null;
   // The list of apps can arrive after the view was made, when the first look at the records failed.
   const make = (app) => {
-    const line = appLine(app, current.apps.indexOf(app), store);
+    const [row, shared] = [named(current).indexOf(app), isShared(current, app)];
+    const line = shared ? familyLine(app, row > 0, CHECK, store) : appLine(app, row, store);
     return { node: line.node, update: () => line.update(current, words) };
   };
   const update = (state, text) => {
@@ -144,7 +150,8 @@ function apps(store) {
     say(restore, text.resetSounds);
     restore.classList.toggle('gone', !changed);
     restore.disabled = !changed;
-    lines = arrange(node, lines, state.apps, (app) => app.id, make, 1);
+    // A line is made anew when another app comes to stand under its name, or leaves it.
+    lines = arrange(node, lines, named(state), (app) => `${app.id}${isShared(state, app) ? '+' : ''}`, make, 1);
   };
   return { node, update };
 }

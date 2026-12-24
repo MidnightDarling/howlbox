@@ -43,6 +43,22 @@ function bot(raw, faces) {
   return photo ? { ...rest, photo } : rest;
 }
 
+/** The channel of Claude Duet a reply was said in, or the Project it tells of. */
+function channel(raw) {
+  if (!isRecord(raw)) return null;
+  return { icon: text(raw.icon), color: text(raw.color), folder: text(raw.folder), project: raw.project === true };
+}
+
+/**
+ * An app. One that stands under the name of another says under whose (`within`) and what it is called beside it (`label`),
+ * and that other what they are called together (`family`). One whose records are not here is `missing`.
+ */
+function app(raw) {
+  const { label, family, within } = raw;
+  const shares = only({ label, family, within }, (name) => typeof name === 'string' && name !== '');
+  return { id: raw.id, name: text(raw.name) || raw.id, ...shares, ...(raw.missing === true ? { missing: true } : {}) };
+}
+
 function reply(raw, faces) {
   if (!isRecord(raw) || typeof raw.id !== 'string' || typeof raw.app !== 'string' || !Number.isFinite(raw.at)) return null;
   return {
@@ -58,6 +74,9 @@ function reply(raw, faces) {
     agent: agent(raw.agent, faces),
     bot: bot(raw.bot, faces),
     question: raw.question === true,
+    channel: channel(raw.channel),
+    // Word that something was said, where what it was is not on this computer.
+    news: raw.news === true,
   };
 }
 
@@ -109,7 +128,7 @@ export function records(raw) {
   // The faces of the agents that spoke come once, beside the replies: a picture is too large to repeat with each one.
   const faces = Object.fromEntries(Object.entries(record(given.faces)).map(([name, raw]) => [name, face(raw)]).filter(([, found]) => found));
   return {
-    apps: list(given.apps).filter((app) => isRecord(app) && typeof app.id === 'string').map((app) => ({ id: app.id, name: text(app.name) || app.id })),
+    apps: list(given.apps).filter((raw) => isRecord(raw) && typeof raw.id === 'string').map(app),
     replies: list(given.replies).map((raw) => reply(raw, faces)).filter(Boolean),
     working: workingOf(given.working),
     usage: only(given.usage, isRecord),

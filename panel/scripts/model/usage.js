@@ -90,15 +90,18 @@ export function kindOf(entry, allowed) {
 /** When a window was last observed: a figure older than the rest of its card says so itself. */
 const seenAt = (entry, window) => window.updatedAt ?? entry.updatedAt;
 
+/** What is known of an app's usage. A tab can stand for another app in it while its own is switched off: then there is nothing to show of it. */
+const usageOf = (state, id) => (state.settings.hidden[id] ? undefined : state.usage[id]);
+
 /** The apps on screen whose vendor is asked again when somebody comes to look: those that may ask, and have no figure or one that is more than a moment old. */
 export function outdated(state, now) {
   const oldest = (entry) => Math.min(entry.updatedAt, ...(entry.windows ?? []).map((window) => seenAt(entry, window)));
-  return shownApps(state).map((app) => app.id).filter((id) => state.usage[id]?.onRequest === true && !(now - oldest(state.usage[id]) < JUST_NOW));
+  return shownApps(state).map((app) => app.id).filter((id) => usageOf(state, id)?.onRequest === true && !(now - oldest(state.usage[id]) < JUST_NOW));
 }
 
 /** Whether an app has something to show in the usage view without asking first. */
 export function hasUsage(state, id) {
-  const kind = kindOf(state.usage[id], state.usageAllowed[id] === true);
+  const kind = kindOf(usageOf(state, id), state.usageAllowed[id] === true);
   return kind !== null && kind !== 'ask';
 }
 
@@ -284,7 +287,7 @@ export function cards(state, now, words) {
   const { app: chosen, openUsage } = state.ui;
   return shownApps(state)
     .map((app) => {
-      const entry = state.usage[app.id];
+      const entry = usageOf(state, app.id);
       const kind = kindOf(entry, state.usageAllowed[app.id] === true);
       const single = chosen === app.id;
       const base = { app, kind, shown: chosen === ALL ? kind !== 'ask' : single };

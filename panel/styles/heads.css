@@ -65,3 +65,47 @@
 .head.ball.off .hl {
   fill: rgba(255, 255, 255, .06);
 }
+
+/* A conversation with Claude Duet: Clawd, moved up a little to make room, and at his lower right the mark of the channel in
+   its color. Both of his eyes stay free. */
+.duo {
+  position: relative;
+  top: -2.5px;
+  left: -2.5px;
+  flex: none;
+  display: block;
+}
+
+.chan {
+  position: absolute;
+  right: -5.5px;
+  bottom: -8px;
+  display: grid;
+  place-items: center;
+  width: 11px;
+  height: 11px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--tint) 24%, #19191b);
+  box-shadow: 0 0 0 1.25px #19191b;
+}
+
+.chan svg {
+  display: block;
+  width: 8.5px;
+  height: 8.5px;
+  fill: none;
+  stroke: var(--tint);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.chan .dot {
+  fill: var(--tint);
+  stroke: none;
+}
+
+/* Read: the mark lets go of its color with him. */
+.duo.off .chan {
+  --tint: #62626a;
+}
