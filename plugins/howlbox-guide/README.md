@@ -19,7 +19,7 @@ Then "install Howlbox", "Howlbox won't open" or "update Howlbox" is enough.
 | Agent | In a terminal |
 | --- | --- |
 | Claude Code | `claude plugin install howlbox-guide --marketplace MidnightDarling/howlbox` |
-| Codex | `codex plugin marketplace add MidnightDarling/howlbox`, then `codex plugin add howlbox-guide@howlbox` |
+| Codex | `codex plugin marketplace add MidnightDarling/howlbox --sparse .agents/plugins --sparse plugins`, then `codex plugin add howlbox-guide@howlbox` |
 | Antigravity | `agy plugin install https://github.com/MidnightDarling/howlbox/tree/main/plugins/howlbox-guide` |
 | Grok Build | `grok plugin install "MidnightDarling/howlbox#plugins/howlbox-guide"` |
 | Hermes | `hermes plugins install MidnightDarling/howlbox/plugins/howlbox-guide`, and yes when it asks whether to enable it |
@@ -27,7 +27,7 @@ Then "install Howlbox", "Howlbox won't open" or "update Howlbox" is enough.
 
 Grok Build also finds the plugins that Claude Code has on the same computer, so there is nothing to install twice. That is Grok Build in the terminal. Its window, the Agents Window, takes a list of plugins like ours only on a Teams or Enterprise plan, where an admin adds the address of this repository under Dashboard, Plugins & MCPs. We have not tried that one.
 
-Once Codex knows our list, the ChatGPT app has it among its plugins as well, under the name Howlbox.
+With the two `--sparse`, Codex fetches our plugins in seconds and not the whole repository, which takes minutes. Once it knows our list, the ChatGPT app has it among its plugins as well, under the name Howlbox.
 
 ## What it does on your Mac
 
