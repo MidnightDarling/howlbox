@@ -11,6 +11,7 @@ Howlbox can also read how much of your subscription you have used. The figures a
 | Antigravity | 5 hours, week, each for Google’s own models and for Claude’s | Google’s own `agy usage --json`, if the tool is installed, in version 1.5.28 or newer. | Yes, only after you allow it, at the moments named below |
 | Grok | Week, or month | The weekly figure that Grok Bot, the desktop app, keeps for itself, with its reset time. If you allow it, the command-line `grok` is asked as well: a 1.x with the request behind its own `/usage` screen (`x.ai/billing`), a 2.x with `grok usage --json`. | Only if you switch on live usage, at the moments named below |
 | Hermes | 5 hours, week, month | The limits of the Kimi coding plan whose key Hermes works with, through Hermes’s own `hermes usage --json`. Hermes needs a small plugin for it, which we offer. | Yes, only after you allow it, at the moments named below |
+| Muse | Week | muse.ai itself, as the settings page of Muse asks it. You sign in there once, in a window that the switch opens. On macOS 14 or newer. | Yes, only after you allow it, at the moments named below |
 
 **When a tool is asked.** When the panel starts, after a new reply of that app, when you come to look at the usage view and a figure in it is more than a minute old, and when you press the refresh key; otherwise at most every five minutes. Two questions are at least fifteen seconds apart. One that failed is put again after half a minute, and then at growing intervals.
 

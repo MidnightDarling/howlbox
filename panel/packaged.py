@@ -18,7 +18,7 @@ import tempfile
 
 CHECK = "--self-check"
 # Every place the panel works out from where one of its own files lies: the module, and its name for the place.
-PLACES = (("app", "PAGE"), ("panel_first", "PAGE"), ("panel_first", "POEM"), ("panel_wake", "PAGE"), ("panel_hall", "PAGE"),
+PLACES = (("app", "PAGE"), ("panel_first", "PAGE"), ("panel_first", "POEM"), ("panel_wake", "PAGE"), ("panel_hall", "PAGE"), ("panel_muse_web", "SCRIPT"),
           ("panel_dock", "ICON"), ("panel_gallery", "OWN"))
 # The modules that put the folder of the shared readers on the search path, again from where they lie.
 SHARED = ("app", "service")

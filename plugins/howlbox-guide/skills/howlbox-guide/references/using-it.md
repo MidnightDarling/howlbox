@@ -17,7 +17,7 @@ The first run names only apps that have records on this Mac, setup shows all fiv
 
 ## How much of a plan is used
 
-What an app writes down on this Mac is shown as soon as the app is connected. For figures that are up to date, some cards offer a second switch, which has the vendor's own tool ask. That goes online, with the login the tool already has, and Howlbox never sees it. The [usage guide](https://github.com/MidnightDarling/howlbox/blob/main/docs/usage.md) says what each card needs.
+What an app writes down on this Mac is shown as soon as the app is connected. For figures that are up to date, some cards offer a second switch, which has the vendor's own tool ask. That goes online, with the login the tool already has, and Howlbox never sees it. Muse has no such tool: its switch opens muse.ai in a window, and the user signs in there themself. Never sign in for them or ask for their password. The [usage guide](https://github.com/MidnightDarling/howlbox/blob/main/docs/usage.md) says what each card needs.
 
 ## Starting at login
 

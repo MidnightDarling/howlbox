@@ -319,6 +319,11 @@
   background: var(--white-key);
 }
 
-.usw:active i {
+.usw:active i,
+.usw[aria-checked='true'] i {
   transform: translateX(16px);
+}
+
+.usw[aria-checked='true'] i {
+  background: var(--white-key);
 }

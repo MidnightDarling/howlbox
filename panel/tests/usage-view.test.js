@@ -163,6 +163,23 @@ test('so does one that is too old, on each kind of card', (t) => {
   }
 });
 
+test('for Muse the switch is what opens the window to sign in, on a card without figures and beside figures that have gone old', (t) => {
+  const muse = { app: { id: 'muse', name: 'Muse' } };
+  const { root, give } = mounted(t, { windows: [], onRequest: true, signedOut: true }, undefined, muse);
+  const line = () => root.querySelector('.uask');
+  const words = () => line().children.map((part) => part.textContent).join('');
+  assert.equal(line().querySelector('.usw').hidden, false);
+  assert.ok(words().includes('Muse') && !words().includes('undefined'));
+  const before = words();
+  give({ windows: [], onRequest: true, signedOut: true, signingIn: true }, true);
+  assert.deepEqual([line().querySelector('.usw').hidden, line().querySelector('.usw').getAttribute('aria-checked')], [false, 'true'], 'it is on while the window is open');
+  assert.notEqual(words(), before);
+  give({ ...told(300), signedOut: true }, true);
+  assert.deepEqual([line().hidden, line().querySelector('.usw').hidden, line().querySelector('.usw').getAttribute('aria-checked')], [false, false, 'false']);
+  give(told(300), true);
+  assert.equal(line().hidden, true);
+});
+
 test('without any figures the switch leaves a word that an answer is awaited, and who comes back to look asks again', async (t) => {
   const { root, has, go, give, asked } = visits(t, ENTRIES.ask);
   root.querySelector('.usw').click();
