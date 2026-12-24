@@ -3,7 +3,9 @@ import sys
 
 import system
 
-LANGUAGES = {"en": "English", "zh-CN": "简体中文", "de": "Deutsch"}
+LANGUAGES = {"en": "English", "zh-CN": "简体中文", "zh-TW": "繁體中文", "de": "Deutsch"}
+# What says in a tag that its Chinese is written in traditional characters: the script or, as on Windows, the place alone.
+TRADITIONAL = {"Hant", "TW", "HK", "MO"}
 APP_NAMES = {"en": "Agent Inbox", "zh-CN": "Agent通知", "de": "Agent Inbox"}
 # Spoken where the user has chosen none and the system names none of ours.
 DEFAULT = "en"
@@ -103,14 +105,19 @@ TEXT = {
 }
 
 
+def _ours(tag):
+    """The one of our languages for somebody who prefers the one this tag names, such as zh-Hant-TW, or None."""
+    family, *more = tag.split("-")
+    if family in ("zh", "yue"):  # Who prefers Cantonese reads Chinese here, as in the apps of macOS.
+        return "zh-TW" if "Hans" not in more and TRADITIONAL.intersection(more) else "zh-CN"
+    return family if family in LANGUAGES else None
+
+
 def language(value):
     """The language to speak: `value` where the user has chosen it, else the first of the system's that we speak."""
     if isinstance(value, str) and value in LANGUAGES:
         return value
-    # A tag begins with the language, and script and country follow. Traditional Chinese (zh-Hant) has no words of its own yet and gets the simplified ones.
-    ours = {code.split("-")[0]: code for code in LANGUAGES}
-    spoken = (ours.get(tag.split("-")[0]) for tag in system.preferred_languages())
-    return next(filter(None, spoken), DEFAULT)
+    return next(filter(None, map(_ours, system.preferred_languages())), DEFAULT)
 
 
 # Wording that names a Windows-only place, and what to say on macOS instead.

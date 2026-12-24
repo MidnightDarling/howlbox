@@ -103,7 +103,7 @@ Give each app a sound or mute it. Alongside the woodblock, strings and water dro
 
 Pin the panel above other windows or let it slip behind them. **Economy** keeps it still when idle. **Rich** sends light across the text and sets the little figure dancing. In project measurements, the two modes used about 0.3% and 40% of one CPU core at idle, respectively. Your Mac may differ.
 
-The interface is available in English, Simplified Chinese and German.
+The interface is available in English, Simplified and Traditional Chinese, and German.
 
 </details>
 

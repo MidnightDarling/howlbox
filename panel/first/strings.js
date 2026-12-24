@@ -23,6 +23,28 @@ export const TEXTS = {
     connect: '连接',
     disconnect: '断开',
   },
+  'zh-TW': {
+    skip: '略過',
+    later: '先不連接',
+    enter: '去聽它們',
+    apps: '這台電腦上的 App',
+    state: (name, on) => `${name}，${on ? '已連接' : '未連接'}`,
+    replies: '讀它留在這台電腦上的回覆',
+    repliesTip: '只在這台電腦上讀。不上傳，也不碰它的登入資訊。',
+    usageHere: '讀它記在這台電腦上的用量',
+    usageHereTip: '同樣只讀本機的紀錄，不連網。',
+    read: { claude: { replies: '讀它留在這台電腦上的回覆和步驟' }, grok: { replies: '讀 Grok Bot 留在這台電腦上的回覆', usageHere: '讀 Grok Bot 記在這台電腦上的用量' } },
+    usageAsks: '向原廠的工具詢問用量',
+    usageAsksTip: '這一項會連網：由原廠的工具去問，面板每次啟動、收到新回覆、你來看用量頁或按重新整理時問一次，平時大約每五分鐘一次。沒勾選就不會問；中斷 App 連接時，這項許可也會一起收回。',
+    usagePlans: {
+      hermes: {
+        line: '請 hermes 去問 Kimi 方案的用量',
+        tip: '這一項會連網：hermes 用它自己存著的金鑰去問 Kimi。問到的是整個方案的用量，和你共用這個方案的人也算在內。面板每次啟動、收到新回覆、你來看用量頁或按重新整理時問一次，平時大約每五分鐘一次。沒勾選就不會問；中斷 App 連接時，這項許可也會一起收回。',
+      },
+    },
+    connect: '連接',
+    disconnect: '中斷連接',
+  },
   en: {
     skip: 'Skip',
     later: 'Not now',

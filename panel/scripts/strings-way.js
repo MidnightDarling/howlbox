@@ -40,6 +40,35 @@ export const zh = {
   },
 };
 
+export const tw = {
+  now: '此刻',
+  waits: '在等你',
+  actions: (count) => `${count} 個動作`,
+  took: length('小時', '分', '秒', ' '),
+  earlier: (count) => `更早的 ${count} 步`,
+  failed: '沒有成功',
+  did: {
+    read: (count, what) => (what ? `讀了 ${what}` : `讀了 ${count} 個檔案`),
+    edit: (count, what) => (what ? `改了 ${what}` : `改了 ${count} 處`),
+    run: (count, what) => what || `跑了 ${count} 個指令`,
+    look: (count) => `找了 ${count} 次`,
+    web: (count) => `在網頁上做了 ${count} 步`,
+    ask: (count, what) => (what ? `請幫手去做：${what}` : `請了 ${count} 個幫手`),
+    use: (count, what) => (what ? `用了 ${what}` : `用了 ${count} 次工具`),
+    wait: () => '問了你',
+  },
+  does: {
+    read: (count, what) => (what ? `正在讀 ${what}` : '正在讀檔案'),
+    edit: (count, what) => (what ? `正在改 ${what}` : '正在改檔案'),
+    run: (count, what) => what || '正在跑指令',
+    look: () => '正在找',
+    web: () => '正在看網頁',
+    ask: (count, what) => (what ? `正在請幫手去做：${what}` : '正在請幫手'),
+    use: (count, what) => (what ? `正在用 ${what}` : '正在用工具'),
+    wait: () => '有事問你',
+  },
+};
+
 const many = (count, one, more) => (count === 1 ? `1 ${one}` : `${count} ${more}`);
 
 export const en = {

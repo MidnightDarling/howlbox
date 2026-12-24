@@ -55,4 +55,4 @@ What went wrong is noted in `~/Library/Application Support/Howlbox/panel.log`: w
 open "/Applications/Howlbox.app" --args --mock --language=en
 ```
 
-`zh-CN` and `de` work as well. This reads nothing and saves nothing. An open panel has to be put away first.
+`zh-CN`, `zh-TW` and `de` work as well. This reads nothing and saves nothing. An open panel has to be put away first.

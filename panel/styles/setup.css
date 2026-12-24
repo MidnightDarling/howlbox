@@ -139,6 +139,10 @@
   --opt: 45px;
 }
 
+.seg.names {
+  --opt: 65px;
+}
+
 .seg {
   position: relative;
   display: flex;

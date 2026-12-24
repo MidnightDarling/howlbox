@@ -125,7 +125,7 @@ test('an app with both local records and a vendor tool shows both lines and lets
 });
 
 test('the leave for Claude says that the steps on the way to a reply are read, and that of no other app does', (t) => {
-  const STEPS = { 'zh-CN': '步骤', en: 'steps', de: 'Schritte' };
+  const STEPS = { 'zh-CN': '步骤', 'zh-TW': '步驟', en: 'steps', de: 'Schritte' };
   for (const [language, word] of Object.entries(STEPS)) {
     for (const [id, says] of [['claude', true], ['gpt', false], ['ag', false], ['grok', false], ['hermes', false]]) {
       const sheet = sheetOf(t, { id, label: id, usage: 'here', connected: false, asking: false }, language);

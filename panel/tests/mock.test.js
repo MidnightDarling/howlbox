@@ -31,7 +31,7 @@ function arrivals(code) {
 const shape = (state) => state.replies.map((reply) => [reply.id, reply.app, reply.thread, reply.at, reply.unread, reply.full !== null]);
 
 test('the made-up data speaks every language the panel speaks', () => {
-  assert.deepEqual(CODES, ['zh-CN', 'en', 'de']);
+  assert.deepEqual(CODES, ['zh-CN', 'zh-TW', 'en', 'de']);
   for (const code of CODES) {
     const state = snapshot(NOW, code);
     assert.equal(state.settings.language, code);
@@ -51,15 +51,14 @@ test('the English and the German made-up data hold no Chinese', () => {
   assert.ok(words(snapshot(NOW, 'zh-CN')).some((text) => HAN.test(text)), 'the Chinese one is in Chinese');
 });
 
-test('the three languages tell the same story', () => {
+test('every language tells the same story', () => {
   const [first, ...rest] = CODES.map((code) => snapshot(NOW, code));
   for (const other of rest) {
     assert.deepEqual(shape(other), shape(first));
     assert.deepEqual(Object.keys(other.usage), Object.keys(first.usage));
   }
   const counts = CODES.map((code) => arrivals(code).map((reply) => reply.app));
-  assert.deepEqual(counts[1], counts[0]);
-  assert.deepEqual(counts[2], counts[0]);
+  for (const other of counts) assert.deepEqual(other, counts[0]);
 });
 
 test('without a language, or with one the panel does not speak, the made-up data is in Chinese as before', () => {
@@ -91,7 +90,7 @@ test('the made-up data shows the usage of every app that has any, and only where
 });
 
 test('Claude has the week of a single model under its own', () => {
-  for (const [code, week] of [['en', 'Fable, this week'], ['de', 'Fable, diese Woche'], ['zh-CN', 'Fable 本周']]) {
+  for (const [code, week] of [['en', 'Fable, this week'], ['de', 'Fable, diese Woche'], ['zh-CN', 'Fable 本周'], ['zh-TW', 'Fable 本週']]) {
     const claude = cards(snapshot(NOW, code), NOW, stringsFor(code)).find((card) => card.app.id === 'claude');
     assert.equal(claude.more.at(-1).label, week);
   }

@@ -37,12 +37,12 @@ def read(path):
 
 
 def said(page):
-    """The words of a page's `strings.js`, each as it is in English, Chinese and German."""
+    """The words of a page's `strings.js`, each as it is in English, in Simplified and in Traditional Chinese, and in German."""
     entries = {}
-    for _, code, table in re.findall(r"^( *)(?:const )?'?(zh|en|de)(?:-CN')?(?: =|:) \{$(.*?)^\1\}[;,]$", (ROOT / page).read_text("utf8"), re.M | re.S):
+    for _, code, table in re.findall(r"^( *)(?:const )?'?(zh-CN|zh-TW|zh|tw|en|de)'?(?: =|:) \{$(.*?)^\1\}[;,]$", (ROOT / page).read_text("utf8"), re.M | re.S):
         for name, words in re.findall(r"^ +(\w+): '(.*)',$", table, re.M):
-            entries.setdefault(name, {})[code] = words
-    return {(entry.get("en"), entry.get("zh"), entry.get("de")) for entry in entries.values()}
+            entries.setdefault(name, {})[{"zh-CN": "zh", "zh-TW": "tw"}.get(code, code)] = words
+    return {tuple(entry.get(code) for code in ("en", "zh", "tw", "de")) for entry in entries.values()}
 
 
 class Package(unittest.TestCase):
@@ -111,7 +111,7 @@ class Package(unittest.TestCase):
         guide = "".join((skill, *(path.read_text("utf8") for path in (SKILL / "references").glob("*.md"))))
         table = skill.split("## What the buttons say\n")[1].split("\n## ")[0]
         buttons = [tuple(row.split(" | ")) for row in re.findall(r"^\| (.+) \|$", table, re.M)[2:]]
-        self.assertLessEqual({"Skip", "Connect", "Not now", "Language", "Apps", "Start at login", "Open conversation"}, {english for english, _, _ in buttons})
+        self.assertLessEqual({"Skip", "Connect", "Not now", "Language", "Apps", "Start at login", "Open conversation"}, {button[0] for button in buttons})
         there = said("panel/first/strings.js") | said("panel/scripts/strings.js")
         for button in buttons:
             self.assertIn(button, there)
@@ -123,10 +123,10 @@ class Package(unittest.TestCase):
 
     def test_the_languages_it_says_howlbox_speaks_are_those(self):
         languages = (ROOT / "src" / "howlbox" / "languages.py").read_text("utf8")
-        self.assertIn('LANGUAGES = {"en": "English", "zh-CN": "简体中文", "de": "Deutsch"}', languages)
+        self.assertIn('LANGUAGES = {"en": "English", "zh-CN": "简体中文", "zh-TW": "繁體中文", "de": "Deutsch"}', languages)
         self.assertIn('DEFAULT = "en"', languages)
         skill = (SKILL / "SKILL.md").read_text("utf8")
-        for words in ("Howlbox speaks English, Simplified Chinese and German.", "and English if none is."):
+        for words in ("Howlbox speaks English, Simplified and Traditional Chinese, and German.", "and English if none is."):
             self.assertIn(words, skill)
 
     def test_the_guide_never_gets_round_a_check_of_the_system(self):
