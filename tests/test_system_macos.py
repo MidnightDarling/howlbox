@@ -57,13 +57,14 @@ class Folders(unittest.TestCase):
                 contents.mkdir(parents=True)
                 (contents / "Info.plist").write_bytes(damaged)
                 with patch.object(mac, "_app_folders", return_value=[contents.parent.parent, shared, own]):
-                    self.assertEqual(mac.app_files(), [codex, None, claude, None, None])
+                    self.assertEqual(mac.app_files(), [codex, None, claude, None, None, None])
             antigravity = self.bundle(own, "Antigravity", "com.google.antigravity")
             hermes = self.bundle(own, "Hermes", "any.identifier")
             # Grok is recognised by the identifier of its desktop app, not the browser or terminal version.
             self.bundle(shared, "Grok Bot", "ai.example.other")
             grok = self.bundle(own, "Grok Bot", "com.anysphere.sand")
-            self.assertEqual(mac.app_files(), [codex, antigravity, claude, hermes, grok])
+            muse = self.bundle(shared, "Muse", "com.meta.endo")
+            self.assertEqual(mac.app_files(), [codex, antigravity, claude, hermes, grok, muse])
             self.assertEqual(len(mac.app_files()), len(feeds.NAMES))
 
     def test_hermes_records_are_found_where_each_system_keeps_them(self):
@@ -218,7 +219,8 @@ class Commands(unittest.TestCase):
         self.assertEqual([command for command, _ in seen], [
             ["/usr/bin/open", "-b", "com.openai.codex"], ["/usr/bin/open", "-b", "com.google.antigravity"],
             ["/usr/bin/open", "-b", "com.anthropic.claudefordesktop"], ["/usr/bin/open", "-a", "Hermes"],
-            ["/usr/bin/open", "-b", "com.anysphere.sand"]])
+            ["/usr/bin/open", "-b", "com.anysphere.sand"],
+            ["/usr/bin/open", "-b", "com.meta.endo"]])
         seen, runner = self.run_with(returncode=1)
         with runner, self.assertRaises(FileNotFoundError):
             mac.foreground(2)

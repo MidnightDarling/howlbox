@@ -152,6 +152,8 @@ test('the leave for Grok names Grok Bot, whose records are read, and does not pr
     const [replies, here, asks] = says('grok');
     assert.deepEqual([replies, here].map((what) => what.includes('Grok Bot')), [true, true]);
     assert.equal(asks, text.usageAsks);
+    assert.equal(says('muse')[0], text.read.muse.replies);
+    assert.notEqual(text.read.muse.replies, text.replies, 'of Muse it is the main chat alone, with its name and picture');
   }
 });
 

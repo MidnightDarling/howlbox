@@ -23,6 +23,7 @@ const zh = {
     h2: ['文案初稿', '写了两个版本，第二个更短。'],
     x1: [null, '第三章读完了，摘了五句想留着的话。'],
     x2: [null, '周六上午的车还有票，要不要先订上？'],
+    m1: ['小饼干', '牙医改到周四下午三点了，日历也一起改好了。'],
   },
   arrivals: [
     ['接口文档', '补全了三个缺失的示例。'],
@@ -54,6 +55,7 @@ const en = {
     h2: ['Copy draft', 'Wrote two versions; the second is shorter.'],
     x1: [null, 'Finished chapter three and kept five lines worth keeping.'],
     x2: [null, 'There are still seats on Saturday morning’s train. Shall I book?'],
+    m1: ['Biscuit', 'The dentist is on Thursday at three now, and so is your calendar.'],
   },
   arrivals: [
     ['API docs', 'Filled in three missing examples.'],
@@ -85,6 +87,7 @@ const de = {
     h2: ['Textentwurf', 'Zwei Fassungen geschrieben, die zweite ist kürzer.'],
     x1: [null, 'Kapitel drei gelesen und fünf Sätze notiert, die ich behalten möchte.'],
     x2: [null, 'Für den Zug am Samstagmorgen gibt es noch Plätze. Soll ich buchen?'],
+    m1: ['Keks', 'Der Zahnarzt ist jetzt am Donnerstag um drei, im Kalender steht es auch schon.'],
   },
   arrivals: [
     ['API-Dokumentation', 'Drei fehlende Beispiele ergänzt.'],

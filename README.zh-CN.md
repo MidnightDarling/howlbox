@@ -55,13 +55,13 @@ Claude 拨弦，GPT 敲木鱼。<br>
 
 ### 见字如面
 
-**Claude Code、GPT（Codex 桌面版）、Antigravity、Grok Bot、Hermes** 的回信按对话排列。Grok 的每个 Bot 和 Hermes 的每位 Agent 都有自己的名字和头像。
+**Claude Code、GPT（Codex 桌面版）、Antigravity、Grok Bot、Hermes**，以及 Mac 上的 **Muse**，回信都按对话排列。Grok 的每个 Bot 和 Hermes 的每位 Agent 都有自己的名字和头像，你的 Muse 用你给牠取的名字、选的模样。
 
 点开一封回信，先读开头的几行。点「打开对话」，回到原应用接着聊。若应用不支持直接跳转，Howlbox 会尝试把它的窗口带到前台。
 
 面板为每条已完成的回复保留前 **220 个字符**，不显示草稿或隐藏推理。GPT 发来的选择题也会出现在这里。回到 GPT，由你亲自作答。
 
-你可以调节音量，为每个应用选择提示音，或只让其中一家静音。除了拨弦、木鱼和水滴，还有 Hermes 的短笛、Grok 的电子脉冲，以及低音鼓和玻璃风铃。七种声音都由程序即时合成。
+你可以调节音量，为每个应用选择提示音，或只让其中一家静音。除了拨弦、木鱼和水滴，还有 Hermes 的短笛、Grok 的电子脉冲、Muse 的玻璃风铃，以及低音鼓。七种声音都由程序即时合成。
 
 <details>
 <summary>为什么头像上有三个未读，首页却只看到两段对话？</summary>

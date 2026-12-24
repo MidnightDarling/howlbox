@@ -22,6 +22,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src" / "howlbox
 import alerts  # noqa: E402
 import feeds  # noqa: E402
 import grok  # noqa: E402
+import muse  # noqa: E402
 import system  # noqa: E402
 import usage  # noqa: E402
 import usage_antigravity  # noqa: E402
@@ -41,16 +42,18 @@ from panel_links import address, jump  # noqa: E402,F401
 from panel_asking import Asked, LastAnswer  # noqa: E402
 from panel_shapes import bot_looks, fresher, reply, usage_entry  # noqa: E402
 from panel_hermes import Faces  # noqa: E402
+from panel_muse import OWN, Portrait  # noqa: E402
 from panel_photos import Photos  # noqa: E402
 from panel_keeping import Kept  # noqa: E402
 from panel_moving import Move  # noqa: E402
 from panel_steps import Steps  # noqa: E402
 from panel_update import Updates, is_version  # noqa: E402
 from panel_startup import Startup  # noqa: E402
-from panel_prefs import HELD, IDS, RECENT, SHOWN, allowed as _allowed, allowing, connected as _connected, page_settings  # noqa: E402
+from panel_prefs import HELD, IDS, RECENT, allowed as _allowed, allowing, connected as _connected, page_settings, shown_here  # noqa: E402
 
 GROK = IDS.index("grok")
 HERMES = IDS.index("hermes")
+MUSE = IDS.index("muse")
 # Seconds between two looks at the records, as in the old panel.
 PAUSE = 2.5
 # After how many seconds without news the page is told who is at work all the same. Told anything, it works out anew how long ago everybody spoke.
@@ -102,7 +105,7 @@ def _new_reply(before, after, started):
 
 def readers():
     """What finds each app's replies, in the order of feeds.NAMES."""
-    return (feeds.gpt, feeds.antigravity, feeds.Claude().scan, hermes, grok.Grok().scan)
+    return (feeds.gpt, feeds.antigravity, feeds.Claude().scan, hermes, grok.Grok().scan, muse.Muse().scan)
 
 
 def _key(value):
@@ -132,12 +135,12 @@ class Service(Steps, Kept):
 
     `folder` holds the panel's history and settings; `figures` maps an app to what reads its usage from this
     computer, `asking` an app to what asks its vendor for it, `tools` such an app to what finds the vendor's
-    tool, `roster` reads Grok's bots, `faces` finds the faces of Hermes's agents by their names, and `startup`
-    knows whether the system starts the panel at sign-in.
+    tool, `roster` reads Grok's bots, `faces` finds the faces of Hermes's agents by their names, `portrait`
+    that of the user's Muse, and `startup` knows whether the system starts the panel at sign-in.
     """
 
     def __init__(self, folder=None, figures=None, roster=grok.bots, asking=None, tools=None, faces=None,
-                 photos=None, days=None, ledgers=None, startup=None):
+                 photos=None, days=None, ledgers=None, startup=None, portrait=None):
         default_folder = folder is None
         folder = Path(folder) if folder else system.data_dir()
         folder.mkdir(parents=True, exist_ok=True)
@@ -154,6 +157,7 @@ class Service(Steps, Kept):
         self._looks = {}
         self._faces = Faces() if faces is None else faces
         self._photos = Photos() if photos is None else photos
+        self._portrait = Portrait() if portrait is None else portrait
         self._days = _aside(DAYS, days, figures is None)
         self._ledgers = _aside(LEDGERS, ledgers, figures is None)
         self._asking = {app: Asked(reader, failed=f"Usage of {feeds.NAMES[app]} could not be asked for: %s", check=self._may_ask, kept=LastAnswer(folder / TOLD.format(feeds.NAMES[app].lower()),
@@ -187,12 +191,13 @@ class Service(Steps, Kept):
         with closing(self.store().c) as connection:
             rows = [connection.execute(HANDED, (app, NEWEST, _since(settings["recent"]), SAID)).fetchall() for app in sorted(connected)]
         bots = self._bots() if GROK in connected else {}
-        replies = sorted((reply(feeds.Note(*row), bots) for group in rows for row in group), key=lambda item: -item["at"])
+        portrait = self._attempt(MUSE, "face", self._portrait) if any(row[0] == MUSE for group in rows for row in group) else None
+        replies = sorted((reply(feeds.Note(*row), bots, portrait) for group in rows for row in group), key=lambda item: -item["at"])
         # Each face once, for all the replies of its agent: a picture is too large to hand over with every reply.
         named = {item["agent"]["face"] for item in replies if item["agent"]}
         faces = (self._attempt(HERMES, "faces", lambda: self._faces(named)) or {}) if named else {}
-        shown = {item["bot"]["face"] for item in replies if item["bot"] and item["bot"].get("face")}
-        faces = {**faces, **((self._attempt(GROK, "photos", lambda: self._photos(shown)) or {}) if shown else {})}
+        shown = {item["bot"]["face"] for item in replies if item["app"] == IDS[GROK] and item["bot"].get("face")}
+        faces = {**faces, **((self._attempt(GROK, "photos", lambda: self._photos(shown)) or {}) if shown else {}), **({OWN: portrait} if portrait else {})}
         figures = self._usages(connected)
         latest = self.prefs()
         now_connected = connected & _on(_connected(latest))
@@ -206,7 +211,7 @@ class Service(Steps, Kept):
                                             days=days, ledger=ledger, helpless=helpless.get(app))
         return {
             "version": alerts.VERSION,
-            "apps": [{"id": name, "name": feeds.NAMES[IDS.index(name)]} for name in SHOWN],
+            "apps": [{"id": name, "name": feeds.NAMES[IDS.index(name)]} for name in shown_here()],
             "replies": replies,
             "working": self.working(),
             "faces": faces,

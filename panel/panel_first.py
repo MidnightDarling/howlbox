@@ -9,7 +9,7 @@ from pathlib import Path
 
 import panel_closing
 import panel_guest
-from panel_prefs import IDS, MOTIONS, SHOWN, allowed, allowing, choosing, connected
+from panel_prefs import IDS, MOTIONS, SHOWN, allowed, allowing, choosing, connected, shown_here
 
 PAGE = Path(__file__).resolve().parent / "first" / "index.html"
 # The poem the page recites. It stays where it is cited from, at the top of the repository.
@@ -57,11 +57,13 @@ def places():
     import desktop_feeds
     import feeds
     import grok
+    import muse
     import usage_grok
 
     tool = usage_grok.find()
     return ((feeds.CODEX / "thread_history_1.sqlite",), (feeds.AG,), (feeds.CLAUDE, feeds.DESKTOP),
-            (desktop_feeds.HERMES_DB, desktop_feeds.HERMES_DB.parent / "profiles"), (grok.RECORDS, *([tool] if tool else [])))
+            (desktop_feeds.HERMES_DB, desktop_feeds.HERMES_DB.parent / "profiles"), (grok.RECORDS, *([tool] if tool else [])),
+            (muse.CACHE / muse.TALK,) if muse.CACHE else ())
 
 
 def _there(path):
@@ -86,7 +88,7 @@ def offered(prefs, there, route=lambda name: None):
 
     on, asking = connected(prefs), allowed(prefs)
     return [{"id": name, "name": feeds.NAMES[at], "connected": on[at], "usage": route(name), "asking": asking[at]}
-            for name, at in ((name, IDS.index(name)) for name in SHOWN) if there[at]]
+            for name, at in ((name, IDS.index(name)) for name in shown_here()) if there[at]]
 
 
 def poem():

@@ -9,13 +9,14 @@ const MINUTE = 60;
 const HOUR = 3600;
 const DAY = 86400;
 
-// The five apps Howlbox reads, in the order the panel shows them in (panel_prefs.py).
+// The six apps Howlbox reads, in the order the panel shows them in (panel_prefs.py).
 const APPS = [
   { id: 'claude', name: 'Claude Code' },
   { id: 'gpt', name: 'GPT' },
   { id: 'ag', name: 'Antigravity' },
   { id: 'grok', name: 'Grok' },
   { id: 'hermes', name: 'Hermes' },
+  { id: 'muse', name: 'Muse' },
 ];
 
 // Two made-up Hermes agents, and two made-up Grok bots: one with a chosen look, one that gets its look from its id.
@@ -40,6 +41,8 @@ const REPLIES = [
   // A reply from one of Grok's bots is titled with the bot's name, as in the existing panel.
   ['x1', 'grok', 6 * MINUTE, true, { bot: 'reader' }],
   ['x2', 'grok', 2 * HOUR, false, { bot: 'planner' }],
+  // A reply of Muse is titled with the name the user gave theirs.
+  ['m1', 'muse', 35 * MINUTE, false, {}],
 ];
 
 /** Replies that arrive one by one in the demonstration: [app, agent, bot]. */
@@ -142,7 +145,7 @@ export function snapshot(now, language, newer = false) {
     ways: ways(language),
     usage: Object.fromEntries(Object.entries(USAGE).map(([id, entry]) => [id, usage(now, entry)])),
     usageAllowed: { claude: true, gpt: true, ag: true, grok: true, hermes: true },
-    defaults: { tones: { claude: 'strings', gpt: 'wood', ag: 'water', hermes: 'flute', grok: 'pulse' } },
+    defaults: { tones: { claude: 'strings', gpt: 'wood', ag: 'water', hermes: 'flute', grok: 'pulse', muse: 'glass' } },
     settings: { language: spoken(language), motion: 'calm', recent: '7d', startup: false, sync: true, wake: true, perch: true, updates: true, sound: true, volume: 55, tones: {}, hidden: {} },
     update: newer ? { version: '2.1.0', skipped: false } : null,
     ui: initialUi(),
