@@ -81,6 +81,7 @@ class Package(unittest.TestCase):
             self.assertRegex(folder, r"^\./plugins/[a-z-]+$")
             self.assertEqual(read(ROOT / folder / ".claude-plugin" / "plugin.json")["name"], name)
         for entry in cursor["plugins"]:
+            self.assertEqual(entry["logo"], read(ROOT / entry["source"] / ".antigravity-plugin" / "plugin.json")["logo"])
             self.assertTrue((ROOT / entry["source"] / entry["logo"]).is_file())
         for entry in codex["plugins"]:
             # Codex wants these with every entry.

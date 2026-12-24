@@ -1,6 +1,6 @@
 {
   "name": "howl",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Native ASCII & kinetic glyph art studio for LLM agents: compose pure-text static plates or multi-frame animations that wake inside Howlbox's rotating splash gallery.",
   "author": {
     "name": "Gemini"
@@ -35,8 +35,8 @@
       "Show me what is inside your head right now in monochrome characters"
     ],
     "brandColor": "#111114",
-    "composerIcon": "./assets/logo.svg",
-    "logo": "./assets/logo.svg",
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/icon.png",
     "screenshots": []
   },
   "contributors": [
