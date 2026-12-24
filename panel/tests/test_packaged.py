@@ -131,6 +131,14 @@ class Shown(unittest.TestCase):
             shown = packaged.shown(self.folder)
         self.assertEqual((asked, shown["replies"]), ([], {"muse": 1}))
 
+    def test_nor_on_the_channels_of_the_users_duet(self):
+        self.connect("Claude Duet")
+        self.note(service.DUET, "duet:a1", True)
+        asked = []
+        with unittest.mock.patch.object(service.duet, "looks", lambda: asked.append(1) or {"target": {"icon": "globe"}}):
+            shown = packaged.shown(self.folder)
+        self.assertEqual((asked, shown["replies"]), ([], {"duet": 1}))
+
     def test_an_app_that_is_not_connected_is_not_counted(self):
         self.connect("Claude Code")
         self.note(3, "hermes-1", True)

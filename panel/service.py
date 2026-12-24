@@ -103,11 +103,12 @@ class Service(Steps, Kept):
     `folder` holds the panel's history and settings; `figures` maps an app to what reads its usage from this
     computer, `asking` an app to what asks its vendor for it, `tools` such an app to what finds the vendor's
     tool, `roster` reads Grok's bots, `faces` finds the faces of Hermes's agents by their names, `portrait`
-    that of the user's Muse, and `startup` knows whether the system starts the panel at sign-in.
+    that of the user's Muse, `channels` the icons, colours and folders of Duet's channels, and `startup` knows
+    whether the system starts the panel at sign-in.
     """
 
     def __init__(self, folder=None, figures=None, roster=grok.bots, asking=None, tools=None, faces=None,
-                 photos=None, days=None, ledgers=None, startup=None, portrait=None, accounts=None):
+                 photos=None, days=None, ledgers=None, startup=None, portrait=None, accounts=None, channels=None):
         default_folder = folder is None
         folder = Path(folder) if folder else system.data_dir()
         folder.mkdir(parents=True, exist_ok=True)
@@ -127,6 +128,7 @@ class Service(Steps, Kept):
         self._faces = Faces() if faces is None else faces
         self._photos = Photos() if photos is None else photos
         self._portrait = Portrait() if portrait is None else portrait
+        self._channels = duet.looks if channels is None else channels
         self._days = _aside(DAYS, days, figures is None)
         self._ledgers = _aside(LEDGERS, ledgers, figures is None)
         accounts = {app: make(folder) for app, make in (ACCOUNTS if asking is None else {}).items()} if accounts is None else accounts
@@ -163,7 +165,7 @@ class Service(Steps, Kept):
             rows = [connection.execute(HANDED, (app, NEWEST, _since(settings["recent"]), SAID)).fetchall() for app in sorted(connected)]
         bots = self._bots() if GROK in connected else {}
         portrait = self._attempt(MUSE, "face", self._portrait) if any(row[0] == MUSE for group in rows for row in group) else None
-        channels = (self._attempt(DUET, "channels", duet.looks) or {}) if DUET in connected else {}
+        channels = (self._attempt(DUET, "channels", self._channels) or {}) if DUET in connected else {}
         replies = newest_news(sorted((reply(feeds.Note(*row), bots, portrait, channels) for group in rows for row in group), key=lambda item: -item["at"]))
         # Each face once, for all the replies of its agent: a picture is too large to hand over with every reply.
         named = {item["agent"]["face"] for item in replies if item["agent"]}
