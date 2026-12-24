@@ -65,7 +65,7 @@ test('the switch on the card of what was done here gives the leave, and the card
   const { root, store, has, give } = mounted(t, ENTRIES.local, async (id) => asked.push(id) > 0);
   assert.deepEqual(line(root), ['通过 agy 联网查询用量', false]);
   root.querySelector('.uask-live .usw').click();
-  assert.deepEqual(line(root), ['已允许，agy 还没有给出限额', true], 'at once');
+  assert.deepEqual(line(root), [zh.noLimit, true], 'at once');
   await new Promise((done) => { setTimeout(done); });
   assert.deepEqual([asked, store.get().usageAllowed.ag, line(root)[1]], [['ag'], true, true]);
   give(ENTRIES.quota, true);
@@ -77,17 +77,17 @@ test('the switch on the card of Hermes says whose usage is asked for, for Hermes
   const card = () => { const node = root.querySelector('.uask'); return [node.children[1].textContent, node.querySelector('.usw').getAttribute('aria-label')]; };
   assert.deepEqual(card(), ['通过 hermes 联网查询 Kimi 的用量', '通过 hermes 联网查询 Kimi 的用量']);
   give({ windows: [], onRequest: true }, true);
-  assert.equal(card()[0], '已允许，hermes 还没有给出限额');
+  assert.equal(card()[0], zh.noLimit);
 });
 
 test('figures by day that had to be shared out say so where they are asked for, and exact ones do not', (t) => {
   const { root, give } = mounted(t, ENTRIES.quota);
-  const tips = () => [root.querySelector('.days .wt'), root.querySelector('.ledger .wt')].map((node) => node.getAttribute('title').includes(zh.spreadTip));
-  assert.deepEqual(tips(), [false, false]);
+  const tips = () => [root.querySelector('.days .wt'), root.querySelector('.ledger .wt')].map((node) => node.getAttribute('title'));
+  assert.deepEqual(tips(), [null, null]);
   give({ ...ENTRIES.quota, ledger: { ...ledger, spread: true } }, true);
-  assert.deepEqual(tips(), [true, true]);
+  assert.deepEqual(tips(), [zh.estimated, zh.estimated]);
   give({ ...ENTRIES.local, ledger: { ...ledger, spread: true } });
-  assert.equal(root.querySelector('.ledger .wt').getAttribute('title').includes(zh.spreadTip), true);
+  assert.equal(root.querySelector('.ledger .wt').getAttribute('title'), zh.estimated);
 });
 
 test('where the window could not keep the leave the switch comes back', async (t) => {
@@ -145,7 +145,7 @@ test('nobody is asked without leave, nor for an app that is not shown', async (t
 test('a tool that nobody signed in to says what to do, in the place of the switch', (t) => {
   const { root, has, give } = mounted(t, { windows: [], onRequest: true, signedOut: true }, undefined, { app: { id: 'claude', name: 'Claude Code' } });
   assert.deepEqual(has(), ['ask']);
-  const said = () => { const node = root.querySelector('.uask'); return [node.querySelector('.usw').hidden, node.children.some((part) => part.textContent.endsWith('claude auth login 即可'))]; };
+  const said = () => { const node = root.querySelector('.uask'); return [node.querySelector('.usw').hidden, node.children.some((part) => part.textContent.endsWith('claude auth login'))]; };
   assert.deepEqual(said(), [true, true]);
   give({ ...told(300), signedOut: true }, true);
   assert.deepEqual([has(), said()], [['quota'], [true, true]], 'and under the figures there are');
@@ -155,7 +155,7 @@ test('a tool that nobody signed in to says what to do, in the place of the switc
 
 test('so does one that is too old, on each kind of card', (t) => {
   const { root, give } = mounted(t, { windows: [], onRequest: true, tooOld: true }, undefined, { app: { id: 'grok', name: 'Grok' } });
-  const said = () => { const node = root.querySelector('.uask'); return [node.querySelector('.usw').hidden, node.children.some((part) => part.textContent.endsWith('grok update 即可'))]; };
+  const said = () => { const node = root.querySelector('.uask'); return [node.querySelector('.usw').hidden, node.children.some((part) => part.textContent.endsWith('grok update'))]; };
   assert.deepEqual(said(), [true, true]);
   for (const entry of [told(300), { ...ENTRIES.local, askable: false, onRequest: true }]) {
     give({ ...entry, tooOld: true }, true);
@@ -163,11 +163,28 @@ test('so does one that is too old, on each kind of card', (t) => {
   }
 });
 
+test('for Muse the switch is what opens the window to sign in, on a card without figures and beside figures that have gone old', (t) => {
+  const muse = { app: { id: 'muse', name: 'Muse' } };
+  const { root, give } = mounted(t, { windows: [], onRequest: true, signedOut: true }, undefined, muse);
+  const line = () => root.querySelector('.uask');
+  const words = () => line().children.map((part) => part.textContent).join('');
+  assert.equal(line().querySelector('.usw').hidden, false);
+  assert.ok(words().includes('Muse') && !words().includes('undefined'));
+  const before = words();
+  give({ windows: [], onRequest: true, signedOut: true, signingIn: true }, true);
+  assert.deepEqual([line().querySelector('.usw').hidden, line().querySelector('.usw').getAttribute('aria-checked')], [false, 'true'], 'it is on while the window is open');
+  assert.notEqual(words(), before);
+  give({ ...told(300), signedOut: true }, true);
+  assert.deepEqual([line().hidden, line().querySelector('.usw').hidden, line().querySelector('.usw').getAttribute('aria-checked')], [false, false, 'false']);
+  give(told(300), true);
+  assert.equal(line().hidden, true);
+});
+
 test('without any figures the switch leaves a word that an answer is awaited, and who comes back to look asks again', async (t) => {
   const { root, has, go, give, asked } = visits(t, ENTRIES.ask);
   root.querySelector('.usw').click();
   const said = () => [has(), root.querySelector('.uask').children[1].textContent, root.querySelector('.usw').hidden];
-  assert.deepEqual(said(), [['ask'], '已允许，agy 还没有给出限额', true], 'at once');
+  assert.deepEqual(said(), [['ask'], zh.noLimit, true], 'at once');
   for (const entry of [{ windows: [], onRequest: true }, { windows: [], onRequest: true, signedOut: true }]) {
     give(entry, true);
     go({ view: 'inbox' });

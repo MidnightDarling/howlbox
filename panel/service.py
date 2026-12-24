@@ -2,8 +2,8 @@
 
 It reuses what the project already has, unchanged: the readers that find each app's replies,
 the store that keeps them, the checks that mark a reply read once it was seen in its own app,
-the sounds, and the usage figures. Nothing here draws anything. The one thing it asks of the network is the number of
-the newest version (`panel_update.py`).
+the sounds, and the usage figures. Nothing here draws anything. What it asks of the network is the number of the
+newest version (`panel_update.py`) and, once the user switched that on, the week of Muse (`panel_muse_account.py`).
 
 An app is read only once the user has connected it: an app that is not ticked in the setup
 view is never read at all.
@@ -25,19 +25,15 @@ import feeds  # noqa: E402
 import grok  # noqa: E402
 import muse  # noqa: E402
 import system  # noqa: E402
-import usage  # noqa: E402
-import usage_antigravity  # noqa: E402
-import usage_claude  # noqa: E402
-import usage_codex  # noqa: E402
-import usage_days  # noqa: E402
-import usage_grok  # noqa: E402
-import usage_hermes  # noqa: E402
-import usage_ledger  # noqa: E402
-import usage_ledger_hermes  # noqa: E402
+import usage  # noqa: E402,F401
+import usage_claude  # noqa: E402,F401
+import usage_grok  # noqa: E402,F401
+import usage_hermes  # noqa: E402,F401
+import usage_ledger_hermes  # noqa: E402,F401
 from desktop_feeds import hermes  # noqa: E402
 from questions import Questions  # noqa: E402
 from receipts import Receipts  # noqa: E402
-from vendor_tool import SignedOut, TooOld  # noqa: E402
+from vendor_tool import SignedOut  # noqa: E402
 
 from panel_links import address, jump  # noqa: E402,F401
 from panel_asking import Asked, LastAnswer  # noqa: E402
@@ -52,6 +48,8 @@ from panel_moving import Move  # noqa: E402
 from panel_steps import Steps  # noqa: E402
 from panel_update import Updates, is_version  # noqa: E402
 from panel_startup import Startup  # noqa: E402
+from panel_accounts import Accounts  # noqa: E402
+from panel_sources import ACCOUNTS, ASKING, DAYS, FIGURES, HELPLESS, LEDGERS, TOLD, TOOLS, aside as _aside  # noqa: E402
 from panel_prefs import HELD, IDS, RECENT, allowed as _allowed, allowing, connected as _connected, listed, page_settings  # noqa: E402
 
 GROK = IDS.index("grok")
@@ -64,30 +62,6 @@ PAUSE = 2.5
 SILENCE = 60
 DAY = 86400
 LONGEST_KEY = 400
-
-
-# What reads each app's usage from the records it leaves on this computer, by the app's place in feeds.NAMES.
-FIGURES = {0: usage_codex.codex, 2: usage.claude, 4: usage_grok.grok_bot}
-# What asks an app's vendor for its usage, through the vendor's own tool. Only for an app the user has allowed.
-ASKING = {0: usage_codex.ask, 1: usage_antigravity.read, 2: usage_claude.ask, 3: usage_hermes.ask, 4: usage_grok.ask}
-# The file, beside the panel's settings, that keeps what an app's vendor last told, by the app's name in lower case.
-TOLD = "{}-usage.json"
-# What finds that tool on this computer. Where it is missing there is nothing to allow, so the switch is not offered.
-TOOLS = {0: usage_codex.find, 1: usage_antigravity.find, 2: usage_claude.find, 3: usage_hermes.find, 4: usage_grok.find}
-# Why such a tool cannot answer where only the user can change that, and by which name the page is told.
-HELPLESS = {SignedOut: "signedOut", TooOld: "tooOld"}
-# What adds up an app's tokens by day from its records here. A week of records takes a while, so it has a thread of its
-# own, and is looked through again this many seconds later.
-DAYS = {0: usage_days.codex_days, 2: usage_days.claude_days}
-# The same for an app whose records also tell who took the tokens, and with which model.
-LEDGERS = {1: usage_ledger.antigravity, 3: usage_ledger_hermes.hermes}
-ADD_UP = 60
-
-
-def _aside(ours, given, real):
-    """What adds up each app's tokens on a thread of its own: the readers `given`, or `ours` where the real records are read."""
-    readers = {app: make() for app, make in ours.items()} if given is None and real else given or {}
-    return {app: Asked(reader, every=ADD_UP, failed="Tokens by day could not be added up: %s") for app, reader in readers.items()}
 
 
 def _new_reply(before, after, started):
@@ -133,7 +107,7 @@ class Service(Steps, Kept):
     """
 
     def __init__(self, folder=None, figures=None, roster=grok.bots, asking=None, tools=None, faces=None,
-                 photos=None, days=None, ledgers=None, startup=None, portrait=None):
+                 photos=None, days=None, ledgers=None, startup=None, portrait=None, accounts=None):
         default_folder = folder is None
         folder = Path(folder) if folder else system.data_dir()
         folder.mkdir(parents=True, exist_ok=True)
@@ -153,9 +127,11 @@ class Service(Steps, Kept):
         self._portrait = Portrait() if portrait is None else portrait
         self._days = _aside(DAYS, days, figures is None)
         self._ledgers = _aside(LEDGERS, ledgers, figures is None)
+        accounts = {app: make(folder) for app, make in (ACCOUNTS if asking is None else {}).items()} if accounts is None else accounts
+        self._accounts = Accounts(accounts, self.refresh, lambda: page_settings(self.prefs())["language"])
         self._asking = {app: Asked(reader, failed=f"Usage of {feeds.NAMES[app]} could not be asked for: %s", check=self._may_ask, kept=LastAnswer(folder / TOLD.format(feeds.NAMES[app].lower()),
                                                                                 partial(self._while_allowed, app)))
-                        for app, reader in (ASKING if asking is None else asking).items()}
+                        for app, reader in ({**ASKING, **{app: account.ask for app, account in accounts.items()}} if asking is None else asking).items()}
         self._tools = (TOOLS if asking is None else {}) if tools is None else tools
         self._updates = Updates(folder)
         # When the last look began that could read the settings.
@@ -244,7 +220,8 @@ class Service(Steps, Kept):
 
     def _helpless(self):
         """The apps whose vendor could not be asked the last time until the user does something, each with what the page is told of it."""
-        return {app: why for app, asking in self._asking.items() for kind, why in HELPLESS.items() if asking.failed_with(kind)}
+        failed = {app: why for app, asking in self._asking.items() for kind, why in HELPLESS.items() if asking.failed_with(kind)}
+        return {**failed, **dict.fromkeys(self._accounts.signing(), "signingIn")}
 
     def _may_ask(self):
         """The apps whose vendor may be asked by what the settings' file says now, each with the turn of its asking (`Asked`).
@@ -261,6 +238,7 @@ class Service(Steps, Kept):
         leave = _leave(prefs)
         for app in self._asking.keys() - leave:
             self._asking[app].forget()
+        self._accounts.follow(lambda: _leave(self.prefs()))
         return self._asking.keys() & leave
 
     def _while_allowed(self, app, write):
@@ -318,6 +296,8 @@ class Service(Steps, Kept):
                 raise ValueError("not an app that can be allowed now")
             return allowing(prefs, app)
         self.change(alter)
+        if self._asking[app].failed_with(SignedOut) or app in self._accounts.signing():
+            self._accounts.sign_in(app)
         return True
 
     def look(self):
@@ -386,9 +366,13 @@ class Service(Steps, Kept):
     def change(self, alter):
         """Keep the settings as `Kept.change` does, and let go at once of what the new ones no longer allow to be held."""
         self._settle()
-        kept = super().change(alter)
+        had = []
+        kept = super().change(lambda prefs: had.append(_leave(prefs)) or alter(prefs))
         self._let_go(_on(_connected(kept)))
         self._with_leave(kept)
+        # Only where the user has just given the leave does a window open, and not in another panel that hears of it.
+        for app in _leave(kept) - had[-1]:
+            self._accounts.sign_in(app)
         return kept
 
     def _attempt(self, app, step, call):

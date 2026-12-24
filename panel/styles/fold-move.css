@@ -94,8 +94,8 @@
   display: none;
 }
 
-.shell.turning #fold :is(.g3, .clawd, .head, .face),
-.rider :is(.g3, .clawd, .head, .face) {
+.shell.turning #fold :is(.g3, .clawd, .jolly, .head, .face),
+.rider :is(.g3, .clawd, .jolly, .head, .face) {
   filter: none;
 }
 

@@ -83,11 +83,11 @@ test('the made-up data shows only the seven apps we use ourselves', () => {
 
 test('the made-up data shows the usage of every app that has any, and only where a switch was needed is one pressed already', () => {
   const { usage, usageAllowed } = snapshot(NOW, 'en');
-  assert.deepEqual(Object.keys(usage).sort(), ['ag', 'claude', 'gpt', 'grok', 'hermes']);
+  assert.deepEqual(Object.keys(usage).sort(), ['ag', 'claude', 'gpt', 'grok', 'hermes', 'muse']);
   assert.deepEqual(usage.grok.windows.map((window) => window.kind), ['seven_day'], 'Grok Bot writes down its week and nothing else');
   assert.deepEqual([usage.grok.days, usage.grok.onRequest, usageAllowed.grok], [null, false, true]);
   // The week of a single model, Antigravity's limits and those of the plan behind Hermes are known to the vendor's tool alone.
-  assert.deepEqual(Object.keys(usage).filter((app) => usage[app].onRequest).sort(), ['ag', 'claude', 'hermes']);
+  assert.deepEqual(Object.keys(usage).filter((app) => usage[app].onRequest).sort(), ['ag', 'claude', 'hermes', 'muse']);
 });
 
 test('Claude has the week of a single model under its own', () => {

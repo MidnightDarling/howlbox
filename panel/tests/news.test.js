@@ -210,7 +210,7 @@ test('a download page that did not open is said on the sheet, which stays down, 
   assert.equal(say.getAttribute('role'), 'status', 'it is read out');
   made.key.click();
   made.key.click();
-  assert.equal(say.textContent, text.stillYours('1.0.0'));
+  assert.equal(say.textContent, text.current('1.0.0'));
 });
 
 test('skipping takes the sign away at once, and it stays away when a snapshot from before says otherwise', async (t) => {
@@ -256,7 +256,7 @@ test('switching it off in setup takes the sign away, and on again brings it back
 test('every language says the sheet in few words and without raising its voice', () => {
   for (const { code } of LANGUAGES) {
     const words = stringsFor(code);
-    const said = [words.newer('1.1.0'), words.stillYours('1.0.0'), words.skipVersion, words.toDownload, words.notOpened, words.updatesTip];
+    const said = [words.newer('1.1.0'), words.current('1.0.0'), words.skipVersion, words.toDownload, words.notOpened, words.updatesTip];
     for (const line of said) assert.doesNotMatch(line, /[!！]/, code);
     assert.ok(words.skipVersion.length + words.toDownload.length <= 36, `${code}: the two keys fit side by side`);
   }
