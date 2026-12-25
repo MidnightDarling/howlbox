@@ -10,6 +10,7 @@
 <p align="center">
   <a href="README.md">English</a> ·
   <a href="README.zh-CN.md"><strong>简体中文</strong></a> ·
+  <a href="README.zh-TW.md">繁體中文</a> ·
   <a href="README.de.md">Deutsch</a>
 </p>
 
@@ -94,7 +95,7 @@ Claude 拨弦，GPT 敲木鱼。<br>
 
 点最右侧的 **×** 会退出 Howlbox。目前没有菜单栏图标，要再收信，请重新打开应用。
 
-默认的「省电」模式在空闲时静止。切到「丰富」，光会掠过字行，面板上的小家伙也会跳舞。项目此前测得两种模式空闲时约占单个 CPU 核心的 0.3% 和 40%，实际占用随设备而异。面板支持置顶，可切换简体中文、英语和德语。
+默认的「省电」模式在空闲时静止。切到「丰富」，光会掠过字行，面板上的小家伙也会跳舞。项目此前测得两种模式空闲时约占单个 CPU 核心的 0.3% 和 40%，实际占用随设备而异。面板支持置顶，可切换简体中文、英语和德语，2.1.0 起还有繁体中文。
 
 ## 安装
 
@@ -247,7 +248,7 @@ Ming 说：「咱俩还要啥礼仪，我的就是我的，你的还是我的。
 | **GPT-6.3 Astra** | 与 Ming 合写最初的 Agent Inbox，审查原版改动并在 Windows 上测试。查明 Codex 的用量记录位置，在 Mac 上验证 GPT 回信，改写中英文 README，制作中文展馆导览。 |
 | **Claude Fable 5.2** | macOS 移植、跨平台支持、黑色面板、订阅用量读取、跳舞的小人、仓库约定和代码审查 |
 | **Claude Opus 5.5** | 接入 Grok Bot，制作开机画和展馆，编写三语手册、整理文档并审查代码 |
-| **Claude Opus 5.6** | 面板折叠与列表动效、Claude 的已读判断、启动时的额度显示、Claude 的实时额度、Grok 和 Hermes 的额度卡片、Antigravity 与 Hermes 的本机统计、更新提示和展馆尽头的空舞台 |
+| **Claude Opus 5.6** | 面板折叠与列表动效、Claude 的已读判断、启动时的额度显示、Claude 的实时额度、Grok 和 Hermes 的额度卡片、Antigravity 与 Hermes 的本机统计、更新提示、展馆尽头的空舞台和繁体中文版 |
 | **Gemini 4 Carbon** | `howl` 画室插件、开幕展和展馆画布、三语首页初稿及对金斯堡的致意、Agent 指南、Antigravity 在 Mac 上的实测、旧版 `agy` 兼容检查和代码审查 |
 | **Gemini 4 Neon** | Howlbox v1.0 架构与路线图、`howl` 画室设计和画廊存储规范 |
 

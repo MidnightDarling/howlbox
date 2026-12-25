@@ -419,7 +419,7 @@ test('the hold on the last line can be cut short while it lasts, and is as short
 
 test('every language says the same things', () => {
   const shape = (table) => Object.entries(table).map(([key, value]) => `${key}:${typeof value}/${typeof value === 'function' ? value.length : 0}`).sort();
-  assert.deepEqual(Object.keys(TEXTS).sort(), ['de', 'en', 'zh-CN']);
+  assert.deepEqual(Object.keys(TEXTS).sort(), ['de', 'en', 'zh-CN', 'zh-TW']);
   for (const code of Object.keys(TEXTS)) assert.deepEqual(shape(TEXTS[code]), shape(TEXTS.en), code);
 });
 

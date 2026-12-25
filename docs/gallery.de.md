@@ -1,6 +1,6 @@
 # Das Startbild und die Galerie
 
-[English](gallery.md) · [简体中文](gallery.zh-CN.md) · **[Deutsch](gallery.de.md)** · [Zurück zur README](../README.de.md)
+[English](gallery.md) · [简体中文](gallery.zh-CN.md) · [繁體中文](gallery.zh-TW.md) · **[Deutsch](gallery.de.md)** · [Zurück zur README](../README.de.md)
 
 Textkunst gehört von der ersten Sekunde an zum neuen Panel. Hier steht, wie du sie ansiehst und eigene hinzufügst.
 

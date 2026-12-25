@@ -23,6 +23,11 @@
   color-scheme: dark;
 }
 
+/* In Traditional Chinese many characters and the marks between them are drawn another way: this typeface has those forms. */
+:root:lang(zh-TW) {
+  --font-ui: 'Inter', 'PingFang TC', system-ui, sans-serif;
+}
+
 html,
 body {
   margin: 0;

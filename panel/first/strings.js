@@ -24,6 +24,29 @@ export const TEXTS = {
     connect: '连接',
     disconnect: '断开',
   },
+  'zh-TW': {
+    skip: '略過',
+    later: '先不連接',
+    enter: '去聽牠們',
+    apps: '這台電腦上的 App',
+    state: (name, on) => `${name}，${on ? '已連接' : '未連接'}`,
+    replies: '讀取本機的回覆',
+    usageHere: '讀取本機的用量',
+    read: { claude: { replies: '讀取本機的回覆和步驟' }, grok: { replies: '讀取 Grok Bot 在本機的回覆', usageHere: '讀取 Grok Bot 在本機的用量' }, muse: { replies: '讀取 Muse 的主要聊天室、名字和頭像' } },
+    places: { claude: '回覆和步驟', duet: '頻道回覆、專案動態', needs: '需要 Mac 版 App', none: '沒有紀錄' },
+    usageAsks: '透過官方工具連網查詢用量',
+    usagePlans: {
+      hermes: {
+        line: '透過 hermes 連網查詢 Kimi 的用量',
+      },
+      muse: {
+        line: '顯示 Muse 的用量',
+        tip: '連網，需登入 muse.ai',
+      },
+    },
+    connect: '連接',
+    disconnect: '中斷連接',
+  },
   en: {
     skip: 'Skip',
     later: 'Not now',

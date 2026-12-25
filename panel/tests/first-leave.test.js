@@ -125,7 +125,7 @@ test('an app with both local records and a vendor tool shows both lines and lets
 });
 
 test('the leave for Claude says that the steps on the way to a reply are read, and that of no other app does', (t) => {
-  const STEPS = { 'zh-CN': '步骤', en: 'steps', de: 'Schritte' };
+  const STEPS = { 'zh-CN': '步骤', 'zh-TW': '步驟', en: 'steps', de: 'Schritte' };
   for (const [language, word] of Object.entries(STEPS)) {
     for (const [id, says] of [['claude', true], ['gpt', false], ['ag', false], ['grok', false], ['hermes', false]]) {
       const sheet = sheetOf(t, { id, label: id, usage: 'here', connected: false, asking: false }, language);
@@ -171,7 +171,7 @@ test('the line on the sheet of Hermes names the plan that is asked for, and ever
   assert.match(said(), /Query usage online via vendor tool/);
   for (const text of Object.values(TEXTS)) {
     assert.match(text.usagePlans.hermes.line, /Kimi/);
-    for (const line of [text.usageAsks, text.usagePlans.hermes.line, text.usagePlans.muse.tip]) assert.match(line, /联网|online/i);
+    for (const line of [text.usageAsks, text.usagePlans.hermes.line, text.usagePlans.muse.tip]) assert.match(line, /联网|連網|online/i);
   }
   assert.equal(root.querySelectorAll('.tt').length, 0, 'a line that says it all has nothing under the pointer');
   leave.show({ id: 'muse', label: 'Muse', usage: 'asks', connected: false, asking: false }, 0, null);
