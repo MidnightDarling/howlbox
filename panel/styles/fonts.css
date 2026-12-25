@@ -31,6 +31,15 @@
   font-display: block;
 }
 
+/* The same in the forms of Traditional Chinese, for the hall's headings there, cut down in the same way.
+   It holds: 交談之外這裡還空著。 */
+@font-face {
+  font-family: 'Noto Serif TC';
+  src: url(../fonts/NotoSerifTC-Bold.otf) format('opentype');
+  font-weight: 700;
+  font-display: block;
+}
+
 /* The design was drawn with Inter's text cut at every size, so large figures keep that cut too. */
 body {
   font-optical-sizing: none;

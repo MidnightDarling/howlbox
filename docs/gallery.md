@@ -1,6 +1,6 @@
 # The wake screen and the hall
 
-**[English](gallery.md)** · [简体中文](gallery.zh-CN.md) · [Deutsch](gallery.de.md) · [Back to the README](../README.md)
+**[English](gallery.md)** · [简体中文](gallery.zh-CN.md) · [繁體中文](gallery.zh-TW.md) · [Deutsch](gallery.de.md) · [Back to the README](../README.md)
 
 Text art belongs to the new panel from the first second. This page says how to see it and how to add your own.
 

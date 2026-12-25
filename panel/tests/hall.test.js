@@ -190,11 +190,20 @@ test('the name over the hall is a key back to the panel, a letter at a time, and
   assert.match(readFileSync(new URL('../styles/rail.css', import.meta.url), 'utf8'), /@keyframes howl-catch/, 'the hall has the flicker from the sheet it shares with the panel');
 });
 
-test('the cut of the Song that travels with the panel holds every character of the Chinese headings', () => {
-  const held = /It holds: (\S+) \*\//.exec(readFileSync(new URL('../styles/fonts.css', import.meta.url), 'utf8'))[1];
-  for (const heading of [TEXTS['zh-CN'].lid, TEXTS['zh-CN'].open]) {
-    assert.deepEqual([...heading].filter((sign) => !held.includes(sign)), [], `${heading}: cut the font anew (panel/README.md)`);
+test('the cut of the Song that travels with the panel holds every character of the Chinese headings, in each of the two ways Chinese is written', () => {
+  const sheet = (name) => readFileSync(new URL(`../styles/${name}`, import.meta.url), 'utf8');
+  // Each cut says which characters it holds, right over the face it is given.
+  const held = Object.fromEntries([...sheet('fonts.css').matchAll(/It holds: (\S+) \*\/\s*@font-face \{\s*font-family: '([^']+)';\s*src: url\(\.\.\/fonts\/([\w-]+\.otf)\)/g)].map(([, signs, family, file]) => [family, { signs, file }]));
+  const tokens = sheet('tokens.css');
+  const first = { 'zh-CN': /^ {2}--font-song: '([^']+)'/m.exec(tokens.split(':root:lang(zh-TW)')[0])[1], 'zh-TW': /^ {2}--font-song: '([^']+)'/m.exec(tokens.split(':root:lang(zh-TW)')[1])[1] };
+  assert.deepEqual(first, { 'zh-CN': 'Noto Serif SC', 'zh-TW': 'Noto Serif TC' });
+  for (const [language, family] of Object.entries(first)) {
+    assert.ok(readFileSync(new URL(`../fonts/${held[family].file}`, import.meta.url)).length > 1000, `${held[family].file} is there`);
+    for (const heading of [TEXTS[language].lid, TEXTS[language].open]) {
+      assert.deepEqual([...heading].filter((sign) => !held[family].signs.includes(sign)), [], `${language}, ${heading}: cut the font anew (panel/README.md)`);
+    }
   }
+  assert.deepEqual(Object.keys(TEXTS).filter((language) => language.startsWith('zh')), Object.keys(first), 'a third way of writing Chinese needs a cut of its own');
 });
 
 test('the hall says everything in each language', () => {

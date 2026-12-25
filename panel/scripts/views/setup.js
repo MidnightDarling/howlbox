@@ -109,6 +109,8 @@ function startupRefusal(row) {
 function look(store) {
   const languageLabel = el('span', { class: 'line-label' });
   const language = segment(LANGUAGES.map((entry) => entry.code), (code) => set(store, { language: code }));
+  // Four names: each has a little less room than the two or three words of other lines.
+  language.node.classList.add('names');
   const motionLabel = el('span', { class: 'line-label' });
   const motion = segment(MOTIONS, (value) => set(store, { motion: value }));
   const clearLabel = el('span', { class: 'line-label' });
