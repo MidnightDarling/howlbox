@@ -5,6 +5,7 @@ import { FIRST } from './mock-words.js';
 
 const SAID = {
   'zh-CN': { shop: '修复结账崩溃', plan: ['看错误报告', '重现结账崩溃', '改结账表单', '写更新说明', '开合并请求'], deeds: ['跑全部测试'], render: '渲染 6 张定格截图', look: '在浏览器里看一遍' },
+  'zh-TW': { shop: '修復結帳當機', plan: ['看錯誤報告', '重現結帳當機', '改結帳表單', '寫更新說明', '開合併請求'], deeds: ['跑全部測試'], render: '渲染 6 張定格截圖', look: '在瀏覽器裡看一遍' },
   en: { shop: 'Fix the checkout crash', plan: ['Read the bug report', 'Reproduce the crash', 'Mend the checkout form', 'Write the release note', 'Open a pull request'], deeds: ['Run all the tests'], render: 'Render 6 still frames', look: 'Look at it in the browser' },
   de: { shop: 'Absturz an der Kasse beheben', plan: ['Fehlerbericht lesen', 'Absturz nachstellen', 'Kassenformular reparieren', 'Änderung beschreiben', 'Pull Request öffnen'], deeds: ['Alle Tests ausführen'], render: '6 Standbilder rendern', look: 'Im Browser ansehen' },
 };

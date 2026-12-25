@@ -182,7 +182,7 @@ test('the line on the sheet of Hermes names the plan that is asked for, and ever
   assert.match(said(), /Show live usage, online/);
   for (const text of Object.values(TEXTS)) {
     assert.match(text.usagePlans.hermes.line, /Kimi/);
-    for (const line of [text.usageAsks, text.usagePlans.hermes.line, text.usagePlans.muse.tip]) assert.match(line, /联网|online/i);
+    for (const line of [text.usageAsks, text.usagePlans.hermes.line, text.usagePlans.muse.tip]) assert.match(line, /联网|連網|online/i);
   }
   assert.equal(root.querySelectorAll('.tt').length, 0, 'a line that says it all has nothing under the pointer');
   leave.show({ id: 'muse', label: 'Muse', usage: 'asks', connected: false, asking: false }, 0, null);

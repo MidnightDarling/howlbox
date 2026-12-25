@@ -1,6 +1,7 @@
 """The language Howlbox begins in: the system's, until the user chooses one in setup. A choice stands, whichever version saved it."""
 import json
 from pathlib import Path
+import re
 import sys
 import unittest
 from unittest.mock import MagicMock, Mock, patch
@@ -32,7 +33,7 @@ class OnAChineseSystem(Keeping):
 class FirstStart(OnAChineseSystem):
     def test_the_first_run_and_the_panel_after_it_speak_the_systems_language(self):
         self.assertEqual(self.spoken(), ("zh-CN", "zh-CN"))
-        for preferred, ours in ((["zh-Hant-TW"], "zh-CN"), (["de-AT"], "de"), (["en-GB"], "en"), (["fr-FR"], "en"), ([], "en")):
+        for preferred, ours in ((["zh-Hant-TW"], "zh-TW"), (["de-AT"], "de"), (["en-GB"], "en"), (["fr-FR"], "en"), ([], "en")):
             with self.subTest(preferred):
                 self.system.return_value = preferred
                 self.assertEqual(self.spoken(), (ours, ours))
@@ -54,7 +55,7 @@ class FirstStart(OnAChineseSystem):
 
 class Chosen(OnAChineseSystem):
     def test_a_choice_made_in_setup_stands_whatever_the_system_speaks(self):
-        for chosen in ("en", "zh-CN", "de"):
+        for chosen in ("en", "zh-CN", "zh-TW", "de"):
             with self.subTest(chosen):
                 self.system.return_value = ["zh-Hans-CN"]
                 live = self.panel()
@@ -63,6 +64,12 @@ class Chosen(OnAChineseSystem):
                 for preferred in (["zh-Hans-CN"], ["de-AT"], ["fr-FR"]):
                     self.system.return_value = preferred
                     self.assertEqual(self.spoken(), (chosen, chosen))
+
+    def test_what_setup_offers_is_what_can_be_kept(self):
+        # A language that only the page knows would go back to the old one on every press.
+        page = (Path(app.__file__).parent / "scripts" / "strings.js").read_text("utf8")
+        offered = dict(re.findall(r"\{ code: '([^']+)', name: '([^']+)' \}", page))
+        self.assertEqual(offered, app.languages.LANGUAGES)
 
     def test_the_language_an_earlier_howlbox_saved_stands(self):
         # Up to 2.0.0 the first change of any setting saved the language as well, chosen or not.
