@@ -1,7 +1,7 @@
 """The panel's window.
 
 A window with no frame and no background that floats above the others, does not take the
-keyboard, and shows `index.html` drawn by the system's own web engine (WKWebView on macOS,
+keyboard (on macOS not until it is pressed), and shows `index.html` drawn by the system's own web engine (WKWebView on macOS,
 WebView2 on Windows, both through `pywebview`). The window is cropped to the panel and
 follows its height.
 
@@ -350,7 +350,7 @@ def create(arguments):
     window = panel_windows.create_window(
         "Howlbox", url=address(arguments), js_api=bridge, width=WIDTH, height=900, hidden=True,
         frameless=True, transparent=True, on_top=pinned, focus=False, easy_drag=False, resizable=False,
-        shadow=False,
+        shadow=False, listens=True,
     )
     # The panel is shown once its page is ready and the wake screen is over, whichever comes last.
     loaded, over, one = threading.Event(), threading.Event(), threading.Lock()
