@@ -120,6 +120,15 @@ test('a sheet that is put away gives the focus it held back to the name it was o
   assert.equal(document.activeElement, elsewhere, 'a press somewhere else keeps the focus where it went');
 });
 
+test('the sheet is named after the app it is about, for a reader of the screen', (t) => {
+  const { root, leave } = sheetOf(t, {});
+  assert.equal(root.querySelectorAll(`[id=${root.getAttribute('aria-labelledby')}]`).length, 1, 'its name is on it');
+  for (const label of ['Antigravity', 'ChatGPT']) {
+    leave.show({ id: 'ag', label, usage: 'asks', connected: false, asking: false }, 0, null);
+    assert.equal(root.querySelector(`[id=${root.getAttribute('aria-labelledby')}]`).textContent, label);
+  }
+});
+
 test('an app with both local records and a vendor tool shows both lines and lets the vendor line be switched', async (t) => {
   const sheet = sheetOf(t, { id: 'gpt', label: 'ChatGPT', usage: 'both', connected: false, asking: false });
   sheet.open();
