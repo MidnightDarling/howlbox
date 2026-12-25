@@ -8,7 +8,7 @@ const REST = 2600;
 // A still page is there to be read.
 const READ = 7600;
 const LEAVE = 600;
-const SKIP = { 'zh-CN': '点一下，进收件箱', en: 'Click to open the inbox', de: 'Klicken öffnet den Posteingang' };
+const SKIP = { 'zh-CN': '点一下，进收件箱', 'zh-TW': '點一下，進收件匣', en: 'Click to open the inbox', de: 'Klicken öffnet den Posteingang' };
 
 const plate = document.getElementById('plate');
 const canvas = document.getElementById('art');
