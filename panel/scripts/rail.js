@@ -1,5 +1,6 @@
 // The header is the control rail. The second word of the name is a drum that rolls between
-// the views; the window keys beside it are in keys.js.
+// the views; the window keys beside it are in keys.js. What the panel does at a key of the keyboard,
+// wherever the focus is, stands here as well.
 
 import { el, mark, replay } from './dom.js';
 import { hintDrum } from './drum-hint.js';
@@ -76,6 +77,45 @@ function mountCursor(cursor, store) {
 /** When the pointer comes onto the panel the drum hints that it can be turned. */
 function hintOnArrival(panel, drum) {
   panel.addEventListener('mouseenter', () => hintDrum(drum));
+}
+
+/** What can be open in a view, and in it the key that opens and shuts it. The card of one chosen app does not fold. */
+const OPEN = { inbox: ['.grp:not(.shut) .item.open', '.row'], usage: ['.uitem.open:not(.hero, .shut)', '.ubtn'] };
+
+/** Shut what is open in the showing view, as a press on its key does. Answers whether something was. */
+function shutOpen(page, { view, compact, openTone }) {
+  // An open list of sounds and the sheet about a newer version lie over the view and shut themselves (setup.js, news.js).
+  if (compact || openTone || !OPEN[view] || page.querySelector('.news-sheet.open')) return false;
+  const [open, key] = OPEN[view];
+  const part = page.querySelector(open);
+  if (!part) return false;
+  const opener = part.querySelector(key);
+  // What is shut can no longer hold the keyboard: that goes back to the key.
+  if (part.contains(page.activeElement)) opener.focus({ preventScroll: true });
+  opener.click();
+  return true;
+}
+
+/** Go to setup, out of the folded panel too. */
+const toSetup = (state) => (state.ui.view === 'setup' && !state.ui.compact ? state : withUi(state, { view: 'setup', compact: false, keys: false, openTone: null }));
+
+/**
+ * The panel's own keys: Escape shuts the reply or the usage card that is open, and a comma with Command, or with Control where
+ * there is no Command, goes to setup, as macOS has it for the settings of an app. They are heard before the parts of the
+ * page hear them, so that one press of Escape shuts one thing.
+ */
+export function mountShortcuts(page, store, mac = /Mac/.test(navigator.platform)) {
+  page.addEventListener('keydown', (event) => {
+    if (event.defaultPrevented || event.isComposing || event.repeat || event.altKey || event.shiftKey) return;
+    const [mine, other] = mac ? [event.metaKey, event.ctrlKey] : [event.ctrlKey, event.metaKey];
+    if (other) return;
+    if (mine && event.key === ',') {
+      // The sheet about a newer version would lie over setup: a press on its sign takes it up again (news.js).
+      if (page.querySelector('.news-sheet.open')) page.querySelector('.news-key').click();
+      store.set(toSetup);
+    } else if (mine || event.key !== 'Escape' || !shutOpen(page, store.get().ui)) return;
+    event.preventDefault();
+  }, { capture: true });
 }
 
 /** Bring the header to life. Returns the function that redraws it for a state. */

@@ -111,6 +111,9 @@ class Node {
   /** Put `node` in front of this one. */
   before(node) { this.parent.insertBefore(node, this); }
 
+  /** Put `node` behind this one. */
+  after(node) { this.parent.insertBefore(node, this.parent.children[this.parent.children.indexOf(this) + 1] ?? null); }
+
   prepend(...nodes) {
     const kept = this.children.filter((child) => !nodes.includes(child));
     this.children = [];
@@ -194,5 +197,6 @@ export function page() {
   made.documentElement = new Node('html', made);
   made.body = new Node('body', made);
   made.documentElement.append(made.body);
+  made.querySelector = (selector) => made.documentElement.querySelector(selector);
   return made;
 }
