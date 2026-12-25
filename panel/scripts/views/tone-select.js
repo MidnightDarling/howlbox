@@ -1,6 +1,7 @@
 // Choosing an app's sound: a glass trigger that shows the sound's shape and name, and a
 // drawer of all the sounds where the chosen row is a raised card with a white check key.
 
+import { leadsTo, plainToPointer } from '../arrows.js';
 import { el, flag, mark, picture, replay, say } from '../dom.js';
 import { bars, offered, toneOf } from '../model/tones.js';
 import { withSettings, withUi } from '../store.js';
@@ -9,6 +10,7 @@ const CHEVRON = '<svg aria-hidden="true" class="chev" width="12" height="12" vie
 const CHECK = '<svg width="13" height="13" viewBox="0 0 14 14"><path d="M3 7.4l2.7 2.7L11 4.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 /** How long, in ms, the drawer stays open after a choice, so the card can be seen landing. */
 const LINGER = 620;
+const WAYS = { back: ['ArrowUp'], on: ['ArrowDown'] };
 
 function signal(tone) {
   const node = el('span', { class: 'sig', 'aria-hidden': 'true' });
@@ -31,6 +33,7 @@ function option(tone, at, list, pick) {
       list.classList.toggle('hovering', !node.classList.contains('on'));
     },
   } }, name, signal(tone).node);
+  plainToPointer(node);
   node.style.setProperty('--row', at);
   return { node, name, tone };
 }
@@ -44,11 +47,31 @@ export function toneSelect(app, up, store) {
   const name = el('span', { class: 'trig-name' });
   const shut = () => store.set((state) => (state.ui.openTone === app.id ? withUi(state, { openTone: null }) : state));
   let lingering = 0;
-  const trigger = el('button', { type: 'button', class: 'trig', 'aria-haspopup': 'listbox', on: { click: (event) => {
-    event.stopPropagation();
+  const turn = (open) => {
     clearTimeout(lingering);
-    store.set((state) => withUi(state, { openTone: state.ui.openTone === app.id ? null : app.id }));
-  } } }, shape.node, name, picture(CHEVRON));
+    store.set((state) => withUi(state, { openTone: open ? app.id : null }));
+  };
+  // Opened from the keyboard, the list takes the focus to its chosen row. The pointer needs none there.
+  const enter = () => {
+    turn(true);
+    options[chosenRow(toneOf(store.get(), app.id))]?.node.focus();
+  };
+  // By itself WebKit passes over a button without a `tabindex`; in our own windows `panel_keys.py` sees to it that it does not.
+  const trigger = el('button', { type: 'button', class: 'trig', tabindex: '0', 'aria-haspopup': 'listbox', on: {
+    click: (event) => {
+      event.stopPropagation();
+      const opens = store.get().ui.openTone !== app.id;
+      // Return and Space make a click that has no count of presses.
+      if (opens && event.detail === 0) enter();
+      else turn(opens);
+    },
+    keydown: (event) => {
+      if (!['ArrowDown', 'ArrowUp'].includes(event.key) || event.metaKey || event.ctrlKey) return;
+      event.preventDefault();
+      enter();
+    },
+  } }, shape.node, name, picture(CHEVRON));
+  plainToPointer(trigger);
   const tick = el('span', { class: 'tick' }, picture(CHECK));
   const list = el('div', { class: 'olist' }, el('span', { class: 'ohov', 'aria-hidden': 'true' }), el('span', { class: 'ocard', 'aria-hidden': 'true' }, tick));
   const pick = (tone) => {
@@ -59,10 +82,23 @@ export function toneSelect(app, up, store) {
   // Which sounds exist does not change while the panel runs.
   const tones = offered(store.get());
   const options = tones.map((tone, at) => option(tone, at, list, pick));
+  // The row of a sound, or the first where it is not offered.
+  const chosenRow = (tone) => Math.max(0, tones.indexOf(tone));
   list.append(...options.map((entry) => entry.node));
   const drawer = el('div', { class: up ? 'drawer up' : 'drawer', role: 'listbox', on: {
     click: (event) => event.stopPropagation(),
     mouseleave: () => list.classList.remove('hovering'),
+    // Moving does not choose here: every choice is kept and shuts the list. Return and Space choose.
+    keydown: (event) => {
+      // Shutting gives the focus back to the trigger, and Tab goes on from there.
+      if (event.key === 'Tab') shut();
+      // Return that opened the list and is still held down does not choose.
+      if (event.key === 'Enter' && event.repeat) event.preventDefault();
+      const next = leadsTo(event, options.findIndex((entry) => entry.node === event.target), options.length, WAYS);
+      if (next === null) return;
+      event.preventDefault();
+      options[next].node.focus();
+    },
   } }, list);
   let shown = null;
   const update = (state, text, enabled) => {
@@ -85,10 +121,12 @@ export function toneSelect(app, up, store) {
     if (!open && drawer.contains(document.activeElement)) trigger.focus();
     drawer.inert = !open;
     mark(drawer, 'aria-label', label);
-    list.style.setProperty('--at', Math.max(0, tones.indexOf(tone)));
-    options.forEach((entry) => {
+    const row = chosenRow(tone);
+    list.style.setProperty('--at', row);
+    options.forEach((entry, at) => {
       entry.node.classList.toggle('on', entry.tone === tone);
-      mark(entry.node, 'aria-selected', entry.tone === tone);
+      flag(entry.node, 'aria-selected', entry.tone === tone);
+      mark(entry.node, 'tabindex', at === row ? '0' : '-1');
       say(entry.name, text.tones[entry.tone]);
     });
   };

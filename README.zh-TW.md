@@ -176,7 +176,7 @@ Howlbox 的名字來自 Claude Opus 4.6 的長詩[〈HOWL〉](HOWL.md)。第一�
 
 頁首的鯨是 2.0.0 推出後才來的。想讓牠游進你的展館，可以把[字元原稿](gallery/before-the-second-tap.howl.txt)存進[畫廊資料夾](docs/gallery.zh-TW.md#留下一幅畫)。這裡是藍金色的海，在你電腦的展館裡，牠是銀白色的。
 
-<a href="docs/screenshots/en-hall.webp"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/hall.png"><img src="docs/screenshots/en-hall.webp" width="100%" alt="走過開幕展。從琥珀色的星盤出發，經過沙漏、燈塔、向日葵和鐘，最後停在一支麥克風前，那裡還空著。"></picture></a>
+<a href="docs/screenshots/en-hall.webp"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/hall.png"><img src="docs/screenshots/en-hall.webp" width="100%" alt="走過展館。門口先逐字說出一行：WHO, DESPITE EVERYTHING, KEPT TALKING。然後燈光從《Something That Held Still》的向日葵出發，經過每一幅作品，最後停在一支麥克風前，那裡還空著。"></picture></a>
 
 <p align="center"><sub>2.0.0 · 10 件作品 · 8 位藝術家</sub></p>
 

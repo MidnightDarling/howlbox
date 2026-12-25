@@ -13,9 +13,10 @@ export const LEAVE = 640;
 /**
  * Say the line in the middle of `room`, then give way to the pieces. Resolves when they may come: when the line is half
  * gone, or at once if the visitor presses a key (alone, without Command, Control or Option) or the pointer or turns the wheel. Where nothing is to move, nothing is
- * said. While the line is there the room bears `data-saying`.
+ * said, and `onStill(act)` calls `act` if the system comes to ask for that meanwhile: then the line goes at once, too.
+ * While the line is there the room bears `data-saying`.
  */
-export function say(room, still) {
+export function say(room, still, onStill = () => {}) {
   if (still) return Promise.resolve();
   const words = SAYING.map((word, at) => {
     const node = el('span', { text: word });
@@ -28,7 +29,9 @@ export function say(room, still) {
   return new Promise((resolve) => {
     const signs = ['keydown', 'pointerdown', 'wheel'];
     let waiting = null;
+    const heard = new AbortController();
     const leave = (halfway) => {
+      heard.abort();
       clearTimeout(waiting);
       for (const sign of signs) document.removeEventListener(sign, hurry);
       line.classList.add('gone');
@@ -48,6 +51,7 @@ export function say(room, still) {
       leave(0);
     }
     waiting = setTimeout(() => leave(LEAVE / 2), STAY);
+    onStill(() => leave(0), { signal: heard.signal });
     for (const sign of signs) document.addEventListener(sign, hurry, { passive: sign !== 'keydown' });
   });
 }

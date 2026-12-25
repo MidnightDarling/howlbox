@@ -39,6 +39,7 @@ function draggable(place, may) {
   place.addEventListener('lostpointercapture', drop);
 }
 
+/** `still()` says whether nothing is to move. */
 export function mountClose(section, { text, still, back, walk }) {
   const title = el('h2', { tabindex: '-1' });
   const who = el('p', { class: 'who' });
@@ -68,7 +69,7 @@ export function mountClose(section, { text, still, back, walk }) {
     say(againKey, now ? text.finish : text.again);
   };
   const stop = () => { waking?.abort(); wakes(null); };
-  const ink = () => getComputedStyle(section).getPropertyValue('--ink').trim();
+  const ink = () => getComputedStyle(section).getPropertyValue('--piece-rgb').trim();
 
   /** An empty canvas for the piece with lines of `line` px, in its place. */
   const lay = (line) => {
@@ -100,7 +101,7 @@ export function mountClose(section, { text, still, back, walk }) {
     const mine = new AbortController();
     wakes(mine);
     const canvas = lay(fitting());
-    await (piece.page ? playPage(canvas, piece, mine.signal, still) : play(canvas, piece, ink(), { still, signal: mine.signal }));
+    await (piece.page ? playPage(canvas, piece, mine.signal, still()) : play(canvas, piece, ink(), { still: still(), signal: mine.signal }));
     if (waking === mine) wakes(null);
   }
 
@@ -149,6 +150,8 @@ export function mountClose(section, { text, still, back, walk }) {
       closerKey.hidden = fitting() >= READING - 3;
     },
     reading: () => reading,
+    /** Wake a piece that is just waking anew, as the system's setting has it now. */
+    settle: () => { if (waking) wake(); },
     read: () => { if (!closerKey.hidden) read(!reading); },
     hide() {
       stop();

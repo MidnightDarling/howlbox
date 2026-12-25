@@ -92,16 +92,31 @@ test('the three lights can be held to drag the window, and are not pressed by th
   assert.equal(made.store.get().ui.keys, true);
 });
 
-test('a second press that was meant for the lights reaches no key: they answer once they stand', (t) => {
-  // The lights lie where the key that puts the panel away comes to stand.
-  const made = keys(t, state({ ui: { compact: true } }));
+test('keep on top and open answer a press at once, while the keys are still on their way', (t) => {
+  t.mock.method(host, 'pin', () => true);
+  const made = keys(t, state({ ui: { compact: true, pinned: true } }));
+  const press = (key) => { for (const name of ['mousedown', 'click']) key.listeners.get(name).forEach((listener) => listener({ target: key, detail: 1 })); };
   made.gather.click();
-  made.clock.at += 699;
-  made.three[1].children[0].click();
-  assert.equal(made.store.get().ui.compact, true);
-  made.clock.at += 1;
-  made.three[1].children[0].click();
+  made.clock.at += 60;
+  press(made.three[0].children[0]);
+  assert.equal(made.store.get().ui.pinned, false);
+  made.clock.at += 60;
+  press(made.three[1].children[0]);
   assert.equal(made.store.get().ui.compact, false);
+});
+
+test('on the panel just opened by a quick press the key that ends the program still waits', (t) => {
+  const made = keys(t, state({ ui: { compact: true } }));
+  const away = t.mock.method(host, 'putAway', () => true);
+  made.gather.click();
+  made.clock.at += 120;
+  made.three[1].children[0].click();
+  made.clock.at += 200;
+  made.three[2].children[0].click();
+  assert.equal(away.mock.callCount(), 0);
+  made.clock.at += 380;
+  made.three[2].children[0].click();
+  assert.equal(away.mock.callCount(), 1);
 });
 
 test('pressing the lights twice never puts the panel away: the key that does is still on its way when the second press lands', (t) => {
@@ -133,34 +148,36 @@ test('pressing the lights twice never puts the panel away: the key that does is 
   assert.equal(away.mock.callCount(), 1);
 });
 
-test('a press that began before the keys stood is not answered, however late it is let go', (t) => {
+test('a press on the key that ends the program is not answered if it began before the keys stood, however late it is let go', (t) => {
   const made = keys(t, state({ ui: { compact: true } }));
-  const key = made.three[1].children[0];
+  const away = t.mock.method(host, 'putAway', () => true);
+  const key = made.three[2].children[0];
   const hear = (name) => key.listeners.get(name).forEach((listener) => listener({ target: key }));
   made.gather.click();
   made.clock.at += 300;
   hear('mousedown');
   made.clock.at += 400;
   hear('click');
-  assert.equal(made.store.get().ui.compact, true, 'held past the moment the keys stood, and still not answered');
+  assert.equal(away.mock.callCount(), 0, 'held past the moment the keys stood, and still not answered');
   hear('mousedown');
   hear('click');
-  assert.equal(made.store.get().ui.compact, false, 'a press that begins once they stand is');
+  assert.equal(away.mock.callCount(), 1, 'a press that begins once they stand is');
 });
 
 test('a press of the pointer that was given up outside its key does not cost the keyboard its next press', (t) => {
   // Pressed too early and let go somewhere else, no click follows: what was noted of that press must not outlast it.
   const made = keys(t, state({ ui: { compact: true } }));
-  const key = made.three[1].children[0];
+  const away = t.mock.method(host, 'putAway', () => true);
+  const key = made.three[2].children[0];
   const hear = (name, event = {}) => key.listeners.get(name).forEach((listener) => listener({ target: key, ...event }));
   made.gather.click();
   made.clock.at += 300;
   hear('click', { detail: 0 });
-  assert.equal(made.store.get().ui.compact, true, 'the keyboard too is answered only once the keys stand');
+  assert.equal(away.mock.callCount(), 0, 'the keyboard too is answered only once the keys stand');
   hear('mousedown');
   made.clock.at += 900;
   hear('click', { detail: 0 });
-  assert.equal(made.store.get().ui.compact, false, 'Return or Space on the key, once it stands');
+  assert.equal(away.mock.callCount(), 1, 'Return or Space on the key, once it stands');
 });
 
 test('on the open panel a key answers at once', (t) => {

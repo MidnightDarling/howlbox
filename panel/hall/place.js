@@ -21,7 +21,7 @@ export function openPlace(corridor, text, openFolder) {
     size(line) {
       canvas.style.width = `${SIZE.cols * CELL * line}px`;
       canvas.style.height = `${SIZE.rows * line}px`;
-      painter(canvas, SIZE, getComputedStyle(node).getPropertyValue('--ink').trim()).whole(cellsOf(STAGE));
+      painter(canvas, SIZE, getComputedStyle(node).getPropertyValue('--piece-rgb').trim()).whole(cellsOf(STAGE));
     },
   };
 }

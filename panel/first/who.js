@@ -16,12 +16,12 @@ function key(app, index, press) {
   return node;
 }
 
-/** Say a name: its shape in the field's characters becomes its letters, from the left. With `still` it is simply there. */
+/** Say a name: its shape in the field's characters becomes its letters, from the left. While `still()` says so it is simply there. */
 function speak(node, name, still) {
   const begun = performance.now();
-  node.classList.add(still ? 'there' : 'rising');
+  node.classList.add(still() ? 'there' : 'rising');
   const step = (now) => {
-    const count = still ? name.length : Math.floor((now - begun) / SAYING * name.length);
+    const count = still() ? name.length : Math.floor((now - begun) / SAYING * name.length);
     if (count >= name.length) {
       node.classList.remove('unsaid');
       say(node, name);
@@ -143,7 +143,7 @@ export function deciding({ host, get, set, choose, struck, refused }) {
  * keeps now, or false when it gave no answer. `changed()` is called after every change, and `chose(app, y, name)`
  * when a name was pressed (it stands `y` px down the list, and `name` is its key, with the app whose switch has the
  * focus if one has) or, with null, when none is chosen. Apps that stand under one name have one key: `app` then has
- * them all in `places`, and is connected as soon as one of them is.
+ * them all in `places`, and is connected as soon as one of them is. `still()` says whether nothing is to move.
  */
 export function mountWho(root, given, { text, host, changed, chose, still }) {
   let [apps, chosen] = [given, null];
@@ -188,7 +188,7 @@ export function mountWho(root, given, { text, host, changed, chose, still }) {
     trying: (ids) => { tried = ids; },
     /** The names are said, one after another. Resolves when it is the turn of what stands under them. */
     arrive: () => new Promise((resolve) => {
-      const turn = (index) => (still ? 0 : FIRST + index * BETWEEN);
+      const turn = (index) => (still() ? 0 : FIRST + index * BETWEEN);
       named().forEach((app, index) => setTimeout(() => speak(keys.get(app.id), app.label, still), turn(index)));
       setTimeout(resolve, turn(named().length));
     }),

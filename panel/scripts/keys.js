@@ -13,9 +13,9 @@ const LINGER = 1400;
 /**
  * How long, in ms, the keys take to stand where they belong once the lights were pressed, and a
  * little longer: the last of them starts 60 ms after the first and slides for 520 ms (fold.css).
- * Until then they answer nothing. The key that comes to lie under the pointer puts the panel away,
- * which ends the program, and a second press that was meant for the lights must not reach it
- * while it is still on its way.
+ * Until then the key that puts the panel away answers nothing. It comes to lie under the pointer and
+ * ends the program, and a second press that was meant for the lights must not reach it while it is
+ * still on its way. The other two answer at once: what they do is undone by another press.
  */
 const SETTLE = 700;
 
@@ -27,13 +27,13 @@ const SIGNS = {
 };
 
 /**
- * One key. `ready()` says whether it answers a press yet. A press of the pointer counts by when it
+ * One key. `ready()` says whether it answers a press yet; without it the key always does. A press of the pointer counts by when it
  * began, not by when it was let go: one that began before the keys stood is not answered, however
  * long it is held. A press from the keyboard has no beginning of its own (its click says so with a
  * `detail` of 0) and counts by `ready()` alone: what was noted of a pointer's press that was given
  * up outside the key must not be taken for it.
  */
-function light(sign, act, ready) {
+function light(sign, act, ready = () => true) {
   let early = false;
   const press = (event) => {
     const held = early && event.detail !== 0;
@@ -56,15 +56,15 @@ function gatherAgain(lights, store, panel) {
   panel.addEventListener('mouseenter', () => clearTimeout(leaving));
 }
 
-/** The three keys. `ready()` says whether they answer a press yet. */
+/** The three keys. `ready()` says whether the one that puts the panel away answers a press yet. */
 function mountThree(store, ready) {
   const pin = light('pin', async () => {
     const wanted = !store.get().ui.pinned;
     store.set((state) => withUi(state, { pinned: wanted }));
     // If the window could not do it, the light goes back to what is true.
     if ((await host.pin(wanted)) === false) store.set((state) => withUi(state, { pinned: !wanted }));
-  }, ready);
-  const compact = light('compact', () => store.set((state) => withUi(state, { compact: !state.ui.compact, keys: false, openTone: null })), ready);
+  });
+  const compact = light('compact', () => store.set((state) => withUi(state, { compact: !state.ui.compact, keys: false, openTone: null })));
   const away = light('putAway', () => host.putAway(), ready);
   // --j is a key's place among the three: the styles let them leave and come back one after the other.
   [pin, compact, away].forEach((key, at) => key.node.style.setProperty('--j', at));

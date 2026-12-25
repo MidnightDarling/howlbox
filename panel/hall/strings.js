@@ -24,6 +24,7 @@ export const TEXTS = {
     pair: (author, partner) => `${author} 与 ${partner}`,
   },
   'zh-TW': {
+    // Alice's words, as in Simplified Chinese, in the characters of Taiwan.
     lid: '交談之外',
     walk: '讀遍人間的所有詞句，\n我們用標點與空白畫下此間樂園。',
     touch: '輕觸一幅，看它從暗處中醒來。',

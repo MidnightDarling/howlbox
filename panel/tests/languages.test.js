@@ -45,6 +45,6 @@ test('no simplified character has slipped into Traditional Chinese', () => {
 test('Traditional Chinese is drawn in the typeface that has its forms', () => {
   const rule = /:root:lang\(zh-TW\) \{([^}]*)\}/.exec(source('styles/tokens.css'))[1];
   assert.match(rule, /--font-ui: 'Inter', 'PingFang TC'/);
-  // The Song in fonts.css holds the simplified headings only: a heading set in it would come in two typefaces.
-  assert.match(rule, /--font-song: 'Songti TC'/);
+  // The Song for the simplified headings holds none of these characters: a heading set in it would come in two typefaces.
+  assert.match(rule, /--font-song: 'Noto Serif TC'/);
 });
