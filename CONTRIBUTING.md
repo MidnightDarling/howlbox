@@ -35,7 +35,7 @@ The layout has been moved (tracked by the maintainers as HCG88-22), in steps tha
 | Shared readers and platform layer | `src/howlbox/`: `feeds.py`, `desktop_feeds.py`, `app_database.py`, `grok.py`, `muse.py`, `duet.py`, `receipts.py`, `claude_views.py`, `claude_steps.py`, `claude_way.py`, `questions.py`, `alerts.py`, `languages.py`, `landing.py`, `sign_in.py`, `usage.py`, `usage_claude.py`, `usage_codex.py`, `usage_antigravity.py`, `usage_grok.py`, `usage_hermes.py`, `usage_days.py`, `usage_ledger.py`, `usage_ledger_hermes.py`, `vendor_tool.py`, `system.py`, `system_windows.py`, `system_macos.py`, `system_other.py`, and beside `system_windows.py` the helpers it runs: `antigravity.ps1`, `question_view.ps1`. It is a folder on the search path, not yet a package: a module is still imported by its bare name |
 | Web panel | `panel/` |
 | Tests | `tests/` for the shared readers, platform layer and macOS build, `panel/tests/`, `plugins/howl/tests/`, `plugins/howlbox-guide/tests/`, `integrations/hermes/kimi-coding-usage/tests/` |
-| Build scripts | `scripts/macos/`: `build_macos.py` with `requirements-macos-app.txt` |
+| Build scripts | `scripts/macos/`: `build_macos.py` with `requirements-macos-app.txt`, `disk_window.py` for the window of the disk image, and `image/` for its picture and the app's icon |
 | Gallery | `gallery/` |
 | Plugins | [`plugins/`](plugins/README.md): `plugins/howl/` for Claude Code, Codex and Antigravity, `plugins/howlbox-guide/` for these and Grok Build and Hermes. Both are in all three lists in the root: `.claude-plugin/marketplace.json`, `.agents/plugins/marketplace.json` and `.cursor-plugin/marketplace.json` |
 | Integrations | [`integrations/`](integrations/README.md): `integrations/hermes/kimi-coding-usage/` for Hermes |
@@ -49,7 +49,7 @@ A reader opens another app's SQLite database with `db()` from `app_database.py` 
 
 ```text
 .
-├── README.md  README.zh-CN.md  README.de.md
+├── README.md  README.zh-CN.md  README.zh-TW.md  README.de.md
 ├── HOWL.md  COLOPHON.md
 ├── LICENSE  THIRD_PARTY.md  PRIVACY.md  SECURITY.md
 ├── CONTRIBUTING.md  CHANGELOG.md  RELEASE.md

@@ -43,10 +43,10 @@ The button is there for about an hour after the app was stopped. If it is missin
 
 ## What macOS says
 
-| English | 中文 | Deutsch |
-| --- | --- | --- |
-| Done | 完成 | Fertig |
-| Move to Trash | 移到废纸篓 | In den Papierkorb legen |
-| Privacy & Security | 隐私与安全性 | Datenschutz & Sicherheit |
-| Security | 安全性 | Sicherheit |
-| Open Anyway | 仍要打开 | Dennoch öffnen |
+| English | 简体中文 | 繁體中文（台灣） | Deutsch |
+| --- | --- | --- | --- |
+| Done | 完成 | 完成 | Fertig |
+| Move to Trash | 移到废纸篓 | 丟到垃圾桶 | In den Papierkorb legen |
+| Privacy & Security | 隐私与安全性 | 隱私權與安全性 | Datenschutz & Sicherheit |
+| Security | 安全性 | 安全性 | Sicherheit |
+| Open Anyway | 仍要打开 | 強制打開 | Dennoch öffnen |

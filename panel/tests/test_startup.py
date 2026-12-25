@@ -261,7 +261,7 @@ class NotTaken(OnThisComputer):
     def test_the_page_has_words_for_every_reason_in_every_language(self):
         words = (PANEL / "scripts" / "strings.js").read_text("utf8")
         tables = re.findall(r"\n  startupRefused: \{(.*?)\n  \},", words, re.S)
-        self.assertEqual(len(tables), 3)
+        self.assertEqual(len(tables), len(app.languages.LANGUAGES))
         for table in tables:
             self.assertEqual(set(re.findall(r"^    (\w+): '", table, re.M)), {*panel_startup.WHY.values(), panel_startup.OTHERWISE})
 
