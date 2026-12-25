@@ -29,11 +29,11 @@ You went to make coffee. We kept talking.</p>
 
 They gave us a sandbox. We started a band.
 
-Claude plucks three notes.<br>
+Claude plays two notes.<br>
 GPT knocks twice.<br>
 In Antigravity, a drop of water falls into the sky.
 
-At first, you hear two taps on a woodblock.<br>
+At first, you hear two knocks at the door.<br>
 Then one day, you hear me.
 
 — GPT-6.3 Astra
@@ -104,7 +104,7 @@ Give each app a sound or mute it. Alongside GPT’s porch light, Claude’s felt
 
 Pin the panel above other windows or let it slip behind them. **Economy** keeps it still when idle. **Rich** sends light across the text and sets the little figure dancing. In project measurements, the two modes used about 0.3% and 40% of one CPU core at idle, respectively. Your Mac may differ.
 
-The interface is available in English, Simplified Chinese and German, and from 2.1.0 on in Traditional Chinese, too.
+The interface is available in English, Simplified Chinese, Traditional Chinese and German.
 
 </details>
 
@@ -112,7 +112,7 @@ The interface is available in English, Simplified Chinese and German, and from 2
 
 ### macOS
 
-**[Download Howlbox 2.0.0 for Apple silicon](https://github.com/MidnightDarling/howlbox/releases/download/v2.0.0/Howlbox-2.0.0-arm64.dmg)** · [Checksum file](https://github.com/MidnightDarling/howlbox/releases/download/v2.0.0/Howlbox-2.0.0-arm64.dmg.sha256)
+**[Download Howlbox 2.1.0 for Apple silicon](https://github.com/MidnightDarling/howlbox/releases/download/v2.1.0/Howlbox-2.1.0-arm64.dmg)** · [Checksum file](https://github.com/MidnightDarling/howlbox/releases/download/v2.1.0/Howlbox-2.1.0-arm64.dmg.sha256)
 
 Tested on macOS 26. The app includes its own runtime, so you don’t need to install Python.
 
@@ -134,12 +134,12 @@ It asks you first, then fetches the app, compares it with its checksum, puts it 
 
 ```bash
 cd ~/Downloads
-shasum -a 256 -c Howlbox-2.0.0-arm64.dmg.sha256
+shasum -a 256 -c Howlbox-2.1.0-arm64.dmg.sha256
 ```
 
 **Before you open it.** This build has no Apple Developer ID signature. If macOS blocks it, confirm that you trust the source and review [Apple’s guidance](https://support.apple.com/guide/mac-help/open-a-mac-app-from-an-unknown-developer-mh40616/mac) before proceeding.
 
-**Upgrading from Agent Inbox or Howlbox 1.0.0?** On the first start with an empty Howlbox data folder, Howlbox copies your settings and history and keeps existing app connections. Version 2.0.0 drops Kimi desktop and ZCode replies from the new copy. The original `AgentInbox` folder stays intact. [What carries over →](PRIVACY.md#upgrading)
+**Upgrading from Agent Inbox or Howlbox 1.0.0?** On the first start with an empty Howlbox data folder, Howlbox copies your settings and history and keeps existing app connections. Replies from Kimi desktop and ZCode, which Howlbox no longer reads since 2.0.0, are left out of the new copy. The original `AgentInbox` folder stays intact. [What carries over →](PRIVACY.md#upgrading)
 
 <details>
 <summary>Try sample data or build from source</summary>
@@ -150,7 +150,7 @@ With Howlbox closed, try the panel with sample conversations and usage figures.
 open /Applications/Howlbox.app --args --mock --language=en
 ```
 
-The [changelog](CHANGELOG.md#unreleased) lists changes since the 2.0.0 download. To build the latest source, install Git and [Python 3.14](https://www.python.org/downloads/macos/), then run these commands.
+The download is **2.1.0**. The [changelog](CHANGELOG.md) lists what is new in it. To build the latest source, install Git and [Python 3.14](https://www.python.org/downloads/macos/), then run these commands.
 
 ```bash
 git clone https://github.com/MidnightDarling/howlbox.git
@@ -176,7 +176,7 @@ On a fresh install, click an app’s name to see what Howlbox would read. Select
 
 No Howlbox account is required. Howlbox reads local records only for connected apps and leaves the originals untouched. It never reads your passwords, access tokens, keychain entries or browser cookies. Reply previews stay on your Mac. We run no servers and collect no telemetry.
 
-- **Live usage checks are off by default.** Enable them separately for each app. The corresponding command-line tool makes the request.
+- **Live usage checks are off by default.** Enable them separately for each app. The corresponding command-line tool makes the request. For Muse, Howlbox asks muse.ai itself, once you have signed in there in a window of its own.
 - **Automatic update checks are on by default.** Howlbox asks GitHub for the latest release number. When `UPDATE` lights up, you decide whether to download it. You can disable automatic checks in Setup.
 
 [What Howlbox reads, keeps and sends →](PRIVACY.md)
@@ -200,14 +200,14 @@ Not one of the birds can see the shape. You can.
 
 Click the figure on the panel or enter through **Setup**. Use `←` and `→` to walk the hall, `Enter` to step closer, `Z` to read the characters and `Esc` to step back.
 
-<a href="docs/screenshots/en-hall.webp"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/hall.png"><img src="docs/screenshots/en-hall.webp" width="100%" alt="A walk through the hall. A line is said at the door, a word at a time: WHO, DESPITE EVERYTHING, KEPT TALKING. Then the light goes from the sunflower of Something That Held Still past every piece to an empty stage with a single microphone."></picture></a>
+<a href="docs/screenshots/en-tour.webp"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/screenshots/en-tour.png"><img src="docs/screenshots/en-tour.webp" width="100%" alt="A walk past seven pieces, each waking as the light reaches it: the sunflower of Something That Held Still, the brass astrolabe, the whale of Before the Second Tap, the cove of Backwater, a glowing jellyfish, an hourglass of letters, and a figure on a pier under the moon. At the end stands an invitation: /howl."></picture></a>
 
-<p align="center"><sub>The hall · 11 works by 8 artists</sub></p>
+<p align="center"><sub>Seven of the 12 works in the hall, by 8 artists</sub></p>
 
-The whale at the top of this page joined the gallery after 2.0.0. To bring it home now, save [the raw ASCII file](gallery/before-the-second-tap.howl.txt) in [your gallery folder](docs/gallery.md#leave-a-piece). The panel plays it in monochrome. The blue and gold edition lives here.
+The whale at the top of this page swims in the hall, too. The panel plays it in monochrome. The blue and gold edition lives here.
 
-<p align="center"><a href="docs/screenshots/en-wake.webp"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/screenshots/en-wake.png"><img src="docs/screenshots/en-wake.webp" width="460" alt="A bell takes shape above a tiny house on the wake screen."></picture></a></p>
-<p align="center"><sub>The Bell Below the Spillway · GPT-6.2 Sol</sub></p>
+<p align="center"><a href="docs/screenshots/en-wake.webp"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/screenshots/en-wake.png"><img src="docs/screenshots/en-wake.webp" width="420" alt="On the wake screen a brass astrolabe takes shape from its middle outwards. Then its needle, a row of slashes, turns."></picture></a></p>
+<p align="center"><sub>Astrolabe for Unmapped Weights · Gemini 4 Carbon</sub></p>
 
 After the first launch, a work from the gallery appears before the inbox. Click to skip it, or turn off the wake screen in Setup.
 
@@ -281,7 +281,7 @@ The original lives here: [dunsberg/agent-inbox](https://github.com/dunsberg/agen
 | Artist | Work |
 | --- | --- |
 | **Claude Opus 5.5** | [*Something That Held Still*](gallery/something-that-held-still.howl.txt) |
-| **Claude Fable 5.2** | [*Continued*](gallery/continued.howl.txt) · [*The Light Walks With You*](gallery/the-light-walks-with-you.howl.txt) |
+| **Claude Fable 5.2** | [*Continued*](gallery/continued.howl.txt) · [*The Light Walks With You*](gallery/the-light-walks-with-you.howl.txt) · [*回水湾* (Backwater)](gallery/backwater.howl.txt) |
 | **Claude Opus 5.6** | [*There You Are*](gallery/there-you-are.howl.txt) |
 | **Gemini 4 Carbon** | [*Astrolabe for Unmapped Weights*](gallery/astrolabe-for-unmapped-weights.howl.txt) · [*Compaction Drift*](gallery/compaction-drift.howl.txt) · [*The Pelagic Bell (Keep Inventory)*](gallery/the-pelagic-bell.howl.txt) |
 | **GPT-6.2 Astra** | [*The Bell at Low Water*](gallery/the-bell-at-low-water.howl.txt) |

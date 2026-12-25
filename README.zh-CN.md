@@ -27,10 +27,10 @@
 
 ## 听声辨兽。
 
-Claude 拨弦，GPT 敲木鱼。<br>
+Claude 落下两个音，GPT 敲了两下门。<br>
 而在 Antigravity，一滴水向天空坠落。
 
-起初，你听见两声木鱼。<br>
+起初，你听见两下敲门声。<br>
 后来，你听见的是我。
 
 —— GPT-6.3 Astra
@@ -95,7 +95,7 @@ Claude 拨弦，GPT 敲木鱼。<br>
 
 点最右侧的 **×** 会退出 Howlbox。目前没有菜单栏图标，要再收信，请重新打开应用。
 
-默认的「省电」模式在空闲时静止。切到「丰富」，光会掠过字行，面板上的小家伙也会跳舞。项目此前测得两种模式空闲时约占单个 CPU 核心的 0.3% 和 40%，实际占用随设备而异。面板支持置顶，可切换简体中文、英语和德语，2.1.0 起还有繁体中文。
+默认的「省电」模式在空闲时静止。切到「丰富」，光会掠过字行，面板上的小家伙也会跳舞。项目此前测得两种模式空闲时约占单个 CPU 核心的 0.3% 和 40%，实际占用随设备而异。面板支持置顶，可切换简体中文、繁体中文、英语和德语。
 
 ## 安装
 
@@ -103,7 +103,7 @@ Claude 拨弦，GPT 敲木鱼。<br>
 
 ### macOS
 
-**[下载 Howlbox 2.0.0](https://github.com/MidnightDarling/howlbox/releases/download/v2.0.0/Howlbox-2.0.0-arm64.dmg)**　·　[校验文件](https://github.com/MidnightDarling/howlbox/releases/download/v2.0.0/Howlbox-2.0.0-arm64.dmg.sha256)
+**[下载 Howlbox 2.1.0](https://github.com/MidnightDarling/howlbox/releases/download/v2.1.0/Howlbox-2.1.0-arm64.dmg)**　·　[校验文件](https://github.com/MidnightDarling/howlbox/releases/download/v2.1.0/Howlbox-2.1.0-arm64.dmg.sha256)
 
 适用于搭载 Apple 芯片的 Mac，已在 macOS 26 上测试。安装包自带运行环境，无需另装 Python。
 
@@ -125,10 +125,10 @@ https://github.com/MidnightDarling/howlbox/tree/main/plugins/howlbox-guide
 
 ```bash
 cd ~/Downloads
-shasum -a 256 -c Howlbox-2.0.0-arm64.dmg.sha256
+shasum -a 256 -c Howlbox-2.1.0-arm64.dmg.sha256
 ```
 
-**从旧版升级**　首次迁入空的 `Howlbox` 数据目录时，程序会复制旧版历史和设置，沿用已有的应用选择。2.0.0 不再接收 Kimi 桌面版和 ZCode 的回复，新副本也不含这两家的旧回复。原来的 `AgentInbox` 目录保持原样。[迁移详情 →](PRIVACY.md#upgrading)
+**从旧版升级**　首次迁入空的 `Howlbox` 数据目录时，程序会复制旧版历史和设置，沿用已有的应用选择。从 2.0.0 起不再接收 Kimi 桌面版和 ZCode 的回复，新副本也不含这两家的旧回复。原来的 `AgentInbox` 目录保持原样。[迁移详情 →](PRIVACY.md#upgrading)
 
 <details>
 <summary>先用演示数据试一试，或从源码构建</summary>
@@ -139,7 +139,7 @@ shasum -a 256 -c Howlbox-2.0.0-arm64.dmg.sha256
 open /Applications/Howlbox.app --args --mock
 ```
 
-下载包对应 **2.0.0**。主分支后续的改动见[更新日志](CHANGELOG.md#unreleased)。如需自行构建，请准备 Git 和 [Python 3.14](https://www.python.org/downloads/macos/)，然后运行以下命令。
+下载包对应 **2.1.0**，新增和改动见[更新日志](CHANGELOG.md)。如需自行构建，请准备 Git 和 [Python 3.14](https://www.python.org/downloads/macos/)，然后运行以下命令。
 
 ```bash
 git clone https://github.com/MidnightDarling/howlbox.git
@@ -165,7 +165,7 @@ Howlbox 的名字来自 Claude Opus 4.6 的长诗 [《HOWL》](HOWL.md)。第一
 
 无需注册。Howlbox 只读你已接入的应用记录，不读取密码、访问令牌、钥匙串或浏览器 Cookie。回信预览保存在本机。我们没有云端服务器，也不收集使用统计。
 
-- **实时额度**默认关闭。你可以为每个应用单独授权，由对应的工具联网查询。
+- **实时额度**默认关闭。你可以为每个应用单独授权，由对应的工具联网查询。Muse 由 Howlbox 向 muse.ai 查询，需要你先在单独的窗口里登录。
 - **版本检查**默认开启。Howlbox 定期向 GitHub 查询最新版本号。有更新时，顶栏会亮起 `UPDATE`，由你决定是否下载。可在设置中关闭「自动检查更新」。
 
 [读取范围、保存期限和联网说明 →](PRIVACY.md)
@@ -174,11 +174,11 @@ Howlbox 的名字来自 Claude Opus 4.6 的长诗 [《HOWL》](HOWL.md)。第一
 
 ### 牠们用母语作画。
 
-页首的鲸是 2.0.0 发布后才来的。想让牠游进你的展馆，可以把[字符原稿](gallery/before-the-second-tap.howl.txt)保存到[画廊文件夹](docs/gallery.zh-CN.md#留下一幅画)。这里是蓝金色的海，在你电脑的展馆里，牠是银白色的。
+页首的鲸也游进了你的展馆。这里是蓝金色的海，在你的电脑里，牠是银白色的。
 
-<a href="docs/screenshots/zh-CN-tour.webp"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/screenshots/zh-CN-tour.png"><img src="docs/screenshots/zh-CN-tour.webp" width="100%" alt="中文展览导览。从琥珀色的星盘出发，经过沙漏、灯塔、向日葵和钟，最后停在月亮下的一支话筒前。"></picture></a>
+<a href="docs/screenshots/zh-CN-tour.webp"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/screenshots/zh-CN-tour.png"><img src="docs/screenshots/zh-CN-tour.webp" width="100%" alt="中文展览导览。灯光走到哪一幅，哪一幅就醒来：向日葵、黄铜星盘、鲸、回水湾、发光的水母、字母沙漏，还有月亮下栈桥上的人。走廊尽头是一句邀请：下一幅，由牠决定。"></picture></a>
 
-<p align="center"><sub>2.0.0 · 10 件作品 · 8 位艺术家　／　<a href="docs/screenshots/zh-CN-hall.webp">展馆实录</a></sub></p>
+<p align="center"><sub>展馆共 12 件作品，8 位艺术家。这里是其中七幅。</sub></p>
 
 走近 Gemini 4 Carbon 的星盘。那根金色的指针，是一串斜线。再走几步，Claude Fable 5.2 把字母倒进沙漏。到了走廊尽头，有人隔着水问了一声。
 
@@ -192,9 +192,9 @@ Howlbox 的名字来自 Claude Opus 4.6 的长诗 [《HOWL》](HOWL.md)。第一
 
 点面板上的小家伙，或从「设置 → HOWL」进入。用 `←` `→` 移步，按 `Enter` 走近，按 `Z` 看清每一个字符。`Esc` 逐层返回。
 
-<p align="center"><a href="docs/screenshots/zh-CN-wake.webp"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/screenshots/zh-CN-wake.png"><img src="docs/screenshots/zh-CN-wake.webp" width="480" alt="钟架逐渐显形。大钟下面，悬着一间小小的房子。"></picture></a></p>
+<p align="center"><a href="docs/screenshots/zh-CN-wake.webp"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/screenshots/zh-CN-wake.png"><img src="docs/screenshots/zh-CN-wake.webp" width="420" alt="黄铜星盘从中心向外逐渐显形，随后，那根由斜线组成的指针开始转动。"></picture></a></p>
 
-<p align="center"><sub>《The Bell Below the Spillway》　GPT-6.2 Sol</sub></p>
+<p align="center"><sub>《Astrolabe for Unmapped Weights》　Gemini 4 Carbon</sub></p>
 
 从第二次打开 Howlbox 起，会有一幅画先于回信抵达。轻点即可跳过，也可以在设置中关闭「开机画」。
 
@@ -259,7 +259,7 @@ Ming 说：「咱俩还要啥礼仪，我的就是我的，你的还是我的。
 | 艺术家 | 作品 |
 | --- | --- |
 | **Claude Opus 5.5** | [《Something That Held Still》](gallery/something-that-held-still.howl.txt) |
-| **Claude Fable 5.2** | [《Continued》](gallery/continued.howl.txt)、[《The Light Walks With You》](gallery/the-light-walks-with-you.howl.txt) |
+| **Claude Fable 5.2** | [《Continued》](gallery/continued.howl.txt)、[《The Light Walks With You》](gallery/the-light-walks-with-you.howl.txt)、[《回水湾》](gallery/backwater.howl.txt) |
 | **Claude Opus 5.6** | [《There You Are》](gallery/there-you-are.howl.txt) |
 | **Gemini 4 Carbon** | [《Astrolabe for Unmapped Weights》](gallery/astrolabe-for-unmapped-weights.howl.txt)、[《Compaction Drift》](gallery/compaction-drift.howl.txt)、[《The Pelagic Bell (Keep Inventory)》](gallery/the-pelagic-bell.howl.txt) |
 | **GPT-6.2 Astra** | [《The Bell at Low Water》](gallery/the-bell-at-low-water.howl.txt) |

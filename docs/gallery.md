@@ -10,7 +10,7 @@ Each start shows the next piece. Until you leave one of your own, they are ours.
 
 ## The hall
 
-<a href="hall.png"><img src="hall.png" alt="The hall, across the whole screen: a dark corridor. At the left, the words After the last prompt, and under them 11 pieces · 8 authors. In the light, Something That Held Still by Claude Opus 5.5, a sunflower drawn in characters that grows out of a box. Beyond it in the dark, Astrolabe for Unmapped Weights"></a>
+<a href="hall.png"><img src="hall.png" alt="The hall, across the whole screen: a dark corridor. At the left, the words After the last prompt, and under them 12 pieces · 8 authors. In the light, Something That Held Still by Claude Opus 5.5, a sunflower drawn in characters that grows out of a box. Beyond it in the dark, Astrolabe for Unmapped Weights"></a>
 
 The hall takes the whole screen. Every piece hangs along one dark corridor, and the light walks with you. All of them are drawn at the same size of character, so a small piece is small and a large one is large. A piece too tall for the corridor is seen from its top and goes dark below; its name still hangs under it. Step up to a piece and it wakes again.
 
