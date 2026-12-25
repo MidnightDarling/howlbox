@@ -38,7 +38,6 @@ Howlbox is a desktop panel for macOS and Windows that shows what your AI agents 
 
 - A large moving piece in the gallery no longer holds up the start. On a busy computer, as right after login, the wake screen could be left out because the gallery took too long to read.
 - The figure on top of the panel no longer shows through it for a moment when the panel comes on screen, nor on the page of the first start. It waits behind the panel until the panel has risen and then climbs onto its top edge; for the first quarter of a second the panel is still see-through, and the figure could be seen standing there alone. Now it is not drawn until it climbs.
-- **The app bar, the choices and sliders in setup, and the lists of sounds answer to the keyboard.** Each is one stop of Tab, and the arrow keys, Home and End lead on from there. A slider takes Page Up and Page Down as well, and a list of sounds opens at the chosen one.
 - On the first run, a screen reader now says the name of the app whose sheet is open.
 - On macOS, Tab reaches the buttons and checks on the first run and in the hall, also while Keyboard navigation is switched off in the system's settings. Until now it passed over them, and Option and Tab together reached them; now that pair passes over them.
 
