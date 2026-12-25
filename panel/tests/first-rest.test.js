@@ -123,7 +123,7 @@ test('the apps are named one by one, and the key that leads in has its turn afte
   const { turn } = laid(t);
   const names = document.createElement('div');
   const apps = arrange(['claude', 'gpt', 'ag'].map((id) => ({ id, name: id, connected: false })));
-  const who = mountWho(names, apps, { text: TEXTS.en, still: false, changed: () => {}, host: {}, chose: () => {} });
+  const who = mountWho(names, apps, { text: TEXTS.en, still: () => false, changed: () => {}, host: {}, chose: () => {} });
   let done = false;
   who.arrive().then(() => { done = true; });
   const begun = () => names.children.filter((node) => node.classList.contains('rising')).length;
@@ -142,7 +142,7 @@ test('the first app\'s leave opens by itself without taking the focus, and not w
   const suggested = (connected) => {
     const shown = [];
     const apps = arrange(['claude', 'gpt'].map((id) => ({ id, name: id, connected: id === 'gpt' && connected })));
-    const who = mountWho(document.createElement('div'), apps, { text: TEXTS.en, still: true, changed: () => {}, host: {}, chose: (app, y, from, held, quiet) => shown.push([app.id, quiet]) });
+    const who = mountWho(document.createElement('div'), apps, { text: TEXTS.en, still: () => true, changed: () => {}, host: {}, chose: (app, y, from, held, quiet) => shown.push([app.id, quiet]) });
     who.suggest();
     who.suggest();
     return shown;

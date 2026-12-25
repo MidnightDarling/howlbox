@@ -2,6 +2,7 @@
 
 import { el, mark, picture } from '../scripts/dom.js';
 import { requests } from '../wake/requests.js';
+import { onStill, still } from '../wake/still.js';
 import { mountClose } from './close.js';
 import { asked, neighbour, wayOut } from './model.js';
 import { say } from './saying.js';
@@ -14,7 +15,6 @@ const LEAVE = 450;
 const room = document.getElementById('room');
 const corridor = document.getElementById('corridor');
 const ruler = document.getElementById('ruler');
-const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function leaving(host) {
   let gone = false;
@@ -22,7 +22,7 @@ function leaving(host) {
     if (gone) return;
     gone = true;
     room.toggleAttribute('data-on', false);
-    setTimeout(() => host.leave(), still ? 0 : LEAVE);
+    setTimeout(() => host.leave(), still() ? 0 : LEAVE);
   };
 }
 
@@ -56,6 +56,9 @@ async function open(host, leave, visitor) {
   let up = -1;
   const close = mountClose(document.getElementById('close'), { text, still, back: () => stepBack(), walk: (by) => walk(by) });
   const wall = mountWall(corridor, ruler, { pieces, text, still, stepUp: (index) => stepUp(index), openFolder: () => host.folder() });
+
+  // A piece that is waking when the system comes to ask for stillness is there at once.
+  onStill(close.settle);
 
   function stepUp(index) {
     const arriving = up < 0;
@@ -98,7 +101,7 @@ async function start() {
   try {
     await open(host, leave, visitor);
     // The line at the door is said while the room comes out of the dark; the pieces follow it.
-    say(room, still);
+    say(room, still(), onStill);
     room.toggleAttribute('data-on', true);
     await host.here();
   } catch (error) {

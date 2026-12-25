@@ -163,16 +163,26 @@ const measure = (root) => [...root.querySelectorAll('.leave-lines .line')].filte
 
 /**
  * Give the sheet `root` its glass. `open(name)` has it come out of the name's end; `moved()` is called when lines came or
- * went; `shut(carries)` gathers it into the name again, with its light if it `carries` it there, and then hides it.
+ * went; `shut(carries)` gathers it into the name again, with its light if it `carries` it there, and then hides it. `off()`
+ * takes the glass away at once and leaves the plain sheet, open or hidden as it was; `open` brings the glass back.
  */
 export function mountGlass(root) {
   const made = parts(root);
   const put = writer();
-  let [state, open, running, last, aim] = [START, false, false, 0, { line: null, at: null, carries: false }];
+  let [state, open, running, last, aim, there] = [START, false, false, 0, { line: null, at: null, carries: false }, false];
   let [from, whole, rows] = [{ x: 0, y: 0 }, { wide: 0, tall: 0 }, []];
-  root.classList.add('live');
+  const stand = (on) => {
+    there = on;
+    root.classList.toggle('live', on);
+    for (const part of [made.halo, made.body, ...made.bars, made.filament]) part.hidden = !on;
+  };
+  stand(true);
 
   function frame(now) {
+    if (!there) {
+      running = false;
+      return;
+    }
     const dt = Math.min(STEP, (now - (last || now)) / 1000);
     last = now;
     const about = { open, whole, rows, aim, from };
@@ -196,7 +206,7 @@ export function mountGlass(root) {
   };
   /** The light goes to the line `node` is in; anywhere else on the sheet it stays where it is. */
   const point = (node, at) => {
-    if (!open) return;
+    if (!open || !there) return;
     const line = rows.findIndex((row) => row.node.contains(node));
     aim = { ...aim, at, line: line < 0 ? aim.line : line };
     wake();
@@ -205,10 +215,11 @@ export function mountGlass(root) {
     const box = root.getBoundingClientRect();
     point(event.target, { x: event.clientX - box.left, y: event.clientY - box.top });
   });
-  root.addEventListener('pointerleave', () => { aim = { ...aim, at: null }; wake(); });
+  root.addEventListener('pointerleave', () => { aim = { ...aim, at: null }; if (there) wake(); });
   root.addEventListener('focusin', (event) => point(event.target, aim.at));
   return {
     open(name) {
+      if (!there) stand(true);
       const fresh = state.opened === 0;
       [open, root.inert, aim] = [true, false, { line: null, at: null, carries: false }];
       // From one name to the next the glass glides; the first time it is where it comes out. Said before anything is
@@ -230,8 +241,42 @@ export function mountGlass(root) {
       if (state.opened === 0) root.hidden = true;
       else wake();
     },
+    off() {
+      stand(false);
+      root.classList.remove('glides');
+      if (!open) root.hidden = true;
+      [state, open, root.inert] = [START, false, false];
+    },
   };
 }
 
 /** The same sheet where nothing is to move: it is there, and then it is not. */
 export const plainGlass = (root) => ({ open: () => {}, moved: () => {}, shut: () => { root.hidden = true; } });
+
+/**
+ * The sheet as the system's setting has it: glass, or the plain sheet while `still()` says that nothing is to move. An open
+ * sheet of glass becomes the plain one as soon as `onStill` tells of it; a plain one stays as it is until the next is opened.
+ */
+export const glassThat = (still, onStill, { glass = mountGlass, plain = plainGlass } = {}) => (root) => {
+  const simple = plain(root);
+  let made = still() ? null : glass(root);
+  let now = made ?? simple;
+  const calm = () => {
+    if (now === simple) return;
+    made.off();
+    now = simple;
+  };
+  onStill(calm);
+  return {
+    open(name) {
+      // The setting can be read a moment before the page is told of it. The sheet is about to be seen, so it stays shown.
+      if (still()) {
+        calm();
+        root.hidden = false;
+      } else now = made ??= glass(root);
+      now.open(name);
+    },
+    moved: () => now.moved(),
+    shut: (carries) => now.shut(carries),
+  };
+};

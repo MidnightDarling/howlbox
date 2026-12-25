@@ -25,7 +25,7 @@ function first(t, given, language = 'en') {
   const ask = (action) => (...values) => new Promise((answer) => { asked.push({ call: [action, ...values], answer }); });
   const text = TEXTS[language];
   const who = mountWho(names, arrange(given), {
-    text, still: true, changed: () => {}, host: { connect: ask('connect'), allow: ask('allow') },
+    text, still: () => true, changed: () => {}, host: { connect: ask('connect'), allow: ask('allow') },
     chose: (app, y, from, held) => (app ? leave.show(app, y, from, held) : leave.hide()),
   });
   const leave = mountLeave(root, within, { text, connect: who.connect, disconnect: who.disconnect, allow: who.allow, place: who.place, trying: who.trying });

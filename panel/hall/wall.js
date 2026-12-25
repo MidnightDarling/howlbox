@@ -84,7 +84,7 @@ function keepFitted(corridor, pieces, hanging, place, standing) {
   }).observe(corridor);
 }
 
-/** Fills the corridor and its ruler. `stepUp(index)` is called for the piece the visitor goes up to. */
+/** Fills the corridor and its ruler. `stepUp(index)` is called for the piece the visitor goes up to; `still()` says whether nothing is to move. */
 export function mountWall(corridor, ruler, { pieces, text, still, stepUp, openFolder }) {
   const hanging = pieces.map((piece, index) => hang(piece, text, () => stepUp(index)));
   const nodes = hanging.map((piece) => piece.node);
@@ -98,7 +98,7 @@ export function mountWall(corridor, ruler, { pieces, text, still, stepUp, openFo
     nodes.forEach((node, place) => node.classList.toggle('lit', place === index));
     marks.forEach((key, place) => mark(key, 'aria-current', place === index ? 'true' : null));
   };
-  const goTo = (index, behavior = still ? 'instant' : 'smooth') => {
+  const goTo = (index, behavior = still() ? 'instant' : 'smooth') => {
     bound = index;
     nodes[index]?.scrollIntoView({ behavior, inline: 'center', block: 'nearest' });
     light(index);
