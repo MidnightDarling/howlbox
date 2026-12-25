@@ -27,6 +27,8 @@ function common() {
 
 /** Simplified for 後, 裡, 餘, 幾, 週, 範, 準, 雲, 乾, 劃, 徵, 鬆, 穀, 醜, 鬥 and 葉, but in that set as well, as words the panel has no use for. */
 const SHARED = '后里余几周范准云干划征松谷丑斗叶';
+/** Rare in Big5, so not in that set, but written the same in both: 踮腳. */
+const RARE = '踮';
 
 test('every page speaks every language: one it lacks would quietly come in English', () => {
   for (const { code } of LANGUAGES) for (const [page, table] of Object.entries({ FIRST, HALL, WAKE, WORDS })) assert.ok(table[code], `${page} has no words in ${code}`);
@@ -38,7 +40,7 @@ test('no simplified character has slipped into Traditional Chinese', () => {
   const tables = { panel: stringsFor('zh-TW'), first: FIRST['zh-TW'], hall: HALL['zh-TW'], wake: WAKE['zh-TW'], replies: WORDS['zh-TW'], ways: ways('zh-TW'), work: working(0, 'zh-TW') };
   for (const [name, table] of Object.entries(tables)) {
     const signs = said(table).match(/\p{Script=Han}/gu);
-    assert.deepEqual([...new Set(signs.filter((sign) => !known.has(sign) || SHARED.includes(sign)))], [], name);
+    assert.deepEqual([...new Set(signs.filter((sign) => !(known.has(sign) || RARE.includes(sign)) || SHARED.includes(sign)))], [], name);
   }
 });
 

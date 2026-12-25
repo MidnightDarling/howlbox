@@ -148,7 +148,7 @@ class Sound(Folder):
     def test_the_settings_still_make_sense_to_a_howlbox_that_knows_five_apps(self):
         # That one takes a list of six for the sounds of a panel that had Kimi and ZCode, and would mix them up.
         kept = panel_prefs.merged({}, {"tones": {"muse": "drum", "hermes": "water"}})
-        self.assertEqual(kept["tones"], ["wood", "water", "strings", "water", "pulse"])
+        self.assertEqual(kept["tones"], ["porch", "cup", "hammer", "water", "moth"])
 
 
 if __name__ == "__main__":

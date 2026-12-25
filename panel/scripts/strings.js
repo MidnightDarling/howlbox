@@ -119,7 +119,7 @@ const zh = {
   resetSounds: '恢复默认音效',
   showApp: (name) => `显示 ${name}`,
   toneOf: (name, tone) => `${name} 的提示音：${tone}`,
-  tones: { wood: '木鱼双击', water: '水滴上滑', strings: '三拍拨弦', drum: '低音鼓点', glass: '玻璃风铃', flute: '双音短笛', pulse: '电子脉冲', off: '静音' },
+  tones: { wood: '木鱼双击', water: '水滴上滑', strings: '三拍拨弦', drum: '低音鼓点', glass: '玻璃风铃', flute: '双音短笛', pulse: '电子脉冲', porch: '门廊灯', hammer: '琴槌', cup: '温水', moth: '飞蛾', toes: '踮脚', pipes: '三支木笛', off: '静音' },
   quit: '退出 Howlbox',
 };
 
@@ -238,7 +238,7 @@ const tw = {
   resetSounds: '還原預設提示音',
   showApp: (name) => `顯示 ${name}`,
   toneOf: (name, tone) => `${name} 的提示音：${tone}`,
-  tones: { wood: '木魚雙擊', water: '水滴上滑', strings: '三拍撥弦', drum: '低音鼓點', glass: '玻璃風鈴', flute: '雙音短笛', pulse: '電子脈衝', off: '靜音' },
+  tones: { wood: '木魚雙擊', water: '水滴上滑', strings: '三拍撥弦', drum: '低音鼓點', glass: '玻璃風鈴', flute: '雙音短笛', pulse: '電子脈衝', porch: '門廊燈', hammer: '琴槌', cup: '溫水', moth: '飛蛾', toes: '踮腳', pipes: '三支木笛', off: '靜音' },
   quit: '結束 Howlbox',
 };
 
@@ -356,7 +356,7 @@ const en = {
   resetSounds: 'Restore default sounds',
   showApp: (name) => `Show ${name}`,
   toneOf: (name, tone) => `Sound for ${name}: ${tone}`,
-  tones: { wood: 'Woodblock', water: 'Droplet', strings: 'Strings', drum: 'Low drum', glass: 'Chime', flute: 'Flute', pulse: 'Pulse', off: 'Silent' },
+  tones: { wood: 'Woodblock', water: 'Droplet', strings: 'Strings', drum: 'Low drum', glass: 'Chime', flute: 'Flute', pulse: 'Pulse', porch: 'Porch light', hammer: 'Felt keys', cup: 'Warm water', moth: 'Moth', toes: 'Tiptoe', pipes: 'Three pipes', off: 'Silent' },
   quit: 'Quit Howlbox',
 };
 
@@ -475,7 +475,7 @@ const de = {
   resetSounds: 'Standardtöne wiederherstellen',
   showApp: (name) => `${name} anzeigen`,
   toneOf: (name, tone) => `Ton für ${name}: ${tone}`,
-  tones: { wood: 'Holzblock', water: 'Tropfen', strings: 'Saiten', drum: 'Trommel', glass: 'Glasspiel', flute: 'Flöte', pulse: 'Impuls', off: 'Stumm' },
+  tones: { wood: 'Holzblock', water: 'Tropfen', strings: 'Saiten', drum: 'Trommel', glass: 'Glasspiel', flute: 'Flöte', pulse: 'Impuls', porch: 'Türlicht', hammer: 'Filzhammer', cup: 'Wasserglas', moth: 'Motte', toes: 'Tapser', pipes: 'Drei Flöten', off: 'Stumm' },
   quit: 'Howlbox beenden',
 };
 

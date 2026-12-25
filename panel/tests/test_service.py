@@ -23,6 +23,10 @@ class Quiet:
 
     def __init__(self, report):
         self.report = report
+        self.prepared = set()
+
+    def prepare(self, tones):
+        self.prepared |= set(tones)
 
     def play(self, tone, volume, preview=False):
         Quiet.rung.append((tone, volume))
@@ -173,7 +177,7 @@ class Settings(Folder):
         settings = subject.snapshot()["settings"]
         self.assertEqual((settings["language"], settings["motion"], settings["sync"], settings["sound"], settings["volume"]),
                          ("de", "calm", True, True, 30))
-        self.assertEqual((settings["tones"]["claude"], settings["tones"]["hermes"]), ("strings", "drum"))
+        self.assertEqual((settings["tones"]["claude"], settings["tones"]["hermes"]), ("hammer", "drum"))
         self.assertEqual(settings["hidden"]["hermes"], False)
         self.assertNotIn("nobody", settings["hidden"])
 
@@ -474,6 +478,14 @@ class Ringing(Folder):
     def test_no_test_here_can_reach_the_real_player(self):
         self.assertIs(service.alerts.Player, Quiet)
         self.assertIsInstance(self.service()._player, Quiet)
+
+    def test_the_sounds_of_the_connected_apps_are_prepared_and_none_while_sounds_are_off(self):
+        subject = self.service(visible=["GPT", "Hermes"], tones=["drum", "water", "strings", "flute", "pulse"])
+        self.arrives(subject)
+        self.assertEqual(subject._player.prepared, {"drum", "flute"})
+        silent = self.service(visible=["GPT", "Hermes"], sound=False)
+        self.arrives(silent)
+        self.assertEqual(silent._player.prepared, set())
 
     def test_a_new_reply_rings_once_in_its_apps_own_tone_at_the_saved_volume(self):
         subject = self.service(visible=["Hermes"], volume=30, sync_reads=False)

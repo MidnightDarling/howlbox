@@ -102,7 +102,7 @@ Auch gefaltet nimmt das Panel Antworten entgegen. Zieh an einem Symbol, um die R
 <details>
 <summary>Töne, Bewegung und Sprachen</summary>
 
-Gib jeder App einen Ton oder stell sie stumm. Neben Holzblock, Saiten und Tropfen gibt es Flöte, Impuls, Trommel und Glasspiel. Alle sieben Klänge berechnet Howlbox auf deinem Computer.
+Gib jeder App einen Ton oder stell sie stumm. Neben dem Türlicht von GPT, dem Filzhammer von Claude, dem Wasserglas von Antigravity, der Motte von Grok, dem Tapser von Muse und den drei Flöten von Hermes gibt es Holzblock, Tropfen, Saiten, Flöte, Glasspiel, Impuls und Trommel. Alle dreizehn Klänge berechnet Howlbox auf deinem Computer.
 
 Das Panel bleibt auf Wunsch über den anderen Fenstern, sonst verschwindet es dahinter. Mit **Sparsam** steht es im Leerlauf still. Mit **Lebhaft** (in 2.0.0 heißt es „Reich“) läuft Licht über den Text, und die kleine Figur tanzt. In unseren Messungen brauchten die beiden im Leerlauf rund 0,3 % und 40 % eines CPU-Kerns. Auf deinem Mac kann das anders sein.
 

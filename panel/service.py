@@ -419,6 +419,7 @@ class Service(Steps, Leave, Kept):
         connected = _on(_connected(prefs))
         self._let_go(connected)
         self._reconnect(store, connected, now, sure)
+        self._prepare_sounds(connected, prefs)
         store.hold = None if RECENT[page_settings(prefs)["recent"]] is None else HELD * DAY
         # A newer version is looked for only while the settings say so, and never by settings that could not be read.
         changed = self._updates.daily(sure and page_settings(prefs)["updates"])
@@ -440,6 +441,11 @@ class Service(Steps, Leave, Kept):
         if figures != self._usage:
             self._usage, changed = figures, True
         return changed
+
+    def _prepare_sounds(self, connected, prefs):
+        sound, tones, _ = alerts.read_options(prefs)
+        if sound:
+            self._player.prepare({tones[IDS.index(WITHIN.get(IDS[app], IDS[app]))] for app in connected})
 
     def _ring(self, app, before, after, prefs):
         sound, tones, volume = alerts.read_options(prefs)
