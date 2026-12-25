@@ -97,8 +97,6 @@
   top: calc(100% + 9px);
   z-index: 6;
   width: 214px;
-  box-sizing: border-box;
-  padding: 6px;
   border-radius: 18px;
   /* Solid: with nothing to blur what lies behind, any see-through here shows the lines below as ghosts. */
   background: linear-gradient(180deg, #1d1d1f, #121214);
@@ -136,6 +134,33 @@
   height: 1px;
   pointer-events: none;
   background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .4), transparent);
+}
+
+/* What scrolls when there are more sounds than the page has room for. The script says how tall it may be. */
+.oroll {
+  box-sizing: border-box;
+  padding: 6px;
+  border-radius: 18px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+
+.oroll::-webkit-scrollbar {
+  display: none;
+}
+
+.oroll:is(.more, .past) {
+  -webkit-mask-image: linear-gradient(transparent, #000 var(--above, 0px), #000 calc(100% - var(--below, 0px)), transparent);
+  mask-image: linear-gradient(transparent, #000 var(--above, 0px), #000 calc(100% - var(--below, 0px)), transparent);
+}
+
+.oroll.past {
+  --above: 24px;
+}
+
+.oroll.more {
+  --below: 24px;
 }
 
 .olist {
