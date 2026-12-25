@@ -7,8 +7,8 @@
 import { LETTER, span, spell } from '../scripts/dots.js';
 import { SIGNS } from './field.js';
 
-/** The key, in px: its width, height and the pitch of its dots. */
-export const KEY = { wide: 112, tall: 24, pitch: 2 };
+/** The key, in px: its width, height and the pitch of its dots. The key that connects is as large (leave.css). */
+export const KEY = { wide: 100, tall: 28, pitch: 2 };
 /** What its dots spell, in every language: letters of five dots by seven hold no other script. The key's name for a reader of the screen is in strings.js. */
 export const SPELLS = 'LISTEN';
 /** Seconds after the press: when the word's first letter starts to turn, and when everything has been said. */

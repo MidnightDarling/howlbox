@@ -1,0 +1,138 @@
+/* The glass of an app's leave, and the light on it (glass.js). The light is white until the app is connected; then it is the
+   app's own: nothing else on the page has a colour. What moves is written by the script, in px of the sheet. */
+
+.leave {
+  --lit: 246 246 244;
+}
+
+.leave[data-lit='claude'] { --lit: 240 138 100; }
+.leave[data-lit='gpt'] { --lit: 236 238 244; }
+.leave[data-lit='ag'] { --lit: 132 128 255; }
+.leave[data-lit='grok'] { --lit: 242 241 238; }
+.leave[data-lit='hermes'] { --lit: 96 110 255; }
+.leave[data-lit='muse'] { --lit: 64 156 255; }
+
+.leave.live {
+  background: none;
+  box-shadow: none;
+}
+
+.leave.glides {
+  transition: top .55s var(--out);
+}
+
+.leave.live > :is(.leave-lines, .leave-foot) {
+  position: relative;
+  z-index: 2;
+}
+
+.leave > [class^='glass-'] {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+}
+
+/* A little of the light falls on the dark behind the glass. */
+.glass-halo {
+  width: 560px;
+  height: 440px;
+  margin: -220px 0 0 -280px;
+  background: radial-gradient(closest-side, rgb(var(--lit) / .075), rgb(var(--lit) / .02) 55%, transparent);
+  opacity: 0;
+}
+
+/* The body is lit from where the light is; its rim is a thin line of white, brightest at the top. */
+.glass-body {
+  z-index: 1;
+  box-sizing: border-box;
+  background:
+    radial-gradient(150px 110px at var(--px) var(--py), rgb(var(--lit) / .1), transparent),
+    linear-gradient(180deg, rgb(255 255 255 / .075), rgb(255 255 255 / .018) 55%, rgb(255 255 255 / .04)),
+    rgb(8 8 10 / .7);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .2), inset 0 0 0 1px rgb(255 255 255 / .055), inset 0 22px 40px -26px rgb(0 0 0 / .8);
+  opacity: 0;
+}
+
+/* Where the light is near the rim, the rim takes it. */
+.glass-body::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: radial-gradient(130px 90px at var(--px) var(--py), rgb(var(--lit) / .75), rgb(var(--lit) / .12) 60%, transparent);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+
+/* The name's bars, and then the hairlines between the lines. */
+.glass-bar {
+  z-index: 1;
+  border-radius: 2px;
+  background: var(--ink);
+  opacity: 0;
+}
+
+/* A thread of light in the glass's left edge, beside the line it is on. */
+.glass-filament {
+  z-index: 1;
+  width: 1.5px;
+  height: 24px;
+  margin-top: -12px;
+  border-radius: 1px;
+  background: rgb(var(--lit));
+  box-shadow: 0 0 4px rgb(var(--lit) / .9), 0 0 14px 1px rgb(var(--lit) / .5), 0 0 34px 5px rgb(var(--lit) / .2);
+  opacity: 0;
+}
+
+/* A line rises out of a soft blur. It is as bright as the light is near, as a line of the poem is. */
+.leave.live :is(.line, .leave-foot) {
+  --in: 0;
+  opacity: var(--in);
+  /* Written in every frame: a transition would trail behind the glass. */
+  transition: none;
+  transform: translateY(calc((1 - var(--in)) * 9px));
+}
+
+.leave.live .line {
+  --near: 0;
+  color: rgb(var(--ink-rgb) / calc(.6 + .4 * var(--near)));
+}
+
+.leave.live .line:not([data-in]) {
+  filter: blur(calc((1 - var(--in)) * 6px));
+}
+
+/* Near the light a check is brighter, and so is the ring of one that is still open. */
+.leave.live .ck {
+  color: rgb(var(--ink-rgb) / calc(.62 + .38 * var(--near)));
+  transition: none;
+}
+
+.leave.live button.ck:not(.on) {
+  box-shadow: inset 0 0 0 1px rgb(var(--ink-rgb) / calc(.3 + .5 * var(--near)));
+}
+
+/* A check is drawn, as by a hand, once its line is there. */
+.leave.live .ck svg {
+  opacity: 1;
+  transform: none;
+}
+
+.leave.live .ck path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset .22s ease;
+}
+
+.leave.live .line[data-in] .ck.on path {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset .42s var(--out);
+}
+
+.leave.live .leave-go:not(:disabled) {
+  box-shadow: 0 8px 26px -8px rgb(var(--lit) / calc(.5 * var(--glow, 0)));
+}

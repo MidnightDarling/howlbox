@@ -112,7 +112,7 @@ class Package(unittest.TestCase):
         guide = "".join((skill, *(path.read_text("utf8") for path in (SKILL / "references").glob("*.md"))))
         table = skill.split("## What the buttons say\n")[1].split("\n## ")[0]
         buttons = [tuple(row.split(" | ")) for row in re.findall(r"^\| (.+) \|$", table, re.M)[2:]]
-        self.assertLessEqual({"Skip", "Connect", "Not now", "Language", "Apps", "Start at login", "Open conversation"}, {english for english, _, _ in buttons})
+        self.assertLessEqual({"Connect", "Language", "Apps", "Start at login", "Open conversation"}, {english for english, _, _ in buttons})
         there = said("panel/first/strings.js") | said("panel/scripts/strings.js")
         for button in buttons:
             self.assertIn(button, there)
@@ -121,6 +121,9 @@ class Package(unittest.TestCase):
         for word, page in {"LISTEN": "panel/first/gate.js", "INBOX": "panel/scripts/rail.js", "SETUP": "panel/scripts/rail.js"}.items():
             self.assertIn(f"**{word}**", table)
             self.assertIn(f"'{word}'", (ROOT / page).read_text("utf8"))
+        # Nor has the word at the bottom right of the first run.
+        self.assertIn("**Skip**", table)
+        self.assertIn("WAY = 'Skip'", (ROOT / "panel/first/strings.js").read_text("utf8"))
 
     def test_the_languages_it_says_howlbox_speaks_are_those(self):
         languages = (ROOT / "src" / "howlbox" / "languages.py").read_text("utf8")
