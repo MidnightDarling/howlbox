@@ -190,6 +190,31 @@
   white-space: nowrap;
 }
 
+/* A setting that could not be kept: said at the lower edge of the view, wherever it is scrolled to, in the make of the tip
+   under the refresh key. The part itself has no box, so that its word is laid out as a part of the view. */
+.unsaved {
+  display: contents;
+}
+
+.unsaved > p {
+  position: sticky;
+  bottom: 26px;
+  z-index: 6;
+  align-self: center;
+  height: 24px;
+  margin: 0;
+  padding: 0 10px;
+  border-radius: 12px;
+  background: rgba(22, 22, 24, .95);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1), 0 6px 12px -6px rgba(0, 0, 0, .8);
+  font-size: 11.5px;
+  line-height: 24px;
+  color: rgb(var(--ink-rgb) / .72);
+  white-space: nowrap;
+  /* It lies over the settings: a press meant for one of them goes through it. */
+  pointer-events: none;
+}
+
 /* A newer version is out: the key beside ours is the way to it. */
 .tl.out {
   color: rgb(var(--ink-rgb) / .86);

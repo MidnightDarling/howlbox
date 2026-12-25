@@ -39,6 +39,7 @@ Howlbox is a desktop panel for macOS and Windows that shows what your AI agents 
 
 - A large moving piece in the gallery no longer holds up the start. On a busy computer, as right after login, the wake screen could be left out because the gallery took too long to read.
 - The figure on top of the panel no longer shows through it for a moment when the panel comes on screen, nor on the page of the first start. It waits behind the panel until the panel has risen and then climbs onto its top edge; for the first quarter of a second the panel is still see-through, and the figure could be seen standing there alone. Now it is not drawn until it climbs.
+- **A reply whose conversation the panel could not open says so.** Where the panel no longer knows the reply, or its window could not carry the press out, the key under the reply reads "The conversation did not open" until you press it again or shut the reply. Until now nothing happened. An app that is brought to the front and then does not go to the conversation still says nothing.
 
 ## [2.0.0] - 2026-12-23
 
