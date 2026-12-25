@@ -119,11 +119,11 @@ const en = {
 const de = {
   replies: {
     c1: ['Umbau der Plattformschicht', 'Beide Branches stehen jetzt auf dem neuesten Commit, 63 Tests bestehen.',
-      'Beide Branches stehen jetzt auf dem neuesten Commit, 63 Tests bestehen. Unter Windows lief es noch nicht; wir warten auf die Bestätigung der Gegenseite.'],
+      'Beide Branches stehen jetzt auf dem neuesten Commit, 63 Tests bestehen. Unter Windows lief es noch nicht; die Bestätigung steht noch aus.'],
     c1b: ['Umbau der Plattformschicht', 'Aus dem Tray-Symbol ist ein Symbol in der Menüleiste geworden, hell wie dunkel gut zu erkennen.'],
     c1c: ['Umbau der Plattformschicht', 'Zuerst alles herausgelöst, was nichts mit dem Fenster zu tun hat: sieben Module.'],
-    c2: ['Entwurf der Einrichtung', 'Die Marken bestehen jetzt aus Zeichen und drucken sich beim Aufleuchten Zeile für Zeile voll.',
-      'Die Marken bestehen jetzt aus Zeichen und drucken sich beim Aufleuchten Zeile für Zeile voll. Beim Verbinden laufen die Zeichen einmal nach außen, und der Name der App entschlüsselt sich Feld für Feld auf der Taste.'],
+    c2: ['Entwurf der Einrichtung', 'Die Logos bestehen jetzt aus Zeichen und füllen sich beim Aufleuchten Zeile für Zeile.',
+      'Die Logos bestehen jetzt aus Zeichen und füllen sich beim Aufleuchten Zeile für Zeile. Beim Verbinden laufen die Zeichen einmal nach außen, und der Name der App entschlüsselt sich Feld für Feld auf der Taste.'],
     c3: ['Recherche zur Nutzung', 'Die Nutzung von Claude lässt sich auf diesem Computer lesen; die beiden anderen werden noch geprüft.'],
     d1: ['garden-diary', 'Die Tomaten können raus, heute Nacht bleibt es warm.'],
     d2: ['Atlas', ''],

@@ -65,7 +65,7 @@ export const TEXTS = {
     connect: 'Connect',
   },
   de: {
-    enter: 'Ihnen zuhören',
+    enter: 'Hör ihnen zu',
     apps: 'Die Apps auf diesem Computer',
     state: (name, on) => `${name}, ${on ? 'verbunden' : 'nicht verbunden'}`,
     replies: 'Antworten der Agenten',

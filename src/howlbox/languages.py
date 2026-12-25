@@ -60,7 +60,7 @@ TEXT = {
     "已尝试打开应用，请按标题查找对话": (
         "Find the conversation by title in the app.", "Bitte in der App nach dem Gesprächstitel suchen."),
     "未能定位对话，可右键复制标题": (
-        "Chat not found. Right-click to copy the title.", "Chat fehlt. Titel per Rechtsklick kopieren."),
+        "Chat not found. Right-click to copy the title.", "Chat nicht gefunden. Titel per Rechtsklick kopieren."),
     "登录 Windows 后自动启动": ("Start when I sign in to Windows", "Bei der Windows-Anmeldung starten"),
     "登录后自动启动": ("Start when I sign in", "Bei der Anmeldung starten"),
     "仅对当前账户生效。移动程序后请重新设置。": (
