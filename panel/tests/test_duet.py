@@ -167,7 +167,7 @@ class Channels(Folder):
     def test_the_sounds_chosen_before_there_was_duet_are_kept(self):
         subject = self.service(visible=["Muse"], tones=["drum", "drum", "drum", "drum", "drum"], more_tones=["water"])
         tones = subject.snapshot()["settings"]["tones"]
-        self.assertEqual((tones["claude"], tones["muse"], tones["duet"]), ("drum", "water", "strings"))
+        self.assertEqual((tones["claude"], tones["muse"], tones["duet"]), ("drum", "water", "hammer"))
 
 
 if __name__ == "__main__":

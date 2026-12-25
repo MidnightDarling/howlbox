@@ -100,7 +100,7 @@ The folded panel still receives replies. Drag an icon to move the row. Click one
 <details>
 <summary>Sounds, motion and languages</summary>
 
-Give each app a sound or mute it. Alongside the woodblock, strings and water drop, you’ll find a flute, an electronic pulse, a low drum and a glass chime. Howlbox synthesizes all seven sounds locally.
+Give each app a sound or mute it. Alongside GPT’s porch light, Claude’s felt keys, Antigravity’s warm water, Grok’s moth, Muse’s tiptoe and the three pipes of Hermes, you’ll find a flute, a glass chime, a woodblock, a water drop, plucked strings, an electronic pulse and a low drum. Howlbox synthesizes all thirteen sounds locally.
 
 Pin the panel above other windows or let it slip behind them. **Economy** keeps it still when idle. **Rich** sends light across the text and sets the little figure dancing. In project measurements, the two modes used about 0.3% and 40% of one CPU core at idle, respectively. Your Mac may differ.
 
