@@ -278,7 +278,7 @@ class TheDiskImage(unittest.TestCase):
 
     def test_its_window_opens_with_our_layout_and_the_picture_the_layout_names_is_there(self):
         self.assertEqual((self.mounted / ".DS_Store").read_bytes(), disk_window.layout(build_macos.NAME, APP.name))
-        self.assertEqual((self.app / "Contents" / "Resources" / "window.tiff").read_bytes(), disk_window.PICTURE.read_bytes())
+        self.assertEqual((self.app / "Contents" / "Resources" / "window.png").read_bytes(), disk_window.PICTURE.read_bytes())
 
     def test_nothing_hidden_lies_on_it_that_the_finder_would_show_to_whoever_shows_hidden_files(self):
         # The Finder never shows .DS_Store itself. Anything else hidden would stand in the window, over the picture.

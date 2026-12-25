@@ -1,4 +1,4 @@
-/* The picture behind the two icons of the disk image. window.js draws the howl between them. */
+/* The page the picture of the disk image's window is drawn on. window.js draws all of it. */
 html,
 body {
   margin: 0;
@@ -6,71 +6,6 @@ body {
   overflow: hidden;
 }
 
-#window {
-  position: relative;
-  background: #08080a;
-  overflow: hidden;
-}
-
-/* The panel's field of characters, only at the two edges, clear of the icons. */
-#field {
-  position: absolute;
-  inset: 0;
-  margin: 0;
-  font: 15px/18px 'JetBrains Mono', monospace;
-  font-variant-ligatures: none;
-  color: rgb(242 241 238 / .13);
-  -webkit-mask-image: linear-gradient(90deg, #000, transparent 10.5%, transparent 89.5%, #000), linear-gradient(112deg, rgb(0 0 0 / .25), #000 14%, rgb(0 0 0 / .3) 34%, rgb(0 0 0 / .3) 60%, #000 82%, rgb(0 0 0 / .25));
-  -webkit-mask-composite: source-in;
-}
-
-#howl {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-
-/* Over a picture the Finder writes an icon's name in black, in the dark appearance too. So each name lies on a light
-   bar, as bright as the howl is on that side. */
-.plate {
-  position: absolute;
-  height: 20px;
-  border-radius: 10px;
-  transform: translate(-50%, 73px);
-}
-
-#app {
-  width: 74px;
-  background: #9b9994;
-}
-
-#applications {
-  width: 96px;
-  background: #f2f1ee;
-}
-
-dl {
-  position: absolute;
-  left: 244px;
-  bottom: 50px;
-  display: grid;
-  grid-template-columns: auto auto;
-  gap: 0 18px;
-  margin: 0;
-  font: 400 11px/20px 'Inter', 'PingFang SC', sans-serif;
-  white-space: nowrap;
-}
-
-[lang='zh-TW'] {
-  font-family: 'Inter', 'PingFang TC', sans-serif;
-}
-
-dt {
-  color: rgb(242 241 238 / .5);
-}
-
-dd {
-  margin: 0;
-  color: rgb(242 241 238 / .78);
+canvas {
+  display: block;
 }

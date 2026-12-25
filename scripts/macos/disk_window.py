@@ -4,7 +4,7 @@ The Finder would write this file (.DS_Store) itself if it were asked to arrange 
 which computer and which folder that happened in, and it needs somebody to be logged in. So the file is written here,
 the same every time, with nothing in it but the window, the two icons and the name of the picture behind them.
 
-The picture is image/window.tiff. It travels inside the app, not in a hidden folder beside it: whoever has the Finder
+The picture is image/window.png. It travels inside the app, not in a hidden folder beside it: whoever has the Finder
 show hidden files would see that folder standing in the window. Where things stand is said once, in image/window.json,
 for this file and for the drawing (image/window.js).
 """
@@ -15,7 +15,7 @@ import struct
 
 IMAGE = Path(__file__).resolve().parent / "image"
 PLAN = IMAGE / "window.json"
-PICTURE = IMAGE / "window.tiff"
+PICTURE = IMAGE / "window.png"
 # Where the window opens, in points from the screen's lower left corner.
 CORNER = (300, 300)
 

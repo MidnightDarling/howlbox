@@ -25,7 +25,7 @@ Howlbox is a desktop panel for macOS and Windows that shows what your AI agents 
 
 - **The words come first in the inbox.** What an agent said is the largest and the brightest on the panel now. The name of the conversation stands above it, smaller, and beside it when it spoke last. A question that waits for you says so there. The apps are parted by room now, no longer by a line.
 - **Fewer words.** Cards, setup, the first run and what appears under the pointer say a name, a state or an action, in a few words. What was explained there is in the [usage guide](docs/usage.md) and on the [privacy page](PRIVACY.md).
-- **The disk image opens as a window of Howlbox's own.** A long howl, in the letters of the panel's name, leads from the app to the Applications folder. Under it stands where macOS lets you open the app the first time, in the four languages Howlbox speaks.
+- **The disk image opens as a window of Howlbox's own.** A long howl, in the letters of the panel's name, leads from the app to the Applications folder, and now and then the sound of it passes faintly through the dark behind. After five howls it is still.
 - **The app's icon stands on a dark tile.** macOS 26 had made it small and set it on a grey one. In the Dock, while Howlbox runs, it is the figure alone, as before.
 - **A new icon for `howl`.** Howlbox has picked a key out of the box and hangs it in the sky.
 - The plugin that lets Hermes tell the limits of a Kimi plan has moved, and the command that installs it is a new one; the [usage guide](docs/usage.md) has it. One that is installed goes on working. To bring it up to date, run the new command once with `--force` at its end.

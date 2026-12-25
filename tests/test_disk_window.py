@@ -8,12 +8,11 @@ import struct
 import tempfile
 import unittest
 from unittest.mock import patch
+from zlib import crc32
 
 import build_macos
 import disk_window
-import languages
 
-ROOT = Path(__file__).resolve().parent.parent
 # A kind of record whose length is not written before it, and how long it is.
 FIXED = {b"long": 4, b"shor": 4, b"bool": 1, b"type": 4}
 
@@ -81,7 +80,7 @@ class Layout(unittest.TestCase):
         self.assertEqual((view["iconSize"], view["arrangeBy"], view["backgroundType"]), (float(self.plan["icon"]), "none", 2))
         picture = view["backgroundImageAlias"]
         self.assertEqual(struct.unpack_from(">HH", picture, 4), (len(picture), 2))
-        self.assertIn(b"/Howlbox.app/Contents/Resources/window.tiff\0", picture)
+        self.assertIn(b"/Howlbox.app/Contents/Resources/window.png\0", picture)
         self.assertIn(b"/Volumes/Howlbox", picture)
 
     def test_it_names_nothing_of_the_computer_it_was_made_on(self):
@@ -117,20 +116,41 @@ class Layout(unittest.TestCase):
 
 
 class Pictures(unittest.TestCase):
-    def test_the_picture_is_there_for_plain_and_for_fine_screens(self):
-        data = disk_window.PICTURE.read_bytes()
-        order = {b"II": "<", b"MM": ">"}[data[:2]]
-        at, sizes = struct.unpack_from(f"{order}I", data, 4)[0], []
-        while at:
-            tags = {}
-            for index in range(struct.unpack_from(f"{order}H", data, at)[0]):
-                tag, kind = struct.unpack_from(f"{order}HH", data, at + 2 + 12 * index)
-                tags[tag] = struct.unpack_from(f"{order}{'H' if kind == 3 else 'I'}", data, at + 10 + 12 * index)[0]
-            sizes.append((tags[256], tags[257]))
-            at = struct.unpack_from(f"{order}I", data, at + 2 + 12 * len(tags))[0]
+    def chunks(self):
+        """The parts of the window's moving PNG, in order, each checked against its own checksum."""
+        data, at, found = disk_window.PICTURE.read_bytes(), 8, []
+        self.assertEqual(data[:8], b"\x89PNG\r\n\x1a\n")
+        while at < len(data):
+            long = struct.unpack_from(">I", data, at)[0]
+            self.assertEqual(crc32(data[at + 4:at + 8 + long]), struct.unpack_from(">I", data, at + 8 + long)[0])
+            found.append((data[at + 4:at + 8].decode("ascii"), data[at + 8:at + 8 + long]))
+            at += 12 + long
+        return found
+
+    def test_the_picture_fills_the_window_at_two_pixels_to_a_point(self):
+        parts = dict(reversed(self.chunks()))
         plan = json.loads(disk_window.PLAN.read_text("utf8"))
-        wide, tall = plan["size"][0], plan["size"][1] + plan["spare"]
-        self.assertEqual(sorted(sizes), [(wide, tall), (2 * wide, 2 * tall)])
+        self.assertEqual(struct.unpack(">II", parts["IHDR"][:8]), (2 * plan["size"][0], 2 * (plan["size"][1] + plan["spare"])))
+        across, down, unit = struct.unpack(">IIB", parts["pHYs"])
+        self.assertEqual((round(across * .0254), round(down * .0254), unit), (144, 144, 1))
+
+    def test_the_picture_moves_a_few_times_and_then_rests(self):
+        chunks = self.chunks()
+        frames, times = struct.unpack(">II", dict(chunks)["acTL"])
+        control = [struct.unpack(">IIIIIHHBB", held) for name, held in chunks if name == "fcTL"]
+        self.assertEqual(len(control), frames)
+        self.assertTrue(1 <= times <= 10, "a window left open must not go on moving for ever")
+        self.assertEqual(len({(frame[5], frame[6]) for frame in control}), 1, "the Finder gives every frame the time of the first")
+        # The first frame is what a system shows that plays none of them, the last what the window rests on.
+        data = [held if name == "IDAT" else held[4:] for name, held in chunks if name in ("IDAT", "fdAT")]
+        self.assertEqual(data[0], data[-1])
+        silence = next(index for index, frame in enumerate(data) if frame != data[0])
+        self.assertGreater(silence * control[0][5] / control[0][6], 2, "between two howls it is still")
+        self.assertGreater(len(set(data)), 12)
+
+    def test_the_frames_are_numbered_without_a_gap_and_every_chunk_is_whole(self):
+        numbers = [struct.unpack(">I", held[:4])[0] for name, held in self.chunks() if name in ("fcTL", "fdAT")]
+        self.assertEqual(numbers, list(range(len(numbers))))
 
     def test_the_pictures_were_drawn_from_what_lies_here_now(self):
         spec = importlib.util.spec_from_file_location("draw", disk_window.IMAGE / "draw.py")
@@ -138,9 +158,10 @@ class Pictures(unittest.TestCase):
         spec.loader.exec_module(draw)
         self.assertEqual(draw.STAMP.read_text("utf8").strip(), draw.stamp(), "run scripts/macos/image/draw.py and commit what it draws")
 
-    def test_the_way_past_the_systems_warning_is_told_in_every_language_howlbox_speaks(self):
+    def test_the_picture_holds_no_words(self):
         page = (disk_window.PLAN.parent / "window.html").read_text("utf8")
-        self.assertEqual(sorted(re.findall(r'<dd lang="([\w-]+)"', page)), sorted(languages.LANGUAGES))
+        body = re.sub(r"<!--.*?-->|<[^>]+>", "", page[page.index("<body>"):], flags=re.DOTALL)
+        self.assertEqual(body.strip(), "", "whoever drags the app needs none; what macOS asks later is told in the README")
 
     def test_the_icon_is_a_large_square_with_a_see_through_ground(self):
         data = build_macos.PICTURE.read_bytes()
