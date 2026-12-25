@@ -4,6 +4,7 @@ from contextlib import ExitStack
 from pathlib import Path
 import re
 import sys
+import threading
 import unittest
 from unittest.mock import MagicMock, Mock, patch
 
@@ -327,6 +328,16 @@ class BridgeTest(unittest.TestCase):
             self.assertIs(bridge.fit(700, app.WIDTH), True)
             self.assertEqual(len(window.sized), 2, "the size it had before is given anew")
             self.assertIs(bridge.fit(124, 357), True, "asked again, it is given")
+
+    def test_the_cross_ends_the_program_which_is_what_its_words_say(self):
+        # Nothing could bring back a panel that was put away, so the key quits; strings.test.js holds its words to that.
+        live, gone = Mock(stopped=threading.Event()), threading.Event()
+        bridge, window = app.Bridge(live), Mock(destroy=Mock(side_effect=gone.set))
+        bridge._attach(window, 900)
+        with patch.object(panel_closing, "ANSWERED", .05):
+            self.assertTrue(bridge.put_away())
+            self.assertTrue(gone.wait(2))
+        self.assertTrue(live.stopped.is_set())
 
 
 class OnScreenTest(unittest.TestCase):
