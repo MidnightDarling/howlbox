@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { test } from 'node:test';
 import { CELL } from '../wake/draw.js';
-import { heights, hung, moved, near, neighbour, read, settled, shown, signed, signers, wayOut } from '../hall/model.js';
+import { asked, heights, hung, moved, near, neighbour, read, settled, shown, signed, signers, wayOut } from '../hall/model.js';
 import { BREATHS, LEAVE, SAYING, STAY, say } from '../hall/saying.js';
 import { TEXTS } from '../hall/strings.js';
 import { page } from './standin.js';
@@ -159,7 +159,12 @@ test('a key, a press or the wheel lets the pieces come at once, and where nothin
   const { room, heard, line } = door(t);
   const said = say(room, false);
   assert.deepEqual([...heard.keys()].sort(), ['keydown', 'pointerdown', 'wheel']);
-  heard.get('wheel')();
+  // A key held with Command, Control or Option is the system's and brings nothing.
+  heard.get('keydown')({ type: 'keydown', key: 'q', metaKey: true, preventDefault: () => assert.fail('taken from the system') });
+  assert.ok(room.attributes.has('data-saying') && heard.size === 3);
+  let kept = 0;
+  heard.get('keydown')({ type: 'keydown', key: 'ArrowRight', preventDefault: () => { kept += 1; } });
+  assert.equal(kept, 1, 'the key does nothing else');
   t.mock.timers.tick(0);
   await said;
   assert.ok(!room.attributes.has('data-saying') && heard.size === 0);
@@ -167,6 +172,13 @@ test('a key, a press or the wheel lets the pieces come at once, and where nothin
   assert.equal(line(), undefined);
   await say(room, true);
   assert.deepEqual([room.children.length, room.attributes.has('data-saying'), heard.size], [0, false, 0]);
+});
+
+test('while the line at the door is said no key walks the corridor or leaves the hall; afterwards each does its own', () => {
+  for (const name of ['ArrowRight', 'ArrowLeft', 'Escape', 'z']) assert.equal(asked(name, { saying: true, reading: false }), null, name);
+  assert.deepEqual(['ArrowRight', 'ArrowLeft', 'Escape', 'z', 'x'].map((name) => asked(name, { saying: false, reading: false })), ['on', 'back', 'out', 'read', null]);
+  assert.deepEqual(['ArrowRight', 'ArrowLeft', 'Escape', 'z'].map((name) => asked(name, { saying: false, reading: true })), [null, null, 'out', 'read'], 'read closely, the arrows move about in the piece');
+  assert.match(readFileSync(new URL('../hall/main.js', import.meta.url), 'utf8'), /asked\(name, \{ saying: room\.hasAttribute\('data-saying'\), reading: reading\(\) \}\)/, 'the page asks it with the room as it is');
 });
 
 test('the name over the hall is a key back to the panel, a letter at a time, and flickers only once the line is said', () => {

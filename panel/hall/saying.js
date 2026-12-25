@@ -12,7 +12,7 @@ export const LEAVE = 640;
 
 /**
  * Say the line in the middle of `room`, then give way to the pieces. Resolves when they may come: when the line is half
- * gone, or at once if the visitor presses a key or the pointer or turns the wheel. Where nothing is to move, nothing is
+ * gone, or at once if the visitor presses a key (alone, without Command, Control or Option) or the pointer or turns the wheel. Where nothing is to move, nothing is
  * said. While the line is there the room bears `data-saying`.
  */
 export function say(room, still) {
@@ -38,9 +38,16 @@ export function say(room, still) {
       }, halfway);
       setTimeout(() => line.remove(), LEAVE);
     };
-    // The signs are no longer listened for once the line leaves, so it leaves only once.
-    function hurry() { leave(0); }
+    // The signs are no longer listened for once the line leaves, so it leaves only once. A key that brings the pieces
+    // does nothing else: the hall does not act on it meanwhile (`asked` in model.js), and neither does the window.
+    function hurry(event) {
+      if (event?.type === 'keydown') {
+        if (event.metaKey || event.ctrlKey || event.altKey) return;
+        if (event.key !== 'Tab') event.preventDefault();
+      }
+      leave(0);
+    }
     waiting = setTimeout(() => leave(LEAVE / 2), STAY);
-    for (const sign of signs) document.addEventListener(sign, hurry, { passive: true });
+    for (const sign of signs) document.addEventListener(sign, hurry, { passive: sign !== 'keydown' });
   });
 }
