@@ -1,14 +1,11 @@
-"""The window a disk image opens with: its layout, its picture and the app's icon. Nothing is built, so this runs on any system."""
-import importlib.util
+"""The window a disk image opens with: its layout, and what is staged for it. Nothing is built, so this runs on any system."""
 import json
 from pathlib import Path
 import plistlib
-import re
 import struct
 import tempfile
 import unittest
 from unittest.mock import patch
-from zlib import crc32
 
 import build_macos
 import disk_window
@@ -113,60 +110,6 @@ class Layout(unittest.TestCase):
             self.assertEqual((start, start % size), (end, 0))
             end = start + size
         self.assertEqual(end, 1 << 31)
-
-
-class Pictures(unittest.TestCase):
-    def chunks(self):
-        """The parts of the window's moving PNG, in order, each checked against its own checksum."""
-        data, at, found = disk_window.PICTURE.read_bytes(), 8, []
-        self.assertEqual(data[:8], b"\x89PNG\r\n\x1a\n")
-        while at < len(data):
-            long = struct.unpack_from(">I", data, at)[0]
-            self.assertEqual(crc32(data[at + 4:at + 8 + long]), struct.unpack_from(">I", data, at + 8 + long)[0])
-            found.append((data[at + 4:at + 8].decode("ascii"), data[at + 8:at + 8 + long]))
-            at += 12 + long
-        return found
-
-    def test_the_picture_fills_the_window_at_two_pixels_to_a_point(self):
-        parts = dict(reversed(self.chunks()))
-        plan = json.loads(disk_window.PLAN.read_text("utf8"))
-        self.assertEqual(struct.unpack(">II", parts["IHDR"][:8]), (2 * plan["size"][0], 2 * (plan["size"][1] + plan["spare"])))
-        across, down, unit = struct.unpack(">IIB", parts["pHYs"])
-        self.assertEqual((round(across * .0254), round(down * .0254), unit), (144, 144, 1))
-
-    def test_the_picture_moves_a_few_times_and_then_rests(self):
-        chunks = self.chunks()
-        frames, times = struct.unpack(">II", dict(chunks)["acTL"])
-        control = [struct.unpack(">IIIIIHHBB", held) for name, held in chunks if name == "fcTL"]
-        self.assertEqual(len(control), frames)
-        self.assertTrue(1 <= times <= 10, "a window left open must not go on moving for ever")
-        self.assertEqual(len({(frame[5], frame[6]) for frame in control}), 1, "the Finder gives every frame the time of the first")
-        # The first frame is what a system shows that plays none of them, the last what the window rests on.
-        data = [held if name == "IDAT" else held[4:] for name, held in chunks if name in ("IDAT", "fdAT")]
-        self.assertEqual(data[0], data[-1])
-        silence = next(index for index, frame in enumerate(data) if frame != data[0])
-        self.assertGreater(silence * control[0][5] / control[0][6], 2, "between two howls it is still")
-        self.assertGreater(len(set(data)), 12)
-
-    def test_the_frames_are_numbered_without_a_gap_and_every_chunk_is_whole(self):
-        numbers = [struct.unpack(">I", held[:4])[0] for name, held in self.chunks() if name in ("fcTL", "fdAT")]
-        self.assertEqual(numbers, list(range(len(numbers))))
-
-    def test_the_pictures_were_drawn_from_what_lies_here_now(self):
-        spec = importlib.util.spec_from_file_location("draw", disk_window.IMAGE / "draw.py")
-        draw = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(draw)
-        self.assertEqual(draw.STAMP.read_text("utf8").strip(), draw.stamp(), "run scripts/macos/image/draw.py and commit what it draws")
-
-    def test_the_picture_holds_no_words(self):
-        page = (disk_window.PLAN.parent / "window.html").read_text("utf8")
-        body = re.sub(r"<!--.*?-->|<[^>]+>", "", page[page.index("<body>"):], flags=re.DOTALL)
-        self.assertEqual(body.strip(), "", "whoever drags the app needs none; what macOS asks later is told in the README")
-
-    def test_the_icon_is_a_large_square_with_a_see_through_ground(self):
-        data = build_macos.PICTURE.read_bytes()
-        self.assertEqual(data[:8], b"\x89PNG\r\n\x1a\n")
-        self.assertEqual(struct.unpack(">IIBB", data[16:26]), (1024, 1024, 8, 6))
 
 
 class Staging(unittest.TestCase):

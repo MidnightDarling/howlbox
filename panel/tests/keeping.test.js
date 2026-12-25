@@ -102,3 +102,23 @@ test('nothing is sent before the window has given the settings', async () => {
   await keeper.keep();
   assert.deepEqual(sent, []);
 });
+
+test('after each save the keeper says what was sent and whether it was kept, once the page shows what is true', async () => {
+  const world = { shown: given, file: given, refuse: true, came: [] };
+  const keeper = settingsKeeper({
+    save: async (made) => (world.refuse ? false : (world.file = applied(world.file, made))),
+    current: () => world.shown,
+    show: (settings) => { world.shown = settings; },
+    after: (made, kept) => world.came.push([made, kept, world.shown.volume]),
+  });
+  keeper.given(given);
+  world.shown = { ...given, volume: 20 };
+  await keeper.keep();
+  assert.deepEqual(world.came, [[{ volume: 20 }, false, 55]], 'not kept, and by then the page has taken it back');
+  world.refuse = false;
+  world.shown = { ...given, volume: 30 };
+  await keeper.keep();
+  assert.deepEqual(world.came.slice(1), [[{ volume: 30 }, true, 30]]);
+  await keeper.keep();
+  assert.equal(world.came.length, 2, 'where nothing was changed nothing is said');
+});

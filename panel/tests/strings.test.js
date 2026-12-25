@@ -23,3 +23,12 @@ test('every language names every sound', () => {
 test('an unknown language falls back to the default one', () => {
   assert.equal(stringsFor('xx'), stringsFor(DEFAULT_LANGUAGE));
 });
+
+test('the cross at the top right ends the program, and says so in the words of the key at the foot of setup', () => {
+  // The window has nothing that could bring a panel back that was put away, so `put_away` quits (app.py).
+  for (const { code } of LANGUAGES) {
+    const text = stringsFor(code);
+    assert.equal(text.putAway, text.quit, code);
+    assert.ok(text.quit.toLowerCase().includes(text.putAwayTip.toLowerCase()), `${code}: ${text.putAwayTip}`);
+  }
+});

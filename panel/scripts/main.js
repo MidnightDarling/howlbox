@@ -12,7 +12,7 @@ import { atWork, receive } from './model/inbox.js';
 import { mountNav } from './nav.js';
 import { mountNews } from './news.js';
 import { useOwnMarks } from './own-marks.js';
-import { mountRail } from './rail.js';
+import { mountRail, mountShortcuts } from './rail.js';
 import { createStore, withSettings } from './store.js';
 import { stringsFor } from './strings.js';
 import { mountTally } from './tally.js';
@@ -71,6 +71,7 @@ async function start() {
     for (const update of parts) update(state, text, before);
   };
   store.subscribe(draw);
+  mountShortcuts(document, store);
   draw(store.get(), null);
   if (live) {
     const receive = inStep(store, host, whole);

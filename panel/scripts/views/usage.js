@@ -2,7 +2,7 @@
 
 import { arrange, el } from '../dom.js';
 import { host } from '../host.js';
-import { cards, outdated, withLeave } from '../model/usage.js';
+import { cards, outdated, withLeave, withoutLeave } from '../model/usage.js';
 import { scrollBody } from './inbox.js';
 import { localCard } from './local-card.js';
 import { agentsCard, askCard, quotaCard } from './usage-card.js';
@@ -43,24 +43,35 @@ export function mountUsage(root, store, now) {
   root.append(el('div', { class: 'foot-gap', 'aria-hidden': 'true' }));
   let words = null;
   let parts = new Map();
+  // The apps whose switch was pressed last without the window keeping it. Their card says so until the next press on it, or
+  // until the view is left.
+  let unkept = new Set();
+  // The last request sent for each app. Each runs on a thread of its own in the window, so one press after another on the same
+  // switch is sent only once the one before was answered: what the user said last has to stand.
+  const sent = new Map();
+  /** Show one app's leave as `change` makes it and `tell` the window. If the window could not take it, the switch comes back. */
+  const turn = async (id, change, tell) => {
+    const before = store.get();
+    unkept = new Set([...unkept].filter((app) => app !== id));
+    store.set((state) => change(state, id));
+    const answer = (sent.get(id) ?? Promise.resolve()).then(() => tell(id));
+    sent.set(id, answer);
+    if ((await answer) !== false) return;
+    unkept = new Set([...unkept, id]);
+    store.set((state) => ({
+      ...state,
+      usageAllowed: { ...state.usageAllowed, [id]: before.usageAllowed[id] === true },
+      usage: before.usage[id] ? { ...state.usage, [id]: before.usage[id] } : state.usage,
+    }));
+  };
   const env = {
     store,
     text: () => words,
     // The switch is the permission: the window is told, and from then on asks that app's vendor for its usage.
-    allow: async (id) => {
-      const before = store.get();
-      const hadAllowed = before.usageAllowed[id] === true;
-      const previousEntry = before.usage[id];
-      store.set((state) => withLeave(state, id));
-      // If the window could not take it, the switch comes back.
-      if ((await host.allow(id)) === false) {
-        store.set((state) => ({
-          ...state,
-          usageAllowed: { ...state.usageAllowed, [id]: hadAllowed },
-          usage: previousEntry ? { ...state.usage, [id]: previousEntry } : state.usage,
-        }));
-      }
-    },
+    allow: (id) => turn(id, withLeave, host.allow),
+    // Pressed while it is on, it takes the permission back: the window is told, and asks that vendor no longer.
+    takeBack: (id) => turn(id, withoutLeave, host.takeBack),
+    unkept: (id) => unkept.has(id),
     // Ask the window to refresh from the vendor's tool; without a live window, update the made-up timestamp on the page.
     refresh: async (id) => {
       if ((await host.refresh(id)) === null) {
@@ -70,6 +81,7 @@ export function mountUsage(root, store, now) {
   };
   return (state, text, before = null) => {
     words = text;
+    if (!isShowing(state)) unkept = new Set();
     parts = arrange(content, parts, cards(state, now(), text), (card) => card.app.id, (card) => cardPart(card, env));
     // Without a live window there is nobody to ask, and the made-up figures stay as they are.
     if (cameToLook(state, before)) outdated(state, now()).forEach((id) => host.refresh(id));

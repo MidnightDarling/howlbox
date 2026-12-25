@@ -73,9 +73,9 @@ export const eased = (share) => (1 - Math.cos(Math.PI * share)) / 2;
 /**
  * What moves the page. `follow(node, passed)` brings it nearer to a line, `passed` ms after the last move (left out, it is
  * there at once), and answers whether there is still some way to go. `put(y)` has it there at once. `glide(y, halfway)` moves it there in one
- * go, on a clock of its own, calls `halfway` on the way, and resolves at rest. `titleGone` is called once, when the title has left the page at the top.
+ * go, on a clock of its own, or at once when `still()` comes to say so, calls `halfway` on the way, and resolves at rest. `titleGone` is called once, when the title has left the page at the top.
  */
-function mover(scroller, title, titleGone) {
+function mover(scroller, title, titleGone, still) {
   let [at, gone] = [0, false];
   const put = (y) => {
     at = y;
@@ -96,7 +96,7 @@ function mover(scroller, title, titleGone) {
       const [way, begun] = [y - at, performance.now()];
       let called = false;
       const step = (now) => {
-        const share = Math.min(1, Math.max(0, now - begun) / GLIDE);
+        const share = still() ? 1 : Math.min(1, Math.max(0, now - begun) / GLIDE);
         if (share >= HALFWAY && !called) {
           called = true;
           halfway();
@@ -137,19 +137,23 @@ function painter(built, parts, times, light) {
 /**
  * Bring the poem to the page. `scroller` is the part of the page it moves in, `root` holds its lines.
  * `titleGone` is called once, when the poem's title has left the page at the top; `after()` is where what comes after
- * the poem begins, in px down the page.
+ * the poem begins, in px down the page; `still()` whether nothing is to move.
  */
-export function mountPoem(scroller, root, parts, { titleGone, after }) {
+export function mountPoem(scroller, root, parts, { titleGone, after, still = () => false }) {
   const built = build(root, parts);
   const times = score(parts);
   const end = whole(times);
   const paint = painter(built, parts, times, lighter(root, built.stanzas, parts));
-  const page = mover(scroller, built.stanzas[0], titleGone);
-  // `placed` once the page no longer goes by the line being said.
-  let [clock, last, running, passing, placed, said] = [0, 0, false, false, false, null];
+  const page = mover(scroller, built.stanzas[0], titleGone, still);
+  // `placed` once the page no longer goes by the line being said, `laid` once the poem is there to be read and not said.
+  let [clock, last, running, passing, placed, laid, said] = [0, 0, false, false, false, false, null];
   const rested = new Promise((resolve) => { said = resolve; });
 
   function frame(now) {
+    if (laid) {
+      running = false;
+      return;
+    }
     const passed = Math.min(STEP, now - (last || now));
     last = now;
     clock = Math.min(end, clock + passed);
@@ -168,16 +172,21 @@ export function mountPoem(scroller, root, parts, { titleGone, after }) {
     rested,
     /** Start saying the poem. */
     recite: run,
-    /** The whole poem at once, from its top, to be read at leisure: for when nothing is to move. It has been read when
-     * the reader has scrolled past it, or gone past it with `finish`. */
+    /** The whole poem at once, to be read at leisure: for when nothing is to move. It is there from its top or, where it was
+     * being said, from the line it had come to. It has been read when the reader has scrolled past it, or gone past it with
+     * `finish`. Answers false, and changes nothing, once all of it was said or it was gone past. */
     lay() {
+      if (passing || clock >= end) return false;
       paint(end, 0);
-      [clock, placed] = [end, true];
-      page.put(0);
+      [clock, placed, laid] = [end, true, true];
+      if (!running) page.put(0);
       const past = () => { if (scroller.scrollTop > after() - scroller.clientHeight / 2) said(); };
       scroller.addEventListener('scroll', past, { passive: true });
       this.finish = said;
+      return true;
     },
+    /** Whether the poem is there to be read and not said. */
+    laid: () => laid,
     /** Whether everything has been said. */
     over: () => clock >= end,
     /** Finish the stanza being said and start the next one. */
@@ -201,6 +210,9 @@ export function mountPoem(scroller, root, parts, { titleGone, after }) {
       return page.glide(after(), halfway);
     },
     /** The same at once, for when nothing is to move. */
-    gone: () => page.put(after()),
+    gone() {
+      placed = true;
+      page.put(after());
+    },
   };
 }

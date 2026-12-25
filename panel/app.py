@@ -292,6 +292,10 @@ class Bridge(panel_update.Asks):
         """Let one app ask its vendor for its usage: the user has switched it on."""
         return self._service.allow(app) if self._service else None
 
+    def take_back(self, app):
+        """Let it ask no longer: the user has switched it off. The app stays connected."""
+        return self._service.take_back(app) if self._service else None
+
     def refresh(self, app):
         """Ask one allowed app's vendor for fresh usage figures now."""
         return self._service.refresh(app) if self._service else None

@@ -234,9 +234,9 @@ test('a state that names no tab shows the first, and the tabs say their names in
 test('the arrow keys go to the neighbouring tab and show it, round the ends; Home and End go to the first and the last', (t) => {
   const { root, store } = setup(t);
   const [bar, tabs] = [root.querySelector('.tabs'), tabsOf(root)];
-  const press = (key, from) => {
+  const press = (key, from, held = {}) => {
     let kept = 0;
-    bar.listeners.get('keydown').forEach((heard) => heard({ key, target: from, preventDefault: () => { kept += 1; } }));
+    bar.listeners.get('keydown').forEach((heard) => heard({ key, target: from, ...held, preventDefault: () => { kept += 1; } }));
     return kept;
   };
   assert.equal(press('ArrowRight', tabs[0]), 1);
@@ -251,7 +251,9 @@ test('the arrow keys go to the neighbouring tab and show it, round the ends; Hom
   assert.equal(store.get().ui.tab, 'look');
   assert.equal(press('a', tabs[0]), 0, 'any other key is left alone');
   assert.equal(press('ArrowRight', root), 0, 'and so is a key from elsewhere');
+  for (const held of ['metaKey', 'ctrlKey', 'altKey']) assert.equal(press('ArrowRight', tabs[0], { [held]: true }), 0, `held with ${held} a key is the system's`);
   assert.equal(store.get().ui.tab, 'look');
+  assert.ok(tabs.every((tab) => tab.listeners.get('mousedown')?.length), 'a press of the pointer finds a tab as it finds any button');
 });
 
 test('the way into the hall is a piece that plays when its page comes and under the pointer, and a press on it goes in', async (t) => {

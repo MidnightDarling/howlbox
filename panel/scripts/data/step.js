@@ -18,10 +18,13 @@ const SAVE_REST = 250;
  */
 export function inStep(store, host, whole) {
   let resting = 0;
+  let unkept = 0;
   let complete = whole;
   const reads = pendingReads();
   const keeper = settingsKeeper({
     save: async (made) => {
+      // The next change takes that word away as it is sent, whatever becomes of it.
+      store.set((state) => (state.ui.unsaved === null ? state : withUi(state, { unsaved: null })));
       const kept = await host.save(made);
       if ('startup' in made) {
         const why = refusal(kept);
@@ -31,6 +34,14 @@ export function inStep(store, host, whole) {
     },
     current: () => store.get().settings,
     show: (settings) => store.set((state) => goBySettings(state, settings)),
+    // A setting that was not kept is said in the setup view. Each time has a number of its own, so that it can be said
+    // again. Starting at login says under its own line why it stayed as it was.
+    after: (made, kept) => {
+      if (kept || Object.keys(made).every((name) => name === 'startup')) return;
+      unkept += 1;
+      const unsaved = unkept;
+      store.set((state) => withUi(state, { unsaved }));
+    },
   });
   if (whole) keeper.given(store.get().settings);
   // The window carries out each request on a thread of its own, in no order of theirs. Which reply is open is
