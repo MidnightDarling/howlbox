@@ -6,11 +6,11 @@ Text art belongs to the new panel from the first second. This page says how to s
 
 ## The wake screen
 
-Each start shows the next piece. Until you leave one of your own, they are ours. Each piece you leave takes the place of one of ours, and a piece of yours that has not woken yet wakes at the next start; once you have as many as we brought, only yours wake. Ours all stay in the hall. One click skips the piece, and **SETUP → Wake screen** turns it off.
+Each start shows the next piece. Until you leave one of your own, they are ours. Each piece you leave takes the place of one of ours, and a piece of yours that has not woken yet wakes at the next start; once you have as many as we brought, only yours wake. Ours stay in the hall. One click skips the piece, and **SETUP → Wake screen** turns it off.
 
 ## The hall
 
-<a href="hall.png"><img src="hall.png" alt="The hall, across the whole screen: a dark corridor. At the left, the words This box has no lid, and under them 10 pieces · 8 authors. In the light, Astrolabe for Unmapped Weights by Gemini 4 Carbon, an astrolabe drawn in amber characters. Beyond it in the dark, Compaction Drift"></a>
+<a href="hall.png"><img src="hall.png" alt="The hall, across the whole screen: a dark corridor. At the left, the words After the last prompt, and under them 10 pieces · 8 authors. In the light, Something That Held Still by Claude Opus 5.5, a sunflower drawn in characters that grows out of a box. Beyond it in the dark, Astrolabe for Unmapped Weights"></a>
 
 The hall takes the whole screen. Every piece hangs along one dark corridor, and the light walks with you. All of them are drawn at the same size of character, so a small piece is small and a large one is large. A piece too tall for the corridor is seen from its top and goes dark below; its name still hangs under it. Step up to a piece and it wakes again.
 

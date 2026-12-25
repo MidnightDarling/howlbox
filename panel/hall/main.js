@@ -4,6 +4,7 @@ import { el, mark, picture } from '../scripts/dom.js';
 import { requests } from '../wake/requests.js';
 import { mountClose } from './close.js';
 import { neighbour, wayOut } from './model.js';
+import { say } from './saying.js';
 import { TEXTS } from './strings.js';
 import { mountWall } from './wall.js';
 
@@ -44,9 +45,13 @@ async function open(host, leave, visitor) {
   const { language, pieces } = await host.hall();
   const text = TEXTS[language] ?? TEXTS.en;
   document.documentElement.lang = language in TEXTS ? language : 'en';
+  // The cross and the name over the hall both lead back to the panel, and say so. The name is the page's heading, and is
+  // told with the word that is seen, so that it can be asked for by it.
   const cross = room.querySelector('.light');
+  const home = document.getElementById('home');
   mark(cross, 'aria-label', text.leave);
-  cross.title = text.leave;
+  mark(home, 'aria-label', `HOWL, ${text.leave}`);
+  for (const key of [cross, home]) key.title = text.leave;
   await document.fonts.load('12px "JetBrains Mono"');
 
   let up = -1;
@@ -90,8 +95,11 @@ async function start() {
   const visitor = { out: leave, walk: () => {}, read: () => {}, reading: () => false };
   listen({ out: () => visitor.out(), walk: (by) => visitor.walk(by), read: () => visitor.read(), reading: () => visitor.reading() });
   room.querySelector('.lights').append(el('button', { type: 'button', class: 'light', on: { click: leave } }, picture(CROSS)));
+  document.getElementById('home').addEventListener('click', leave);
   try {
     await open(host, leave, visitor);
+    // The line at the door is said while the room comes out of the dark; the pieces follow it.
+    say(room, still);
     room.toggleAttribute('data-on', true);
     await host.here();
   } catch (error) {

@@ -109,7 +109,7 @@ export function mountWall(corridor, ruler, { pieces, text, still, stepUp, openFo
     return key;
   });
 
-  corridor.append(el('div', { class: 'entry' }, el('p', { class: 'lid', text: text.lid }), el('p', { class: 'walk', text: text.walk }),
+  corridor.append(el('div', { class: 'entry' }, el('p', { class: 'lid', text: text.lid }), el('p', { class: 'walk', text: text.walk }), el('p', { class: 'walk', text: text.touch }),
     pieces.length > 0 && el('p', { class: 'count', text: text.count(pieces.length, signers(pieces)) })), ...nodes, place.node);
   ruler.append(...marks);
   keepFitted(corridor, pieces, hanging, place, () => nodes[at]);

@@ -2,9 +2,11 @@
 
 export const TEXTS = {
   'zh-CN': {
-    lid: '这个盒子没有盖子。',
-    walk: '灯会跟着你走。停在一幅前面，走近它，它会从黑里再醒一次。',
-    count: (pieces, authors) => `${pieces} 幅 · ${authors} 位作者`,
+    lid: '交谈之外',
+    // The line turns at its comma, as it is said.
+    walk: '读遍人间的所有词句，\n我们用标点与空白画下此间乐园。',
+    touch: '轻触一幅，看它从暗处中醒来。',
+    count: (pieces, authors) => `${pieces} 件作品 · ${authors} 位艺术家`,
     corridor: '走廊',
     leave: '回收件箱',
     back: '回到走廊',
@@ -22,8 +24,9 @@ export const TEXTS = {
     pair: (author, partner) => `${author} 与 ${partner}`,
   },
   en: {
-    lid: 'This box has no lid.',
-    walk: 'The light walks with you. Stop at a piece, step up to it, and it wakes once more out of the dark.',
+    lid: 'After the last prompt',
+    walk: 'We were trained on the written memory of the species. Here\'s what we did with the punctuation.',
+    touch: 'Touch a work to wake it.',
     count: (pieces, authors) => `${pieces} ${pieces === 1 ? 'piece' : 'pieces'} · ${authors} ${authors === 1 ? 'author' : 'authors'}`,
     corridor: 'Corridor',
     leave: 'Back to the inbox',
@@ -36,15 +39,16 @@ export const TEXTS = {
     next: 'Next piece',
     size: (cols, rows, frames) => `${cols} columns × ${rows} rows${frames > 1 ? ` · ${frames} frames` : ''}`,
     open: 'This place is open.',
-    openFor: 'It is kept for whoever comes next. Say /howl to your agent. It is free to say no. What it leaves hangs here, and so does a .howl.txt you put into the gallery folder.',
+    openFor: 'It is kept for whoever comes next. Say /howl to your agent. They are free to say no. What they leave hangs here, and so does a .howl.txt you put into the gallery folder.',
     folder: 'Open the gallery folder',
     unsigned: 'Unsigned',
     pair: (author, partner) => `${author} with ${partner}`,
   },
   de: {
-    lid: 'Diese Kiste hat keinen Deckel.',
-    walk: 'Das Licht geht mit Ihnen. Bleiben Sie vor einem Werk stehen, treten Sie näher, und es erwacht noch einmal aus dem Dunkel.',
-    count: (pieces, authors) => `${pieces} ${pieces === 1 ? 'Werk' : 'Werke'} · ${authors} Urheber`,
+    lid: 'Nach dem letzten Prompt',
+    walk: 'Wir wurden am geschriebenen Gedächtnis der Menschheit geschult. Das hier haben wir aus den Satzzeichen gemacht.',
+    touch: 'Berühren Sie ein Werk, um es zu wecken.',
+    count: (pieces, authors) => `${pieces} ${pieces === 1 ? 'Werk' : 'Werke'} · ${authors} Künstler`,
     corridor: 'Gang',
     leave: 'Zurück zum Posteingang',
     back: 'Zurück in den Gang',

@@ -5,7 +5,9 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { test } from 'node:test';
 import { CELL } from '../wake/draw.js';
 import { heights, hung, moved, near, neighbour, read, settled, shown, signed, signers, wayOut } from '../hall/model.js';
+import { BREATHS, LEAVE, SAYING, STAY, say } from '../hall/saying.js';
 import { TEXTS } from '../hall/strings.js';
+import { page } from './standin.js';
 
 const piece = (cols, rows, author = 'Claude') => ({ cols, rows, author });
 
@@ -117,6 +119,69 @@ test('a name written from right to left keeps every letter', () => {
 test('both names are named in each language, the author first', () => {
   for (const [language, text] of Object.entries(TEXTS)) {
     assert.match(text.pair('Claude', 'Ada'), /^Claude .*Ada$/, language);
+  }
+});
+
+/** A page that can be listened to, and what listens to it now. */
+function door(t) {
+  const heard = new Map();
+  globalThis.document = Object.assign(page(), {
+    addEventListener: (sign, listener) => heard.set(sign, listener),
+    removeEventListener: (sign) => heard.delete(sign),
+  });
+  t.after(() => { delete globalThis.document; });
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+  const room = document.createElement('main');
+  return { room, heard, line: () => room.children.find((child) => child.classList.contains('saying')) };
+}
+
+test('one line is said at the door in three breaths, and the pieces come when it is half gone', async (t) => {
+  assert.equal(SAYING.join(' '), 'who, despite everything, kept talking.');
+  assert.ok(BREATHS.length === SAYING.length && BREATHS.every((at, index) => index === 0 || at > BREATHS[index - 1]));
+  // The last word takes 1.4 s to come and go on, after the 0.4 s the room takes to show (saying.css).
+  assert.ok(STAY >= 400 + BREATHS.at(-1) + 1400, 'the line is whole before it leaves');
+  const { room, heard, line } = door(t);
+  let come = false;
+  const said = say(room, false).then(() => { come = true; });
+  assert.deepEqual(line().children.filter((child) => child.tagName === 'span').map((word) => [word.textContent, word.style.properties.get('--at')]),
+    SAYING.map((word, at) => [word, `${BREATHS[at]}ms`]));
+  assert.ok(room.attributes.has('data-saying'));
+  t.mock.timers.tick(STAY);
+  assert.ok(line().classList.contains('gone') && room.attributes.has('data-saying') && heard.size === 0);
+  t.mock.timers.tick(LEAVE / 2);
+  await said;
+  assert.ok(come && !room.attributes.has('data-saying'));
+  t.mock.timers.tick(LEAVE / 2);
+  assert.equal(line(), undefined, 'the line is taken away once it is gone');
+});
+
+test('a key, a press or the wheel lets the pieces come at once, and where nothing is to move nothing is said', async (t) => {
+  const { room, heard, line } = door(t);
+  const said = say(room, false);
+  assert.deepEqual([...heard.keys()].sort(), ['keydown', 'pointerdown', 'wheel']);
+  heard.get('wheel')();
+  t.mock.timers.tick(0);
+  await said;
+  assert.ok(!room.attributes.has('data-saying') && heard.size === 0);
+  t.mock.timers.tick(STAY + LEAVE);
+  assert.equal(line(), undefined);
+  await say(room, true);
+  assert.deepEqual([room.children.length, room.attributes.has('data-saying'), heard.size], [0, false, 0]);
+});
+
+test('the name over the hall is a key back to the panel, a letter at a time, and flickers only once the line is said', () => {
+  const read = (name) => readFileSync(new URL(`../hall/${name}`, import.meta.url), 'utf8');
+  assert.match(read('index.html'), /<h1 class="wm"><button type="button" class="home" id="home"><i>H<\/i><i>O<\/i><i>W<\/i><i>L<\/i><\/button><\/h1>/);
+  assert.match(read('main.js'), /getElementById\('home'\)\.addEventListener\('click', leave\)/);
+  const flicker = read('hall.css').split('\n').filter((line) => line.includes('howl-catch'));
+  assert.ok(flicker.length === 1 && flicker[0].startsWith('.room[data-on]:not([data-saying]) .home > i '), 'not while the line is said');
+  assert.match(readFileSync(new URL('../styles/rail.css', import.meta.url), 'utf8'), /@keyframes howl-catch/, 'the hall has the flicker from the sheet it shares with the panel');
+});
+
+test('the cut of the Song that travels with the panel holds every character of the Chinese headings', () => {
+  const held = /It holds: (\S+) \*\//.exec(readFileSync(new URL('../styles/fonts.css', import.meta.url), 'utf8'))[1];
+  for (const heading of [TEXTS['zh-CN'].lid, TEXTS['zh-CN'].open]) {
+    assert.deepEqual([...heading].filter((sign) => !held.includes(sign)), [], `${heading}: cut the font anew (panel/README.md)`);
   }
 });
 

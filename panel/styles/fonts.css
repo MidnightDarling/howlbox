@@ -1,5 +1,5 @@
-/* The panel's three typefaces travel with it in fonts/: nothing is fetched from the network.
-   Each is one variable file, licensed under the SIL Open Font License (see the OFL files there). */
+/* The panel's typefaces travel with it in fonts/: nothing is fetched from the network.
+   Each is licensed under the SIL Open Font License (see the OFL files there). The first three are one variable file each. */
 @font-face {
   font-family: 'Workbench';
   src: url(../fonts/Workbench.ttf) format('truetype');
@@ -18,6 +18,16 @@
   font-family: 'JetBrains Mono';
   src: url(../fonts/JetBrainsMono.ttf) format('truetype');
   font-weight: 100 800;
+  font-display: block;
+}
+
+/* Source Han Serif in bold, under the name Google gives it, for the hall's Chinese headings. The file is cut down to the
+   characters those headings use, so a heading with another character needs it cut anew (panel/README.md).
+   It holds: 交谈之外这里还空着。 */
+@font-face {
+  font-family: 'Noto Serif SC';
+  src: url(../fonts/NotoSerifSC-Bold.otf) format('opentype');
+  font-weight: 700;
   font-display: block;
 }
 

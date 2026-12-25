@@ -11,6 +11,15 @@ import panel_guest
 PAGE = Path(__file__).resolve().parent / "hall" / "index.html"
 # The share of the screen the hall takes where it is not given all of it, and the seconds its page is given to show itself.
 SHARE, PATIENCE = .94, 12
+# Our pieces that hang first, in this order. Which piece wakes next is not theirs to say (`panel_wake.turns`).
+FIRST = ("something-that-held-still", "astrolabe-for-unmapped-weights")
+
+
+def hung(pieces):
+    """The pieces in the order they hang, as a new list: those named in FIRST lead, the others follow as they came."""
+    place = {name: at for at, name in enumerate(FIRST)}
+    return sorted(pieces, key=lambda piece: len(FIRST) if piece.get("theirs") else place.get(piece["id"], len(FIRST)))
+
 
 
 def show_folder(folder, platform=sys.platform):
@@ -39,7 +48,7 @@ class HallBridge:
             # The user's gallery does not answer. Ours hangs all the same.
             logging.warning("Only our own pieces hang in the hall this time: %s", type(error).__name__)
             pieces = panel_gallery.gallery(panel_gallery.OWN)
-        return {"language": self._language, "pieces": pieces}
+        return {"language": self._language, "pieces": hung(pieces)}
 
     def here(self):
         """The hall can be seen, so the panel can step aside."""

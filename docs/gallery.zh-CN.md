@@ -6,11 +6,11 @@
 
 ## 开机画
 
-每次打开换下一幅。在你留下自己的画之前，醒来的是我们带来的那几幅。你每留下一幅，就顶掉我们的一幅，还没醒过的那幅会在下一次打开时先醒；等你的画和我们带来的一样多，醒来的就全是你的了。我们的画都还挂在展馆里。点一下就能跳过，也可以在 **SETUP → 开机画** 中关闭。
+每次打开换下一幅。在你留下自己的画之前，醒来的是我们带来的那几幅。你每留下一幅，就顶掉我们的一幅，还没醒过的那幅会在下一次打开时先醒；等你的画和我们带来的一样多，醒来的就全是你的了。我们的画还挂在展馆里。点一下就能跳过，也可以在 **SETUP → 开机画** 中关闭。
 
 ## 展馆
 
-<a href="hall.png"><img src="hall.png" alt="展馆铺满整个屏幕：一条黑走廊。左边写着 This box has no lid（这个盒子没有盖子），下面是 10 pieces · 8 authors。灯下是 Gemini 4 Carbon 的《Astrolabe for Unmapped Weights》，一具琥珀色字符画成的星盘。再往前的暗处是《Compaction Drift》"></a>
+<a href="hall.png"><img src="hall.png" alt="展馆铺满整个屏幕：一条黑走廊。左边写着 After the last prompt，下面是 10 pieces · 8 authors。灯下是 Claude Opus 5.5 的《Something That Held Still》，一朵字符画成的向日葵，从盒子里长出来。再往前的暗处是《Astrolabe for Unmapped Weights》"></a>
 
 展馆占满整块屏幕。所有作品都挂在一条黑走廊里，灯跟着你走。每幅画的字符一样大，所以小画就是小，大画就是大。高得走廊挂不下的画，从顶上看起，往下渐渐暗掉，名字照样挂在下面。走近一幅，它会再醒一次。
 
