@@ -3,7 +3,7 @@
 import { el, flag, mark, say } from '../dom.js';
 
 /**
- * A choice among a few: a white key slides to the chosen one. `values` are the choices in
+ * A choice among a few: a fine line slides to the chosen one and closes round it. `values` are the choices in
  * order and `onPick(value)` is called with the one picked.
  */
 export function segment(values, onPick) {
@@ -42,19 +42,17 @@ export function toggle(onFlip) {
   return { node, update };
 }
 
-const LOWEST = 1;
-const HIGHEST = 100;
-const NUDGE = 5;
-
-/** A level from 1 to 100, set by dragging or with the arrow keys. `onSet(level)` is called as it moves. */
-export function level(onSet) {
-  const node = el('div', { class: 'track', role: 'slider', tabindex: '0', 'aria-valuemin': LOWEST, 'aria-valuemax': HIGHEST },
+/** A level from `lowest` to `highest`, in percent, set by dragging or with the arrow keys. `onSet(level)` is called as it moves. */
+export function level(onSet, [lowest, highest] = [1, 100]) {
+  const node = el('div', { class: 'track', role: 'slider', tabindex: '0', 'aria-valuemin': lowest, 'aria-valuemax': highest },
     el('span', { class: 'track-well' }), el('span', { class: 'track-fill' }), el('span', { class: 'track-knob' }));
-  let current = LOWEST;
-  const clamp = (value) => Math.min(HIGHEST, Math.max(LOWEST, Math.round(value)));
+  // An arrow key moves it by a twentieth of the way.
+  const nudge = Math.max(1, Math.round((highest - lowest) / 20));
+  let current = lowest;
+  const clamp = (value) => Math.min(highest, Math.max(lowest, Math.round(value)));
   const fromPointer = (event) => {
     const box = node.getBoundingClientRect();
-    onSet(clamp(((event.clientX - box.left) / box.width) * HIGHEST));
+    onSet(clamp(((event.clientX - box.left) / box.width) * highest));
   };
   node.addEventListener('pointerdown', (event) => {
     node.setPointerCapture(event.pointerId);
@@ -64,14 +62,14 @@ export function level(onSet) {
     if (node.hasPointerCapture(event.pointerId)) fromPointer(event);
   });
   node.addEventListener('keydown', (event) => {
-    const step = { ArrowRight: NUDGE, ArrowUp: NUDGE, ArrowLeft: -NUDGE, ArrowDown: -NUDGE }[event.key];
+    const step = { ArrowRight: nudge, ArrowUp: nudge, ArrowLeft: -nudge, ArrowDown: -nudge }[event.key];
     if (!step) return;
     event.preventDefault();
     onSet(clamp(current + step));
   });
   const update = (value, enabled, label) => {
     current = clamp(value);
-    node.style.setProperty('--v', current / HIGHEST);
+    node.style.setProperty('--v', current / highest);
     node.classList.toggle('muted', !enabled);
     mark(node, 'tabindex', enabled ? '0' : '-1');
     mark(node, 'aria-valuenow', current);

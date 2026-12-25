@@ -34,7 +34,7 @@ export function familyLine(app, up, sign, store) {
   const places = members.map((one) => place(one.id, sign, store));
   const badge = el('span', { class: 'app-mark' }, flatMark(app.id));
   const tone = toneSelect({ ...app, name: app.family }, up, store);
-  const node = el('div', { class: 'well line family' }, el('span', { class: 'app-id' }, badge, el('span', { text: app.family })), tone.node, el('div', { class: 'places' }, ...places.map((one) => one.node)));
+  const node = el('div', { class: 'line family' }, el('span', { class: 'app-id' }, badge, el('span', { text: app.family })), tone.node, el('div', { class: 'places' }, ...places.map((one) => one.node)));
   const update = (state, text) => {
     const shown = sharing(state, app.id).length > 0;
     badge.classList.toggle('muted', !shown);

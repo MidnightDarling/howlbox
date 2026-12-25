@@ -160,7 +160,7 @@ export function snapshot(now, language, newer = false) {
     usage: Object.fromEntries(Object.entries(USAGE).map(([id, entry]) => [id, usage(now, entry)])),
     usageAllowed: { claude: true, gpt: true, ag: true, grok: true, hermes: true, muse: true },
     defaults: { tones: { claude: 'strings', gpt: 'wood', ag: 'water', hermes: 'flute', grok: 'pulse', muse: 'glass', duet: 'strings' } },
-    settings: { language: spoken(language), motion: 'calm', recent: '7d', startup: false, sync: true, wake: true, perch: true, updates: true, sound: true, volume: 55, tones: {}, hidden: {} },
+    settings: { language: spoken(language), motion: 'calm', recent: '7d', startup: false, sync: true, wake: true, perch: true, clear: 0, updates: true, sound: true, volume: 55, tones: {}, hidden: {} },
     update: newer ? { version: '2.1.0', skipped: false } : null,
     ui: initialUi(),
   };

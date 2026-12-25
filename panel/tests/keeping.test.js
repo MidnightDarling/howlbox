@@ -34,6 +34,7 @@ test('the figure on top sent away is named as a change and sent to be kept', asy
   assert.deepEqual(changes(given, { ...given, perch: false }), { perch: false });
   assert.deepEqual(changes(given, { ...given, updates: false }), { updates: false });
   assert.deepEqual(changes(given, { ...given, recent: 'all' }), { recent: 'all' });
+  assert.deepEqual(changes(given, { ...given, clear: 8 }), { clear: 8 }, 'how far the panel is seen through');
   const world = page();
   world.change({ perch: false });
   await world.keep();

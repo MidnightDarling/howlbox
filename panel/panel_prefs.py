@@ -20,6 +20,8 @@ MOTIONS = ("calm", "rich")
 # How many days back the conversations of a chosen app are shown; None is for as long as there are any.
 RECENT = {"1d": 1, "3d": 3, "7d": 7, "30d": 30, "all": None}
 USUAL = "7d"
+# How far the panel can be seen through at most, in percent: beyond that it would no longer be black over a bright page.
+CLEAREST = 10
 # For how many days a read reply is held at least, so that the user can look further back than now. With all of them
 # wanted, none is dropped.
 HELD = max(days for days in RECENT.values() if days)
@@ -124,6 +126,11 @@ def settings_in(text):
         return {}
 
 
+def is_clear(value):
+    """Whether this says how far the panel can be seen through, in percent."""
+    return type(value) is int and 0 <= value <= CLEAREST
+
+
 def page_settings(prefs):
     """Saved settings in the shape the page uses."""
     sound, tones, volume = alerts.read_options(prefs)
@@ -135,6 +142,8 @@ def page_settings(prefs):
         "wake": prefs.get("wake", True) is not False,
         # The figure on the panel's top edge stands there until the user sends it away.
         "perch": prefs.get("perch", True) is not False,
+        # Solid until the user lets something through.
+        "clear": prefs["clear"] if is_clear(prefs.get("clear")) else 0,
         # Looking for a newer version is on until the user switches it off (panel_update.py).
         "updates": prefs.get("updates", True) is not False,
         "sound": sound,
@@ -185,6 +194,8 @@ def merged(prefs, settings):
             now[name] = settings[name]
     if type(volume) is int and 1 <= volume <= 100:
         now["volume"] = volume
+    if is_clear(settings.get("clear")):
+        now["clear"] = settings["clear"]
     if isinstance(tones, dict):
         now["tones"] = _tones(now["tones"], tones)
     if isinstance(hidden, dict):
@@ -196,5 +207,5 @@ def merged(prefs, settings):
     # Leave to ask a vendor ends when its app is disconnected: connecting the app again asks the user again.
     asking = [name for name, on in zip(feeds.NAMES, allowed(prefs)) if on and name in visible]
     tones = [now["tones"][name] for name in IDS]
-    return {**prefs, **chosen, "motion": now["motion"], "recent": now["recent"], "sync_reads": now["sync"], "wake": now["wake"], "perch": now["perch"], "updates": now["updates"],
+    return {**prefs, **chosen, "motion": now["motion"], "recent": now["recent"], "sync_reads": now["sync"], "wake": now["wake"], "perch": now["perch"], "updates": now["updates"], "clear": now["clear"],
             "sound": now["sound"], "volume": now["volume"], "tones": tones[:alerts.FIRST_TONES], "more_tones": tones[alerts.FIRST_TONES:], "visible": visible, "usage_allowed": asking}
