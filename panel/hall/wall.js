@@ -10,7 +10,7 @@ import { heights, neighbour, settled, shown, signed, signers } from './model.js'
 const LABEL = 75;
 /** How long the corridor's size has to stay as it is before the pieces are hung again, in ms. */
 const STAYS = 150;
-const inkOf = (node) => getComputedStyle(node).getPropertyValue('--ink').trim();
+const inkOf = (node) => getComputedStyle(node).getPropertyValue('--piece-rgb').trim();
 
 function hang(piece, text, stepUp) {
   const canvas = el('canvas', { 'aria-hidden': 'true' });

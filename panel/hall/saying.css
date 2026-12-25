@@ -15,8 +15,7 @@
   text-transform: uppercase;
   text-align: center;
   text-wrap: balance;
-  /* In the hall --ink is three numbers (wake/palettes.css). */
-  color: rgb(var(--ink));
+  color: rgb(var(--piece-rgb));
   pointer-events: none;
   transition: opacity .64s ease;
 }

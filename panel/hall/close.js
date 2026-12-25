@@ -68,7 +68,7 @@ export function mountClose(section, { text, still, back, walk }) {
     say(againKey, now ? text.finish : text.again);
   };
   const stop = () => { waking?.abort(); wakes(null); };
-  const ink = () => getComputedStyle(section).getPropertyValue('--ink').trim();
+  const ink = () => getComputedStyle(section).getPropertyValue('--piece-rgb').trim();
 
   /** An empty canvas for the piece with lines of `line` px, in its place. */
   const lay = (line) => {
