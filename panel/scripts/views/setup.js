@@ -14,6 +14,7 @@ import { familyLine } from './family-line.js';
 import { foot } from './foot.js';
 import { scrollBody } from './inbox.js';
 import { toneSelect } from './tone-select.js';
+import { unsaved } from './unsaved.js';
 
 const CHECK = '<svg aria-hidden="true" width="12" height="12" viewBox="0 0 14 14"><path d="M3 7.4l2.7 2.7L11 4.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const MOTIONS = ['calm', 'rich'];
@@ -178,7 +179,7 @@ function apps(store) {
 /** Bring the setup view to life. Returns the function that redraws it for a state. */
 export function mountSetup(root, store) {
   const { content } = scrollBody(root);
-  const parts = [general(store), sounds(store), apps(store), foot(store)];
+  const parts = [general(store), sounds(store), apps(store), foot(store), unsaved()];
   content.className = 'sbody';
   content.append(...parts.map((part) => part.node));
   // A press anywhere else, or Escape, shuts an open list of sounds.

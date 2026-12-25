@@ -1,5 +1,6 @@
 // A setting that could not be kept is taken back on the page. This says so, at the lower edge of the setup view wherever
-// that is scrolled to, until the next setting is kept or the view is left.
+// that is scrolled to, until the next change is sent or the view is left. It needs nothing of the view but the state, and
+// to be a child of what is scrolled there (styles/setup.css).
 
 import { el, say } from '../dom.js';
 

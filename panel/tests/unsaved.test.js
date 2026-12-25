@@ -6,6 +6,7 @@ import { test } from 'node:test';
 
 import { createStore, initialUi, withUi } from '../scripts/store.js';
 import { LANGUAGES, stringsFor } from '../scripts/strings.js';
+import { mountSetup } from '../scripts/views/setup.js';
 import { unsaved } from '../scripts/views/unsaved.js';
 import { state } from './helpers.js';
 import { page } from './standin.js';
@@ -82,4 +83,34 @@ test('the word stays at the lower edge of the view wherever it is scrolled to, i
   assert.equal(value(word, 'pointer-events'), 'none', 'it lies over the settings, and a press meant for one of them goes through it');
   for (const property of ['background', 'box-shadow', 'color']) assert.equal(value(word, property), value(tip, property), property);
   assert.equal(value(rule('setup.css', '.unsaved'), 'display'), 'contents', 'so that the word is laid out as a part of the view itself');
+});
+
+test('the setup view holds the word, as its last part and as a part of the scrolled view itself', (t) => {
+  globalThis.document = page();
+  document.addEventListener = () => {};
+  globalThis.ResizeObserver = class { observe() {} };
+  t.after(() => { delete globalThis.document; delete globalThis.ResizeObserver; });
+  const root = document.createElement('div');
+  document.body.append(root);
+  const store = createStore(state({ ui: { view: 'setup', unsaved: null } }));
+  const update = mountSetup(root, store);
+  const text = stringsFor('zh-CN');
+  store.subscribe((next) => update(next, text));
+  update(store.get(), text);
+  const body = root.querySelector('.sbody');
+  const part = body.children.at(-1);
+  assert.equal(part.classes.has('unsaved'), true);
+  assert.equal(body.children.at(-2).classes.has('sfoot'), true, 'after the foot, so that at the end of the view it stands under it');
+  const [word, heard] = part.children;
+  assert.deepEqual([word.hidden, heard.textContent], [true, '']);
+  store.set((before) => withUi(before, { unsaved: 1 }));
+  assert.deepEqual([word.hidden, word.textContent, heard.textContent], [false, text.notSaved, text.notSaved]);
+});
+
+test('the word is put in the middle by its own margins, whatever lays out the part of the view it is in', () => {
+  const css = readFileSync(new URL('../styles/setup.css', import.meta.url), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+  const body = css.split('}').map((part) => part.split('{')).find(([names]) => names.trim() === '.unsaved > p')[1];
+  assert.match(body, /width:\s*fit-content;/);
+  assert.match(body, /margin:\s*0 auto;/);
+  assert.doesNotMatch(body, /align-self/);
 });

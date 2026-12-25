@@ -191,7 +191,8 @@
 }
 
 /* A setting that could not be kept: said at the lower edge of the view, wherever it is scrolled to, in the make of the tip
-   under the refresh key. The part itself has no box, so that its word is laid out as a part of the view. */
+   under the refresh key. The part itself has no box, so that its word is laid out as a part of whatever holds it; it stays
+   in sight for as long as that is as tall as what is scrolled. */
 .unsaved {
   display: contents;
 }
@@ -200,9 +201,9 @@
   position: sticky;
   bottom: 26px;
   z-index: 6;
-  align-self: center;
+  width: fit-content;
   height: 24px;
-  margin: 0;
+  margin: 0 auto;
   padding: 0 10px;
   border-radius: 12px;
   background: rgba(22, 22, 24, .95);
