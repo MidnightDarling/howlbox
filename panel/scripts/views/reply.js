@@ -43,19 +43,35 @@ export function replyPart(reply, env) {
     mouseenter: stamp,
   } }, el('span', { class: 'strip', 'aria-hidden': 'true', text: env.strip }), el('span', { class: 'gslot', 'aria-hidden': 'true' }), words.node, time, picture(CHEVRON));
   const leave = el('span');
+  // The key's words change under the press. A reader of the screen hears that from here: what changes within a key may
+  // never be read out.
+  const heard = el('span', { class: 'heard', role: 'status' });
   let going = false;
+  let failed = false;
+  let isOpen = false;
+  // Where the window could not open the conversation, the key says so until it is pressed again or the row is shut.
+  const tell = () => {
+    say(leave, failed ? env.text().conversationNotOpened : env.text().openConversation);
+    say(heard, failed ? env.text().conversationNotOpened : '');
+  };
   // The row shuts once the window says the conversation is on its way. Where it could not open it (false) the
   // reply stays open, to be read on and tried again: a reply the window hands no longer would be gone with its row.
   const go = async () => {
     if (going) return;
     going = true;
+    failed = false;
+    tell();
     try {
-      if ((await host.open(reply.id)) !== false) env.store.set((state) => leaveFor(state, reply.id));
+      const opened = (await host.open(reply.id)) !== false;
+      // A row that was shut meanwhile has nothing to say when it is opened again.
+      failed = !opened && isOpen;
+      if (opened) env.store.set((state) => leaveFor(state, reply.id));
     } finally {
       going = false;
+      tell();
     }
   };
-  const open = el('div', { class: 'lk' }, el('button', { type: 'button', on: { click: go } }, leave, picture(OUT)));
+  const open = el('div', { class: 'lk' }, el('button', { type: 'button', on: { click: go } }, leave, picture(OUT)), heard);
   const inner = el('div', { class: 'dr-in' });
   const node = el('div', { class: `item v-${reply.app}` }, row, el('div', { class: 'dr fold-y' }, inner));
   let drawn = null;
@@ -66,7 +82,9 @@ export function replyPart(reply, env) {
     flag(row, 'aria-expanded', next.open);
     // One at work has said nothing yet: its line tells what it does. A reply with no words says that the answer is done.
     say(words.body, next.live ? doing(next.way, env.text().way) : next.news ? env.text().news : next.body || env.text().finished);
-    say(leave, env.text().openConversation);
+    isOpen = next.open;
+    if (!isOpen) failed = false;
+    tell();
     time.dataset.at = next.at;
     stamp();
     // The drawer is only built again when what it shows has changed, so an open one keeps its place.

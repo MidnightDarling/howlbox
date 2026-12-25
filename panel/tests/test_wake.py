@@ -12,6 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import app
 import panel_closing
 import panel_gallery
+import panel_keys
 import panel_wake as wake
 
 SCREEN = Mock(x=0, y=0, width=1440, height=900)
@@ -277,7 +278,9 @@ class Start(unittest.TestCase):
         window.events.loaded, window.events.closed = Event(), Event()
         webview = Mock(screens=[SCREEN], settings={}, create_window=Mock(return_value=window))
         reading = {name: wakes.pop(name, getattr(panel_gallery, name)) for name in ("gallery", "added", "SEARCH")}
-        with patch.dict(sys.modules, webview=webview), patch.multiple(wake, **wakes), patch.multiple(panel_gallery, **reading):
+        # What Tab reaches is asked of the system's web engine, and there is none here.
+        with patch.dict(sys.modules, webview=webview), patch.multiple(wake, **wakes), patch.multiple(panel_gallery, **reading), \
+                patch.object(panel_keys, "watch"):
             app.create(list(arguments))
             return window, webview
 

@@ -57,6 +57,8 @@ body {
   display: block;
   white-space: pre;
   text-align: center;
+  /* Where it lands: the letter itself is the last of its strip, with the roll and without it. */
+  transform: translateY(-7em);
   animation: mark-roll .62s steps(7) var(--d, 0s) both;
 }
 

@@ -2,6 +2,7 @@
 // how the panel looks, what comes into the inbox, the way into the hall, the apps and what each one plays, and what the
 // system does for the panel. At the very bottom, on every page, is the way out of the program.
 
+import { leadsTo, plainToPointer } from '../arrows.js';
 import { arrange, el, flag, mark, picture, say } from '../dom.js';
 import { flatMark } from '../figures.js';
 import { CLEAREST } from '../data/adopt.js';
@@ -15,6 +16,7 @@ import { familyLine } from './family-line.js';
 import { foot } from './foot.js';
 import { scrollBody } from './inbox.js';
 import { toneSelect } from './tone-select.js';
+import { unsaved } from './unsaved.js';
 
 const CHECK = '<svg aria-hidden="true" width="12" height="12" viewBox="0 0 14 14"><path d="M3 7.4l2.7 2.7L11 4.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const MOTIONS = ['calm', 'rich'];
@@ -30,6 +32,8 @@ const line = (...children) => el('div', { class: 'line' }, ...children);
 /** One page of setup: the lines of one tab. */
 const page = (name, ...lines) => el('div', { class: 'page sect', role: 'tabpanel', id: `page-${name}`, 'aria-labelledby': `tab-${name}` }, ...lines);
 const set = (store, fields) => store.set((state) => withSettings(state, fields));
+/** The keys among the tabs, as on the app bar. */
+const WAYS = { back: ['ArrowLeft'], on: ['ArrowRight'], round: true };
 
 /**
  * The tabs: four names and, in the middle, HOWL in the letters of the panel's name, each letter an element of its own so
@@ -43,15 +47,16 @@ function tabBar(store) {
       click: () => store.set((state) => withUi(state, { tab: name })),
     } });
     if (name === 'howl') key.append(...[...'HOWL'].map((letter) => el('i', { text: letter })));
+    plainToPointer(key);
     return key;
   });
   const node = el('div', { class: 'tabs', role: 'tablist', 'aria-label': 'SETUP' }, ...keys);
   node.addEventListener('keydown', (event) => {
     const at = keys.indexOf(event.target);
-    const to = { ArrowRight: at + 1, ArrowLeft: at - 1, Home: 0, End: keys.length - 1 }[event.key];
-    if (at < 0 || to === undefined) return;
+    const to = at < 0 ? null : leadsTo(event, at, keys.length, WAYS);
+    if (to === null) return;
     event.preventDefault();
-    const next = keys[(to + keys.length) % keys.length];
+    const next = keys[to];
     next.focus();
     next.click();
   });
@@ -238,7 +243,7 @@ export function mountSetup(root, store) {
   const { content } = scrollBody(root);
   const bar = tabBar(store);
   const pages = { look: look(store), inbox: inbox(store), howl: howl(store), apps: apps(store), system: system(store) };
-  const parts = [...TABS.map((name) => pages[name]), foot(store)];
+  const parts = [...TABS.map((name) => pages[name]), foot(store), unsaved()];
   content.className = 'sbody';
   content.append(bar.node, ...parts.map((part) => part.node));
   // A press anywhere else, or Escape, shuts an open list of sounds.

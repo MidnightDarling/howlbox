@@ -187,6 +187,25 @@ class Switch(Folder):
         self.assertEqual(self.told(), [True, False])
         self.muse.sign_in.assert_not_called()
 
+    def test_switching_it_off_again_takes_the_leave_back_at_once_and_muse_stays_connected(self):
+        panel = self.panel([()], usage_allowed=["Muse"])
+        panel.save({"volume": 20})
+        self.assertEqual(self.told(), [True])
+        self.assertTrue(panel.take_back("muse"))
+        self.assertEqual(self.told(), [True, False], "the account hears it with the press: it ends what it is asking and deletes the sign-in")
+        self.assertEqual(panel.on_file()["visible"], ["Muse"])
+        self.assertEqual(self.settled(panel), {"windows": [], "askable": True})
+        self.muse.sign_in.assert_not_called()
+
+    def test_taken_back_while_the_window_to_sign_in_is_open_a_figure_that_window_learns_is_not_taken_in(self):
+        panel = self.panel([SignedOut()])
+        panel.allow("muse")
+        self.settled(panel)
+        panel.take_back("muse")
+        self.muse.sign_in.call_args.args[1](account.windows({**TOLD, "resetsAt": time.time() + 86400}, time.time()))
+        self.assertEqual(panel._asking[MUSE]._answer, ())
+        self.assertFalse((self.folder / "muse-usage.json").exists())
+
     def test_leave_that_another_panel_gives_or_takes_back_is_heard_of_and_opens_no_window_here(self):
         panel = self.panel([(), ()])
         self.settled(panel)

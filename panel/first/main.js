@@ -3,9 +3,10 @@
 
 import { el, say } from '../scripts/dom.js';
 import { requests } from '../wake/requests.js';
+import { onStill, still } from '../wake/still.js';
 import { field, strip } from './field.js';
 import { mountGate } from './gate.js';
-import { mountGlass, plainGlass } from './glass.js';
+import { glassThat } from './glass.js';
 import { mountLeave } from './leave.js';
 import { arrange } from './order.js';
 import { holding } from './pace.js';
@@ -31,13 +32,12 @@ const BOX = 'BOX';
 
 const page = document.documentElement;
 const part = (id) => document.getElementById(id);
-const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const wait = (ms) => new Promise((resolve) => { setTimeout(resolve, ms); });
 
 /** Letters of the name, each landing after a short roll through other characters. Where nothing is to move they are simply there. */
 function letters(word, seed) {
   return [...word].map((letter, index) => {
-    if (still) return el('span', { text: letter });
+    if (still()) return el('span', { text: letter });
     const roll = el('span', { class: 'ws', text: strip(letter, TURNS, seed + index) });
     roll.style.setProperty('--d', `${index * .09}s`);
     return el('span', { class: 'wc' }, roll);
@@ -50,7 +50,7 @@ function name(word, seed) {
 }
 
 /** What is on the page besides the poem and the apps: the field behind them, and the words on the key that goes past the poem. */
-function lay() {
+function fill() {
   const box = part('plate').getBoundingClientRect();
   const signs = field(Math.ceil(box.width / CELL[0]) + 1, Math.ceil(box.height / CELL[1]) + 1);
   say(part('field'), signs);
@@ -61,7 +61,7 @@ function lay() {
 function listen(poem, saying, skip, on) {
   let stepped = 0;
   const step = () => {
-    if (still || !saying() || performance.now() - stepped < STEP_REST) return;
+    if (poem.laid() || !saying() || performance.now() - stepped < STEP_REST) return;
     stepped = performance.now();
     // Once all of it has been said the same press or turn of the wheel goes on to the apps.
     if (poem.over()) on();
@@ -71,8 +71,8 @@ function listen(poem, saying, skip, on) {
     if (!saying() || event.metaKey || event.ctrlKey || event.altKey) return;
     // Escape goes past the poem wherever the focus is. Any other key pressed on a button belongs to that button.
     if (event.key === 'Escape') skip();
-    // Where nothing moves the poem is there to be scrolled, and the keys do that.
-    else if (still || event.target.closest?.('button')) return;
+    // A poem that is laid out is there to be scrolled, and the keys do that.
+    else if (poem.laid() || event.target.closest?.('button')) return;
     else if ([' ', 'Enter', 'ArrowDown', 'ArrowRight', 'PageDown'].includes(event.key)) step();
     else return;
     event.preventDefault();
@@ -81,13 +81,22 @@ function listen(poem, saying, skip, on) {
   part('poem').addEventListener('click', step);
 }
 
-/** The poem begins: said line by line or, where nothing is to move, simply there from its title on. */
-function begin(poem) {
-  if (!still) return poem.recite();
-  part('poem').toggleAttribute('data-laid', true);
+/** The poem is there to be read, where it is not over already. */
+function lay(poem) {
+  if (!poem.lay()) return;
   part('poem').toggleAttribute('data-rest', true);
   part('poem').tabIndex = 0;
-  return poem.lay();
+}
+
+/**
+ * The poem begins: said line by line or, where nothing is to move, simply there from its title on. If the system asks for
+ * stillness while it is said, the rest of it is there at once, and the lines already on the page stay where they are.
+ */
+function begin(poem) {
+  onStill(() => lay(poem));
+  if (!still()) return poem.recite();
+  part('poem').toggleAttribute('data-laid', true);
+  return lay(poem);
 }
 
 /** The line that leaves without connecting is offered, or with `gone` it is not: then it can be neither seen nor pressed. */
@@ -111,7 +120,7 @@ async function open(poem, who, ways) {
     name(BOX, SEEDS[1]);
     named = who.arrive();
   };
-  if (still) {
+  if (poem.laid() || still()) {
     poem.gone();
     follow();
   } else await poem.leave(follow);
@@ -130,6 +139,7 @@ function mount(given, parts, text, host, ways) {
   const poem = mountPoem(part('poem'), part('lines'), parts, {
     titleGone: () => name(parts[0].text, SEEDS[0]),
     after: () => part('unfold').offsetTop,
+    still,
   });
   const apps = arrange(given.apps);
   // One request at a time, in the order the keys were pressed: the window answers each on a thread of its own.
@@ -142,7 +152,7 @@ function mount(given, parts, text, host, ways) {
     text, still, changed: ways, host: { connect: ask('connect'), allow: ask('allow') },
     chose: (app, y, from, held, quiet) => (app ? leave.show(app, y, from, held, quiet) : leave.hide()),
   });
-  const leave = mountLeave(part('leave'), part('lineup'), { text, connect: who.connect, disconnect: who.disconnect, allow: who.allow, place: who.place, trying: who.trying, glass: still ? plainGlass : mountGlass });
+  const leave = mountLeave(part('leave'), part('lineup'), { text, connect: who.connect, disconnect: who.disconnect, allow: who.allow, place: who.place, trying: who.trying, glass: glassThat(still, onStill) });
   // Escape, or a press anywhere but on the names and the leave, puts the leave away.
   document.addEventListener('keydown', (event) => { if (event.key === 'Escape') who.choose(null); });
   document.addEventListener('click', (event) => { if (!who.holds(event.target) && !leave.holds(event.target)) who.choose(null); });
@@ -159,7 +169,7 @@ async function start() {
   page.lang = given.language;
   page.dataset.motion = given.motion === 'rich' ? 'rich' : 'calm';
   await Promise.all([document.fonts.load('15px "JetBrains Mono"'), document.fonts.load('17px "Workbench"')]);
-  lay();
+  fill();
 
   let phase = 'poem';
   const hold = holding();
@@ -172,7 +182,7 @@ async function start() {
     if (phase === 'gone') return;
     phase = 'gone';
     part('plate').toggleAttribute('data-on', false);
-    await wait(still ? 0 : LEAVE);
+    await wait(still() ? 0 : LEAVE);
     // The panel reads the settings as it takes over, so every connection asked for is saved first.
     await stage.who.idle();
     // Whatever the window answers, the page has gone: there is nothing left here to go back to.
@@ -196,7 +206,7 @@ async function start() {
   await host.here();
   begin(stage.poem);
   await stage.poem.rested;
-  await hold.rest(still ? 0 : HOLD);
+  await hold.rest(stage.poem.laid() || still() ? 0 : HOLD);
   if (phase !== 'poem') return;
   phase = 'opening';
   await open(stage.poem, stage.who, () => { phase = 'who'; ways(); });

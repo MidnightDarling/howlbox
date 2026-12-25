@@ -10,6 +10,8 @@ import { asksLine, pressed } from './order.js';
 const CHECK = '<svg aria-hidden="true" width="12" height="12" viewBox="0 0 14 14"><path pathLength="1" d="M3 7.4l2.7 2.7L11 4.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 /** How far above the pressed name the sheet begins, in px. */
 const ABOVE = -10;
+/** What the page knows the sheet's name by. */
+const NAME = 'leave-name';
 
 /** One line: a check, what is read, and, where there is a `tip`, a few words under the pointer. `flip` makes the check a switch. */
 function line(what, tip, on, flip) {
@@ -92,10 +94,11 @@ function leaveOf(app, usage, { text, connect, disconnect }) {
  * with `quiet` the focus stays where it is. `glass(root)` is what the sheet is made of (glass.js).
  */
 export function mountLeave(root, within, { text, connect, disconnect, allow, place, trying, glass = plainGlass }) {
-  const name = el('p', { class: 'leave-name' });
+  const name = el('p', { class: 'leave-name', id: NAME });
   const body = el('div', { class: 'leave-lines' });
   const foot = el('div', { class: 'leave-foot' });
   root.append(name, body, foot);
+  root.setAttribute('aria-labelledby', NAME);
   const sheet = glass(root);
   let [opener, open, joining] = [null, null, false];
   // The light of an app that is being connected is its own from the press on.

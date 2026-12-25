@@ -33,7 +33,6 @@ import usage_ledger_hermes  # noqa: E402,F401
 from desktop_feeds import hermes  # noqa: E402
 from questions import Questions  # noqa: E402
 from receipts import Receipts  # noqa: E402
-from vendor_tool import SignedOut  # noqa: E402
 
 from panel_links import address, jump  # noqa: E402,F401
 from panel_asking import Asked, LastAnswer  # noqa: E402
@@ -46,11 +45,12 @@ from panel_photos import Photos  # noqa: E402
 from panel_keeping import Kept  # noqa: E402
 from panel_moving import Move  # noqa: E402
 from panel_steps import Steps  # noqa: E402
+from panel_leave import Leave  # noqa: E402
 from panel_update import Updates, is_version  # noqa: E402
 from panel_startup import Startup  # noqa: E402
 from panel_accounts import Accounts  # noqa: E402
 from panel_sources import ACCOUNTS, ASKING, DAYS, FIGURES, HELPLESS, LEDGERS, TOLD, TOOLS, aside as _aside  # noqa: E402
-from panel_prefs import HELD, IDS, RECENT, WITHIN, allowed as _allowed, allowing, connected as _connected, listed, page_settings  # noqa: E402
+from panel_prefs import HELD, IDS, RECENT, WITHIN, allowed as _allowed, connected as _connected, listed, page_settings  # noqa: E402
 
 GROK = IDS.index("grok")
 HERMES = IDS.index("hermes")
@@ -97,7 +97,7 @@ def _leave(prefs):
     return _on(_connected(prefs)) & _on(_allowed(prefs))
 
 
-class Service(Steps, Kept):
+class Service(Steps, Leave, Kept):
     """The records behind one panel.
 
     `folder` holds the panel's history and settings; `figures` maps an app to what reads its usage from this
@@ -291,26 +291,6 @@ class Service(Steps, Kept):
         app = IDS.index(name)
         may = self._may_ask()
         return app in may and self._able(app) and self._asking[app].refresh(may[app])
-
-    def allow(self, name):
-        """Let one app ask its vendor for usage: only a connected app that is offered the switch.
-
-        Whether it is connected is what the settings' file says now: another panel may have disconnected it.
-        Allowing an app that is allowed already changes nothing, so it cannot bring the next question forward.
-        """
-        if not isinstance(name, str) or name not in IDS or IDS.index(name) not in self._asking:
-            raise ValueError("not an app that asks for its usage")
-        app = IDS.index(name)
-        able = self._able(app)
-
-        def alter(prefs):
-            if not able or not _connected(prefs)[app]:
-                raise ValueError("not an app that can be allowed now")
-            return allowing(prefs, app)
-        self.change(alter)
-        if self._asking[app].failed_with(SignedOut) or app in self._accounts.signing():
-            self._accounts.sign_in(app)
-        return True
 
     def look(self):
         """Look now for a newer version, and answer what the snapshot says of one, or False where no answer could be had."""

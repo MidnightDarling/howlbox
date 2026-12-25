@@ -3,6 +3,7 @@
 import { playPage } from './page.js';
 import { play } from './play.js';
 import { requests } from './requests.js';
+import { following, still } from './still.js';
 
 const REST = 2600;
 // A still page is there to be read.
@@ -13,7 +14,6 @@ const SKIP = { 'zh-CN': '点一下，进收件箱', 'zh-TW': '點一下，進收
 const plate = document.getElementById('plate');
 const canvas = document.getElementById('art');
 const over = new AbortController();
-const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const wait = (ms) => new Promise((resolve) => { setTimeout(resolve, ms); });
 const skipped = new Promise((resolve) => { over.signal.addEventListener('abort', resolve, { once: true }); });
@@ -32,9 +32,11 @@ async function show(piece) {
   await Promise.all([document.fonts.load('12px "JetBrains Mono"'), document.fonts.ready]);
   // It may have been clicked away while the typeface was loading.
   if (over.signal.aborted) return;
-  const ink = getComputedStyle(document.documentElement).getPropertyValue('--ink').trim();
+  const ink = getComputedStyle(document.documentElement).getPropertyValue('--piece-rgb').trim();
   plate.toggleAttribute('data-on', true);
-  await (piece.page ? playPage(canvas, piece, over.signal, still) : play(canvas, piece, ink, { still, signal: over.signal }));
+  // Played once more, a page takes the place of the one that was there.
+  const place = () => document.querySelector('.page') ?? canvas;
+  await following((calm, signal) => (piece.page ? playPage(place(), piece, signal, calm) : play(canvas, piece, ink, { still: calm, signal })), over.signal);
   await wait(piece.still ? READ : REST);
 }
 
@@ -47,7 +49,7 @@ async function start() {
   try {
     await Promise.race([show(await host.piece()), skipped]);
     plate.toggleAttribute('data-on', false);
-    await wait(still ? 0 : LEAVE);
+    await wait(still() ? 0 : LEAVE);
   } finally {
     over.abort();
     await host.done();
