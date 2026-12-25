@@ -9,12 +9,14 @@ when moving, resizing or showing it.
 
 On Windows, see-through windows are therefore handed to `pywebview` with `transparent=False` and given
 per-pixel DWM composition and non-activating Win32 placement through a `BrowserForm` subclass. Other
-systems go straight to `pywebview` unchanged.
+systems go straight to `pywebview` unchanged; on macOS Tab is then let reach every control (`panel_keys.py`).
 """
 import ctypes
 import sys
 import threading
 import weakref
+
+import panel_keys
 
 GWL_EXSTYLE = -20
 WS_EX_TOPMOST = 0x00000008
@@ -70,7 +72,10 @@ def create_window(*args, platform=sys.platform, **options):
     import webview
 
     if platform != "win32" or not options.get("transparent"):
-        return webview.create_window(*args, **options)
+        window = webview.create_window(*args, **options)
+        if platform == "darwin":
+            panel_keys.watch(window)
+        return window
     adjusted = {**options, "transparent": False, "background_color": "#000000"}
     with _LOCK:
         _PENDING += 1
