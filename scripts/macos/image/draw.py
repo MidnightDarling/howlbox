@@ -6,6 +6,7 @@ Run it on a Mac after changing window.html, icon.html or what belongs to them, a
 drawn.sha256 with the change. The build only takes them as they are. It needs Google Chrome, or another Chromium named
 by CHROME; one that does not know `corner-shape` would give the icon plain round corners. Chrome 156 was used.
 """
+from contextlib import suppress
 from functools import partial
 from hashlib import sha256
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -18,8 +19,8 @@ from threading import Thread
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent.parent
-# How long Chrome is given for one picture, in seconds.
-PATIENCE = 60
+# How long Chrome is given for one picture, and then to end, in seconds.
+PATIENCE, FAREWELL = 60, 5
 CHROME = os.environ.get("CHROME", "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")
 
 # Everything the pictures are drawn from, and the file that says what it was when they were drawn.
@@ -54,16 +55,21 @@ def chrome(folder, *options):
     return [CHROME, "--headless=new", f"--user-data-dir={folder / 'profile'}", "--hide-scrollbars", *options]
 
 
+def whole(picture, page):
+    """The picture, if it is a PNG from its first byte to its last. A half one must not take the place of a good one."""
+    if not (picture.startswith(b"\x89PNG\r\n\x1a\n") and picture.endswith(b"IEND\xaeB`\x82")):
+        raise SystemExit(f"Chrome made no whole picture of {page}.")
+    return picture
+
+
 def icon(folder, address):
     """The icon as a photograph of its page, see-through where nothing is drawn."""
     target = folder / "icon.png"
-    subprocess.run(chrome(folder, "--window-size=1024,1024", "--force-device-scale-factor=1", "--default-background-color=00000000",
-                          f"--screenshot={target}", f"{address}/icon.html"), capture_output=True, timeout=PATIENCE)
-    # Not Chrome's word on how it ended: on its way out it now and then hangs and stops itself, with the picture long written.
-    picture = target.read_bytes() if target.is_file() else b""
-    if not picture.endswith(b"IEND\xaeB`\x82"):
-        raise SystemExit("Chrome made no whole picture of icon.html.")
-    return picture
+    # What counts is the picture and not how Chrome ended: on its way out it now and then hangs, with the picture long written.
+    with suppress(subprocess.TimeoutExpired):
+        subprocess.run(chrome(folder, "--window-size=1024,1024", "--force-device-scale-factor=1", "--default-background-color=00000000",
+                              f"--screenshot={target}", f"{address}/icon.html"), capture_output=True, timeout=PATIENCE)
+    return whole(target.read_bytes() if target.is_file() else b"", "icon.html")
 
 
 def window(folder, address, drawn):
@@ -71,12 +77,16 @@ def window(folder, address, drawn):
     page = subprocess.Popen(chrome(folder, "--remote-debugging-port=0", f"{address}/window.html?photograph"),
                             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     try:
-        return drawn.get(timeout=PATIENCE)
+        return whole(drawn.get(timeout=PATIENCE), "window.html")
     except Empty:
         raise SystemExit("window.html handed in no picture.") from None
     finally:
         page.terminate()
-        page.wait()
+        try:
+            page.wait(timeout=FAREWELL)
+        except subprocess.TimeoutExpired:
+            page.kill()
+            page.wait()
 
 
 def main():
