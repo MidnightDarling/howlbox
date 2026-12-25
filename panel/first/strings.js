@@ -24,6 +24,26 @@ export const TEXTS = {
     },
     connect: '连接',
   },
+  'zh-TW': {
+    enter: '去聽牠們',
+    apps: '這台電腦上的 App',
+    state: (name, on) => `${name}，${on ? '已連接' : '未連接'}`,
+    replies: 'Agent 回覆',
+    usageHere: '顯示本機用量',
+    read: { grok: { replies: 'Grok Bot 回覆', usageHere: '顯示 Grok Bot 用量' }, muse: { replies: '主要聊天室、名字和頭像' } },
+    places: { claude: 'Agent 回覆', duet: '包含 Duet 和 Projects', needs: '需要 Mac 版 App', none: '沒有紀錄' },
+    usageAsks: '連網顯示即時用量',
+    usagePlans: {
+      hermes: {
+        line: '連網顯示 Kimi 用量',
+      },
+      muse: {
+        line: '顯示 Muse 用量',
+        tip: '連網，需登入 muse.ai',
+      },
+    },
+    connect: '連接',
+  },
   en: {
     enter: 'Hear them',
     apps: 'The apps on this computer',

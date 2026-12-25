@@ -330,7 +330,7 @@ test('a tool that cannot answer until the user did something is told of with the
     const root = document.createElement('div');
     root.append(...card.nodes);
     const said = () => root.querySelector('.uask').children[1].textContent;
-    for (const code of ['zh-CN', 'en', 'de']) {
+    for (const code of ['zh-CN', 'zh-TW', 'en', 'de']) {
       const words = stringsFor(code);
       const flip = () => [root.querySelector('.usw').hidden, root.querySelector('.usw').getAttribute('aria-checked')];
       // The tool is only run with leave, so it is only ever stuck with leave: the switch stays beside the words, on.
@@ -356,6 +356,7 @@ test('both vendor switches tell the user before pressing that querying goes onli
   askRoot.append(...ask.nodes);
   for (const [code, visible, aria] of [
     ['zh-CN', '通过 Codex 联网查询用量', '通过 Codex 联网查询 GPT 的用量'],
+    ['zh-TW', '透過 Codex 連網查詢用量', '透過 Codex 連網查詢 GPT 的用量'],
     ['en', 'Query usage online via Codex', 'Query GPT usage online via Codex'],
     ['de', 'Nutzung online über Codex abfragen', 'Nutzung von GPT online über Codex abfragen'],
   ]) {

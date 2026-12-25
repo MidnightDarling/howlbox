@@ -1,6 +1,6 @@
 # Abo-Nutzung
 
-[English](usage.md) · [简体中文](usage.zh-CN.md) · **[Deutsch](usage.de.md)** · [Zurück zur README](../README.de.md)
+[English](usage.md) · [简体中文](usage.zh-CN.md) · [繁體中文](usage.zh-TW.md) · **[Deutsch](usage.de.md)** · [Zurück zur README](../README.de.md)
 
 Howlbox kann auch auslesen, wie viel deines Abos du verbraucht hast. Die Werte erscheinen in der Ansicht **USAGE** des [Panels](../README.de.md#macos).
 

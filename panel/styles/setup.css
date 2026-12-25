@@ -231,6 +231,10 @@
   --opt: 45px;
 }
 
+.seg.names {
+  --opt: 65px;
+}
+
 .seg-key {
   position: absolute;
   top: 2px;
