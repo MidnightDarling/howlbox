@@ -87,6 +87,11 @@ def allowing(prefs, app):
     return {**prefs, "usage_allowed": [*names, feeds.NAMES[app]] if feeds.NAMES[app] not in names else names}
 
 
+def forbidding(prefs, app):
+    """`prefs` with one app, given by its place in feeds.NAMES, no longer allowed to ask its vendor for usage. It stays connected."""
+    return {**prefs, "usage_allowed": [name for name, on in zip(feeds.NAMES, allowed(prefs)) if on and name != feeds.NAMES[app]]}
+
+
 def choosing(prefs, app, on, asking):
     """`prefs` with one app, given by its place in feeds.NAMES, connected or not, and with or without leave to ask its vendor.
 

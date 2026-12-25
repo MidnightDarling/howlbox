@@ -140,31 +140,86 @@ const signsInHere = (card, text) => card.signingIn === true || (card.signedOut =
 /** What the switch for asking does, in full: through which tool, and whose usage. Hermes has none of its own; it is asked for that of a plan it runs on. */
 const askWords = ({ app }, text) => text.askOnlineOf(text.plans?.[app.id] ?? app.name, text.tools?.[app.id]);
 
-/** What a card says of the vendor's tool in the place of its switch, or beside it: what the user has to do for it, that there is no limit to show yet, or that it can be asked. */
+/** The words that offer the switch, where nothing else is to be said of the vendor's tool. */
+const offerWords = (card, text) => (text.plans?.[card.app.id] ? askWords(card, text) : text.askOnline(text.tools?.[card.app.id]));
+
+/** What a card says of the vendor's tool beside its switch: what the user has to do for it, that there is no limit to show yet, or that it can be asked. */
 function toolWords(card, text) {
-  const tool = text.tools?.[card.app.id];
   if (card.signingIn) return text.signingIn(card.app.name);
   if (signsInHere(card, text)) return text.signInHere(card.app.name);
   if (card.signedOut) return text.signedOut(text.signIn[card.app.id]);
   if (card.tooOld) return text.tooOld(text.update[card.app.id]);
   if (card.waits) return text.noLimit;
-  return text.plans?.[card.app.id] ? askWords(card, text) : text.askOnline(tool);
+  return offerWords(card, text);
+}
+
+/** Whether the app's vendor may be asked: the user gave the leave, and has not taken it back. */
+const asks = (card) => card.onRequest === true || card.waits === true;
+
+/**
+ * The switch that is the permission. It stays where it was pressed and is on for as long as the vendor may be asked, also
+ * while the vendor's tool cannot answer or nobody has signed in: pressed again, it takes the permission back, and the app
+ * stays connected. Signing in has a key of its own beside it (`signInKey`).
+ */
+function askSwitch(appId, env) {
+  let on = false;
+  const node = el('button', { type: 'button', class: 'usw', role: 'switch', 'aria-checked': 'false', on: { click: () => (on ? env.takeBack(appId) : env.allow(appId)) } }, el('i'));
+  /** `said` is what stands beside it. */
+  const update = (card, text, said) => {
+    on = asks(card) || card.signingIn === true;
+    flag(node, 'aria-checked', on);
+    mark(node, 'aria-label', askWords(card, text));
+    // Where the words beside it tell of something else, the pointer is told what the switch is.
+    mark(node, 'title', said === offerWords(card, text) ? null : askWords(card, text));
+  };
+  return { node, update };
 }
 
 /**
- * The line that offers to ask the app's vendor as well: its switch is the permission. Given, it says that no limit is known until there is
- * an answer to show, and says what to do where the tool cannot answer without that.
+ * The key that opens the window to sign in, for an app the user signs in to in a window of ours: there while the vendor may be
+ * asked and nobody is signed in, and while that window is open, when a press brings it to the front. The window opens it when
+ * it is told again of a leave that stands (`allow`). It is one of the panel's text keys, as at the foot of setup.
+ */
+function signInKey(appId, env) {
+  const node = el('button', { type: 'button', class: 'tl out', hidden: true, on: { click: () => env.allow(appId) } });
+  const update = (card, text) => {
+    node.hidden = !(asks(card) && signsInHere(card, text));
+    say(node, text.signInKey);
+    mark(node, 'aria-label', text.signInTo(card.app.name));
+  };
+  return { node, update };
+}
+
+/**
+ * What stands beside the switch, the key to sign in, the switch, and what a reader of the screen hears of them: both kinds of card
+ * have these. Where the window could not keep a press on one of them (`env.unkept`), the words say that in the place of what they said.
+ */
+function askParts(appId, env) {
+  const words = el('span');
+  const key = signInKey(appId, env);
+  const flip = askSwitch(appId, env);
+  const heard = el('span', { class: 'heard', role: 'status' });
+  const update = (card, text) => {
+    const lost = env.unkept?.(appId) === true;
+    const said = lost ? text.notSaved : toolWords(card, text);
+    say(words, said);
+    say(heard, lost ? said : '');
+    key.update(card, text);
+    flip.update(card, text, said);
+  };
+  return { nodes: [words, key.node, flip.node, heard], update };
+}
+
+/**
+ * The line that offers to ask the app's vendor as well: its switch is the permission, and stays on the line once it is given.
+ * Until there is an answer to show the line says that no limit is known, and where the tool cannot answer, what it needs.
  */
 export function askLine(appId, env) {
-  const words = el('span');
-  const flip = el('button', { type: 'button', class: 'usw', role: 'switch', 'aria-checked': 'false', on: { click: () => env.allow(appId) } }, el('i'));
-  const node = el('div', { class: 'uask uask-live' }, words, flip);
+  const parts = askParts(appId, env);
+  const node = el('div', { class: 'uask uask-live' }, ...parts.nodes);
   const update = (card, text) => {
-    node.hidden = !card.canAsk && !card.waits && !helpless(card);
-    flip.hidden = !card.canAsk && !signsInHere(card, text);
-    say(words, toolWords(card, text));
-    flag(flip, 'aria-checked', card.signingIn === true);
-    mark(flip, 'aria-label', askWords(card, text));
+    node.hidden = !card.canAsk && !asks(card) && !helpless(card);
+    parts.update(card, text);
   };
   return { node, update };
 }
@@ -187,7 +242,8 @@ export function quotaCard(appId, env) {
   const update = (card, text) => {
     face.update(card, text);
     refresh.node.hidden = !card.onRequest;
-    mark(refresh.node, 'aria-label', text.refresh(card.app.name));
+    // A key is read out by its label alone, and the age under the pointer is never seen by a reader of the screen: the label says it as well.
+    mark(refresh.node, 'aria-label', [text.refresh(card.app.name), card.updated].filter(Boolean).join(', '));
     say(refresh.age, card.updated);
     say(daysName, text.lastDays);
     say(daysSum, card.days?.total ?? '');
@@ -218,18 +274,11 @@ export function agentsCard(appId) {
   return { nodes: [node], update };
 }
 
-/** The inside of the card of an app that has nothing to show yet: one switch, which is the permission. Once it is given, the card says that there is no limit to show yet, or what the tool needs for one. */
+/** The inside of the card of an app that has nothing to show yet: one switch, which is the permission. Once it is given, the card says that there is no limit to show yet, or what the tool needs for one, and the switch stays, on. */
 export function askCard(appId, env) {
   const face = figure(appId);
   face.light(false);
-  const words = el('span');
-  const flip = el('button', { type: 'button', class: 'usw', role: 'switch', 'aria-checked': 'false', on: { click: () => env.allow(appId) } }, el('i'));
-  const node = el('div', { class: 'uask' }, el('span', { class: 'gslot' }, face.node), words, flip);
-  const update = (card, text) => {
-    flip.hidden = !signsInHere(card, text) && (card.waits === true || helpless(card));
-    say(words, toolWords(card, text));
-    flag(flip, 'aria-checked', card.signingIn === true);
-    mark(flip, 'aria-label', askWords(card, text));
-  };
-  return { nodes: [node], update };
+  const parts = askParts(appId, env);
+  const node = el('div', { class: 'uask' }, el('span', { class: 'gslot' }, face.node), ...parts.nodes);
+  return { nodes: [node], update: parts.update };
 }

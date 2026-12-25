@@ -104,6 +104,37 @@ test('a save that failed altogether is a reason too, but only where starting at 
   assert.deepEqual([settings.startup, ui.refused], [false, { stays: false, why: 'failed' }]);
 });
 
+test('a setting that could not be kept is taken back, and the page knows that something was not kept', async (t) => {
+  const world = panel(t, raw, true);
+  assert.equal(world.store.get().ui.unsaved, null);
+  world.refuse = true;
+  world.set({ volume: 30 });
+  await world.rest();
+  const first = world.store.get().ui.unsaved;
+  assert.deepEqual([world.store.get().settings.volume, first === null], [55, false]);
+  const onItsWay = [];
+  world.meanwhile = () => onItsWay.push(world.store.get().ui.unsaved);
+  world.set({ wake: false });
+  await world.rest();
+  assert.deepEqual(onItsWay, [null], 'the next change takes the word away as it is sent, so that one lost after another is said anew');
+  assert.notEqual(world.store.get().ui.unsaved, first, 'each time is one of its own: said once, it can be said again');
+  world.refuse = false;
+  world.set({ volume: 40 });
+  await world.rest();
+  assert.deepEqual([world.store.get().settings.volume, world.store.get().ui.unsaved], [40, null], 'the next one that is kept takes the word away');
+});
+
+test('starting at login says under its own line why it stayed as it was, so nothing more is said of it', async (t) => {
+  const world = panel(t, { ...raw, settings: { ...raw.settings, startup: false } }, true, { ...raw.settings, startup: false });
+  world.refuse = true;
+  world.set({ startup: true });
+  await world.rest();
+  assert.deepEqual([world.store.get().ui.refused?.why, world.store.get().ui.unsaved], ['failed', null]);
+  world.set({ startup: true, volume: 30 });
+  await world.rest();
+  assert.notEqual(world.store.get().ui.unsaved, null, 'but another setting lost with it is told of');
+});
+
 test('once it can be done after all the reason is gone, and another setting does not take it away', async (t) => {
   const world = withStartup(t, false, 'denied');
   world.set({ startup: true });

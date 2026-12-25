@@ -115,6 +115,26 @@ export function withLeave(state, id) {
   };
 }
 
+/** What an entry says of a vendor's tool that could not answer. It is said only for as long as the tool may be asked. */
+const OF_THE_TOOL = ['signedOut', 'signingIn', 'tooOld'];
+
+/**
+ * The state once that switch was pressed while it was on: the leave is taken back, nobody is asked for the app any more, and
+ * its card offers the switch again. Figures stay in sight: the page cannot tell which of them the vendor told, and the
+ * window's next snapshot leaves those out. An app with none to show has nothing left that needed no leave.
+ */
+export function withoutLeave(state, id) {
+  const entry = state.usage[id];
+  if (!entry) return state;
+  const kept = Object.fromEntries(Object.entries(entry).filter(([name]) => !OF_THE_TOOL.includes(name)));
+  const figures = Array.isArray(entry.windows) && entry.windows.length > 0;
+  return {
+    ...state,
+    usageAllowed: figures ? state.usageAllowed : Object.fromEntries(Object.entries(state.usageAllowed).filter(([app]) => app !== id)),
+    usage: { ...state.usage, [id]: { ...kept, askable: true, onRequest: false } },
+  };
+}
+
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 
 /**

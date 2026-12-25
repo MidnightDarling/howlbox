@@ -154,6 +154,17 @@ class LeaveTakenBack(Case):
         panel.allow("ag")
         self.assertEqual(self.shown(panel), [], "connected and allowed again, it starts from nothing")
 
+    def test_switching_the_asking_off_drops_it_as_well_and_leaves_the_app_connected(self):
+        self.settings(**LEAVE)
+        self.told(window(27.0))
+        panel = self.panel(Tool())
+        self.assertEqual(self.shown(panel), [27.0])
+        panel.take_back("ag")
+        self.assertFalse(self.file.exists(), "at once, not with the next look")
+        self.assertEqual(panel.on_file()["visible"], [NAME])
+        self.assertEqual(self.shown(panel), [])
+        self.assertEqual(self.shown(self.panel(Tool())), [], "and the start after that has nothing of it")
+
     def test_disconnecting_it_on_the_first_run_does_the_same(self):
         self.settings(**LEAVE)
         self.told(window(27.0))

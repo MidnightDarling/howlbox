@@ -43,6 +43,8 @@ export const host = {
   hall: () => ask('hall'),
   /** Let one app ask its vendor for its usage: the user has switched it on. */
   allow: (app) => ask('allow', app),
+  /** Let it ask no longer: the user has switched it off. The app stays connected. */
+  takeBack: (app) => ask('take_back', app),
   /** Ask one allowed app's vendor for fresh usage figures now. */
   refresh: (app) => ask('refresh', app),
   /** Look now for a newer version. Answers `{ update }`, as a snapshot tells it, or false where no answer could be had. */

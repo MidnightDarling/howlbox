@@ -193,10 +193,10 @@ test('the card without an allowance has a skyline for a ruler, and the switch on
   assert.equal(root.querySelector('.rf'), null, 'nothing on it measures an allowance');
   assert.equal(root.querySelector('.urf'), null, 'and there is nothing to refresh');
   assert.match(root.querySelector('.ubtn').getAttribute('aria-label'), /^Antigravity 的用量, 近 7 天: .*, 本机统计$/);
-  const line = () => { const node = root.querySelector('.uask-live'); return [node.hidden, node.children[0].textContent, node.children[1].hidden]; };
+  const line = () => { const node = root.querySelector('.uask-live'); return [node.hidden, node.children[0].textContent, node.querySelector('.usw').hidden]; };
   assert.deepEqual(line(), [false, '通过 agy 联网查询用量', false]);
   update(local({ ...entry, askable: false, onRequest: true }, zh, 'zh-CN'));
-  assert.deepEqual(line(), [false, zh.noLimit, true], 'allowed: the line says so until the answer comes');
+  assert.deepEqual([line(), root.querySelector('.uask-live .usw').getAttribute('aria-checked')], [[false, zh.noLimit, false], 'true'], 'allowed: the line says so until the answer comes, and its switch stays, on');
   update(local({ ...entry, askable: false }, zh, 'zh-CN'));
   assert.equal(line()[0], true, 'nobody to ask');
 });
