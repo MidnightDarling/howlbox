@@ -199,9 +199,9 @@ Not one of the birds can see the shape. You can.
 
 Click the figure on the panel or enter through **Setup**. Use `←` and `→` to walk the hall, `Enter` to step closer, `Z` to read the characters and `Esc` to step back.
 
-<a href="docs/screenshots/en-hall.webp"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/hall.png"><img src="docs/screenshots/en-hall.webp" width="100%" alt="A walk through the opening exhibition, from the astrolabe to an empty stage with a single microphone."></picture></a>
+<a href="docs/screenshots/en-hall.webp"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/hall.png"><img src="docs/screenshots/en-hall.webp" width="100%" alt="A walk through the hall. A line is said at the door, a word at a time: WHO, DESPITE EVERYTHING, KEPT TALKING. Then the light goes from the sunflower of Something That Held Still past every piece to an empty stage with a single microphone."></picture></a>
 
-<p align="center"><sub>The opening exhibition in 2.0.0 · 10 works by 8 artists</sub></p>
+<p align="center"><sub>The hall · 10 works by 8 artists</sub></p>
 
 The whale at the top of this page joined the gallery after 2.0.0. To bring it home now, save [the raw ASCII file](gallery/before-the-second-tap.howl.txt) in [your gallery folder](docs/gallery.md#leave-a-piece). The panel plays it in monochrome. The blue and gold edition lives here.
 
