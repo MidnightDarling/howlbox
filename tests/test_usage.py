@@ -313,7 +313,7 @@ class TestTheCommandTheManualGives(unittest.TestCase):
     """
 
     ROOT = Path(__file__).resolve().parent.parent
-    MANUALS = ("docs/usage.md", "docs/usage.de.md", "docs/usage.zh-CN.md")
+    MANUALS = ("docs/usage.md", "docs/usage.de.md", "docs/usage.zh-CN.md", "docs/usage.zh-TW.md")
     NAMED = re.compile(r"-B '/path/to/howlbox/([^']+)'")
 
     def named(self, manual):

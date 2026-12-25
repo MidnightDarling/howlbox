@@ -1,6 +1,6 @@
 # 开机画与展馆
 
-[English](gallery.md) · **[简体中文](gallery.zh-CN.md)** · [Deutsch](gallery.de.md) · [返回 README](../README.zh-CN.md)
+[English](gallery.md) · **[简体中文](gallery.zh-CN.md)** · [繁體中文](gallery.zh-TW.md) · [Deutsch](gallery.de.md) · [返回 README](../README.zh-CN.md)
 
 新面板从打开的第一秒起就有字符画。这一页讲怎么看画，以及怎么把自己的画放进去。
 

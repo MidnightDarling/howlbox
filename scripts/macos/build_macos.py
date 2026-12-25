@@ -30,11 +30,12 @@ SHARED = ROOT / "src" / "howlbox"
 sys.path.insert(0, str(SHARED))
 
 from alerts import VERSION  # noqa: E402
+import disk_window  # noqa: E402
 
 NAME = "Howlbox"
 IDENTIFIER = "io.github.midnightdarling.howlbox"
 ENTRY = ROOT / "panel" / "packaged.py"
-PICTURE = ROOT / "panel" / "icon" / "agent-inbox.png"
+PICTURE = HERE / "image" / "icon.png"
 PINS = HERE / "requirements-macos-app.txt"
 WORK = ROOT / "build" / "macos"
 DIST = ROOT / "dist"
@@ -153,7 +154,7 @@ def strangers(files, owner, home=ROOT, python=None):
 
 
 def icon(folder):
-    """The app's icon, made from the Dock picture with the system's own tools."""
+    """The app's icon in every size, made from its picture with the system's own tools."""
     pictures = folder / f"{NAME}.iconset"
     shutil.rmtree(pictures, ignore_errors=True)
     pictures.mkdir(parents=True)
@@ -208,7 +209,11 @@ def assemble(Analysis, PYZ, EXE, COLLECT, BUNDLE):
     built_for = os.environ.get(ARCH) or platform.machine()
     known = tracked()
     files = shipped(name for name in known if name in ALONE or name.startswith(tuple(f"{folder}/" for folder in FOLDERS)))
-    found_at = {name: lying(ROOT / name) for name in files}
+    drawn = [picture.relative_to(ROOT).as_posix() for picture in (PICTURE, disk_window.PICTURE)]
+    unknown = [name for name in drawn if name not in known]
+    if unknown:
+        raise SystemExit("The app would hold pictures that git does not track: " + ", ".join(unknown))
+    found_at = {name: lying(ROOT / name) for name in (*files, *drawn)}
     gone = [name for name, what in found_at.items() if what == "missing"]
     if gone:
         raise SystemExit("Tracked, but not in the working folder: " + ", ".join(gone))
@@ -219,7 +224,7 @@ def assemble(Analysis, PYZ, EXE, COLLECT, BUNDLE):
         raise SystemExit("Tracked, but not a plain file, so what would go in is not what git tracks: " + ", ".join(odd))
     modules = sorted(Path(name).stem for name in files if re.fullmatch(r"panel/[^/]+\.py", name))
     found = Analysis([str(ENTRY)], pathex=[str(ROOT / "panel"), str(SHARED), str(ROOT)], hiddenimports=modules, excludes=list(EXCLUDED),
-                     datas=[(str(ROOT / name), str(Path(name).parent)) for name in files] + [(str(WORK / "Notices.txt"), ".")])
+                     datas=[(str(ROOT / name), str(Path(name).parent)) for name in files] + [(str(WORK / "Notices.txt"), "."), (str(disk_window.PICTURE), ".")])
     gathered = [os.path.realpath(file) for _, file, _ in (*found.pure, *found.binaries, *found.datas)]
     extra, missing = strangers(gathered, owners())
     if extra or missing:
@@ -268,14 +273,15 @@ def image_path(kind):
 
 
 def disk_image(app, target):
-    """A disk image holding the app and a link to the Applications folder, to install it by dragging."""
+    """A disk image holding the app and a link to the Applications folder, in a window laid out for dragging the one to the other."""
     stage = WORK / "image"
     shutil.rmtree(stage, ignore_errors=True)
     stage.mkdir(parents=True)
     # ditto keeps the app's links and its seal.
     run("/usr/bin/ditto", app, stage / app.name)
     (stage / "Applications").symlink_to("/Applications")
-    run("/usr/bin/hdiutil", "create", "-volname", NAME, "-srcfolder", stage, "-format", "UDZO", "-ov", target, capture_output=True)
+    (stage / ".DS_Store").write_bytes(disk_window.layout(NAME, app.name))
+    run("/usr/bin/hdiutil", "create", "-volname", NAME, "-srcfolder", stage, "-fs", "HFS+", "-format", "UDZO", "-ov", target, capture_output=True)
     return target
 
 
