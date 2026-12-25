@@ -159,7 +159,7 @@ const asks = (card) => card.onRequest === true || card.waits === true;
 /**
  * The switch that is the permission. It stays where it was pressed and is on for as long as the vendor may be asked, also
  * while the vendor's tool cannot answer or nobody has signed in: pressed again, it takes the permission back, and the app
- * stays connected. Given anew, it is what opens the window to sign in where there is one.
+ * stays connected. Signing in has a key of its own beside it (`signInKey`).
  */
 function askSwitch(appId, env) {
   let on = false;
@@ -176,11 +176,27 @@ function askSwitch(appId, env) {
 }
 
 /**
- * What stands beside the switch, the switch, and what a reader of the screen hears of them: both kinds of card have these. Where
- * the window could not keep a press on the switch (`env.unkept`), the words say that in the place of what they said.
+ * The key that opens the window to sign in, for an app the user signs in to in a window of ours: there while the vendor may be
+ * asked and nobody is signed in, and while that window is open, when a press brings it to the front. The window opens it when
+ * it is told again of a leave that stands (`allow`). It is one of the panel's text keys, as at the foot of setup.
+ */
+function signInKey(appId, env) {
+  const node = el('button', { type: 'button', class: 'tl out', hidden: true, on: { click: () => env.allow(appId) } });
+  const update = (card, text) => {
+    node.hidden = !(asks(card) && signsInHere(card, text));
+    say(node, text.signInKey);
+    mark(node, 'aria-label', text.signInTo(card.app.name));
+  };
+  return { node, update };
+}
+
+/**
+ * What stands beside the switch, the key to sign in, the switch, and what a reader of the screen hears of them: both kinds of card
+ * have these. Where the window could not keep a press on one of them (`env.unkept`), the words say that in the place of what they said.
  */
 function askParts(appId, env) {
   const words = el('span');
+  const key = signInKey(appId, env);
   const flip = askSwitch(appId, env);
   const heard = el('span', { class: 'heard', role: 'status' });
   const update = (card, text) => {
@@ -188,9 +204,10 @@ function askParts(appId, env) {
     const said = lost ? text.notSaved : toolWords(card, text);
     say(words, said);
     say(heard, lost ? said : '');
+    key.update(card, text);
     flip.update(card, text, said);
   };
-  return { words, flip: flip.node, heard, update };
+  return { nodes: [words, key.node, flip.node, heard], update };
 }
 
 /**
@@ -199,7 +216,7 @@ function askParts(appId, env) {
  */
 export function askLine(appId, env) {
   const parts = askParts(appId, env);
-  const node = el('div', { class: 'uask uask-live' }, parts.words, parts.flip, parts.heard);
+  const node = el('div', { class: 'uask uask-live' }, ...parts.nodes);
   const update = (card, text) => {
     node.hidden = !card.canAsk && !asks(card) && !helpless(card);
     parts.update(card, text);
@@ -262,6 +279,6 @@ export function askCard(appId, env) {
   const face = figure(appId);
   face.light(false);
   const parts = askParts(appId, env);
-  const node = el('div', { class: 'uask' }, el('span', { class: 'gslot' }, face.node), parts.words, parts.flip, parts.heard);
+  const node = el('div', { class: 'uask' }, el('span', { class: 'gslot' }, face.node), ...parts.nodes);
   return { nodes: [node], update: parts.update };
 }

@@ -58,7 +58,7 @@ test('every kind of card is drawn, and takes the place of the one before it', (t
   }
 });
 
-const line = (root) => { const node = root.querySelector('.uask-live'); return [node.children[0].textContent, node.children[1].hidden]; };
+const line = (root) => { const node = root.querySelector('.uask-live'); return [node.children[0].textContent, node.querySelector('.usw').hidden]; };
 
 test('the switch on the card of what was done here gives the leave, and the card says so until the answer comes', async (t) => {
   const asked = [];
@@ -270,6 +270,54 @@ test('a Muse that nobody signed in to is still asked, so its switch is on and a 
   root.querySelector('.usw').click();
   await moment();
   assert.deepEqual([allowed, taken], [['muse'], ['muse', 'muse']], 'while the window is open, too');
+});
+
+/** The key to sign in on the card on screen: whether it is there, what it reads and what a reader of the screen is told. */
+const signIn = (root) => { const key = root.querySelector('.uask .tl'); return [!key.hidden, key.textContent, key.getAttribute('aria-label')]; };
+
+test('where nobody is signed in to Muse a key beside the switch opens the window to sign in, with one press, and the switch stays on', async (t) => {
+  const [allowed, taken] = [[], []];
+  const { root, store, give } = mounted(t, { windows: [], onRequest: true, signedOut: true }, async (id) => allowed.push(id) > 0, { takeBack: async (id) => taken.push(id) > 0, app: { id: 'muse', name: 'Muse' } });
+  assert.deepEqual([signIn(root), flip(root)], [[true, zh.signInKey, zh.signInTo('Muse')], [zh.signInHere('Muse'), true, 'true']]);
+  const node = root.querySelector('.uask');
+  assert.deepEqual(node.children.filter((part) => part.tagName === 'button').map((part) => part.className), ['tl out', 'usw'], 'the key comes before the switch, as it is read');
+  root.querySelector('.uask .tl').click();
+  await moment();
+  assert.deepEqual([allowed, taken, flip(root), store.get().usageAllowed.muse], [['muse'], [], [zh.signInHere('Muse'), true, 'true'], true]);
+  give({ windows: [], onRequest: true, signedOut: true, signingIn: true }, true);
+  assert.deepEqual([signIn(root)[0], flip(root)[0]], [true, zh.signingIn('Muse')], 'while the window is open the key is still there');
+  root.querySelector('.uask .tl').click();
+  await moment();
+  assert.deepEqual([allowed, taken], [['muse', 'muse'], []], 'and a press brings that window to the front');
+  give({ ...told(300), signedOut: true }, true);
+  assert.deepEqual([signIn(root)[0], flip(root)[2]], [true, 'true'], 'under figures that have gone old, too');
+  give(told(0), true);
+  assert.equal(signIn(root)[0], false, 'signed in, there is no such key');
+});
+
+test('the key is only where the user signs in in a window of ours, and only while the vendor may be asked', async (t) => {
+  for (const [entry, app] of [[{ windows: [], onRequest: true, signedOut: true }, { id: 'claude', name: 'Claude Code' }], [{ windows: [], askable: true }, { id: 'muse', name: 'Muse' }], [{ windows: [], onRequest: true }, { id: 'muse', name: 'Muse' }], [{ windows: [], onRequest: true, tooOld: true }, { id: 'grok', name: 'Grok' }]]) {
+    const { root } = mounted(t, entry, undefined, { app });
+    assert.equal(signIn(root)[0], false, `${app.id}: ${JSON.stringify(entry)}`);
+  }
+  const { root } = mounted(t, { windows: [], onRequest: true, signedOut: true }, undefined, { app: { id: 'muse', name: 'Muse' } });
+  root.querySelector('.uask .usw').click();
+  await moment();
+  assert.deepEqual([signIn(root)[0], flip(root)[2]], [false, 'false'], 'the leave taken back, the key goes with it');
+});
+
+test('where the window could not carry the sign-in key out, the line says that it was not saved', async (t) => {
+  const { root } = mounted(t, { windows: [], onRequest: true, signedOut: true }, async () => false, { app: { id: 'muse', name: 'Muse' } });
+  root.querySelector('.uask .tl').click();
+  await moment();
+  assert.deepEqual([flip(root), signIn(root)[0]], [[zh.notSaved, true, 'true'], true]);
+});
+
+test('every language has the key\'s word and says whom it signs in to', () => {
+  for (const code of ['zh-CN', 'en', 'de']) {
+    const text = stringsFor(code);
+    assert.ok(text.signInKey && text.signInTo('Muse').includes('Muse') && text.signInTo('Muse') !== text.signInKey, code);
+  }
 });
 
 test('a press that follows another on the same switch reaches the window only once the first was answered', async (t) => {
