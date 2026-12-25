@@ -148,6 +148,20 @@ class Pieces(unittest.TestCase):
                 hall.HallBridge("en", theirs, None, None).hall()
             search.assert_called_once_with(theirs)
 
+    def test_two_of_ours_hang_first_and_the_others_follow_as_they_came(self):
+        ours = [{"id": name, "theirs": False} for name in ("a", *reversed(hall.FIRST), "b")]
+        # A piece of the user's own that bears one of those names does not lead.
+        pieces = [*ours, {"id": hall.FIRST[0] + "+", "theirs": True}, {"id": hall.FIRST[1], "theirs": True}]
+        hanging = hall.hung(pieces)
+        self.assertEqual([(piece["id"], piece["theirs"]) for piece in hanging],
+                         [(hall.FIRST[0], False), (hall.FIRST[1], False), ("a", False), ("b", False), (hall.FIRST[0] + "+", True), (hall.FIRST[1], True)])
+        self.assertEqual([piece["id"] for piece in pieces[:4]], ["a", *reversed(hall.FIRST), "b"], "the list that was given is left as it was")
+
+    def test_the_pieces_that_hang_first_are_in_our_gallery(self):
+        with patch.object(panel_gallery, "search", side_effect=lambda theirs: panel_gallery.gallery(panel_gallery.OWN)):
+            hanging = hall.HallBridge("en", False, None, None).hall()["pieces"]
+        self.assertEqual(tuple(piece["id"] for piece in hanging[:len(hall.FIRST)]), hall.FIRST)
+
 
 class Folder(unittest.TestCase):
     def test_the_folder_for_new_pieces_is_made_and_shown(self):

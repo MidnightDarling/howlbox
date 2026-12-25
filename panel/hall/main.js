@@ -3,7 +3,8 @@
 import { el, mark, picture } from '../scripts/dom.js';
 import { requests } from '../wake/requests.js';
 import { mountClose } from './close.js';
-import { neighbour, wayOut } from './model.js';
+import { asked, neighbour, wayOut } from './model.js';
+import { say } from './saying.js';
 import { TEXTS } from './strings.js';
 import { mountWall } from './wall.js';
 
@@ -27,16 +28,15 @@ function leaving(host) {
 
 /** The keys of the hall. One that is held down does not step out twice or flicker between two views. */
 function listen({ out, walk, read, reading }) {
-  const once = { Escape: out, z: read };
-  const held = { ArrowLeft: () => walk(-1), ArrowRight: () => walk(1) };
+  const acts = { out, read, back: () => walk(-1), on: () => walk(1) };
   document.addEventListener('keydown', (event) => {
     if (event.metaKey || event.ctrlKey || event.altKey) return;
     const name = event.key.length === 1 ? event.key.toLowerCase() : event.key;
-    // While a piece is read closely, the arrow keys move about in it.
-    const act = once[name] ?? (reading() ? null : held[name]);
+    const act = asked(name, { saying: room.hasAttribute('data-saying'), reading: reading() });
     if (!act) return;
     event.preventDefault();
-    if (!event.repeat || name in held) act();
+    // A step is taken again while its key is held; the others are done once.
+    if (!event.repeat || act === 'back' || act === 'on') acts[act]();
   });
 }
 
@@ -44,9 +44,13 @@ async function open(host, leave, visitor) {
   const { language, pieces } = await host.hall();
   const text = TEXTS[language] ?? TEXTS.en;
   document.documentElement.lang = language in TEXTS ? language : 'en';
+  // The cross and the name over the hall both lead back to the panel, and say so. The name is the page's heading, and is
+  // told with the word that is seen, so that it can be asked for by it.
   const cross = room.querySelector('.light');
+  const home = document.getElementById('home');
   mark(cross, 'aria-label', text.leave);
-  cross.title = text.leave;
+  mark(home, 'aria-label', `HOWL, ${text.leave}`);
+  for (const key of [cross, home]) key.title = text.leave;
   await document.fonts.load('12px "JetBrains Mono"');
 
   let up = -1;
@@ -90,8 +94,11 @@ async function start() {
   const visitor = { out: leave, walk: () => {}, read: () => {}, reading: () => false };
   listen({ out: () => visitor.out(), walk: (by) => visitor.walk(by), read: () => visitor.read(), reading: () => visitor.reading() });
   room.querySelector('.lights').append(el('button', { type: 'button', class: 'light', on: { click: leave } }, picture(CROSS)));
+  document.getElementById('home').addEventListener('click', leave);
   try {
     await open(host, leave, visitor);
+    // The line at the door is said while the room comes out of the dark; the pieces follow it.
+    say(room, still);
     room.toggleAttribute('data-on', true);
     await host.here();
   } catch (error) {

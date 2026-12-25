@@ -66,6 +66,19 @@ export const wayOut = (up, reading) => {
   return reading ? 'reading' : 'piece';
 };
 
+/**
+ * What a key asks of the hall: 'out', 'read', 'back' or 'on', or nothing. While the line at the door is said, a key only
+ * brings the pieces (saying.js): it neither walks the corridor that cannot be seen yet nor leaves the hall. While a
+ * piece is read closely, the arrow keys move about in it.
+ */
+export function asked(name, { saying, reading }) {
+  if (saying) return null;
+  if (name === 'Escape') return 'out';
+  if (name === 'z') return 'read';
+  if (reading) return null;
+  return { ArrowLeft: 'back', ArrowRight: 'on' }[name] ?? null;
+}
+
 /** The piece `by` places along from `index`; before the first piece stands the entrance, at -1. */
 export const neighbour = (index, by, count) => Math.max(0, Math.min(count - 1, index + by));
 

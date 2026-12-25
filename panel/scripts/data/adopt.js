@@ -80,6 +80,9 @@ function reply(raw, faces) {
   };
 }
 
+/** How far the panel can be seen through at most, in percent: the same as in panel_prefs.py. */
+export const CLEAREST = 10;
+
 /** The settings the window gave, each one that makes no sense at its default. */
 export function settings(raw) {
   const given = record(raw);
@@ -94,6 +97,8 @@ export function settings(raw) {
     wake: typeof given.wake === 'boolean' ? given.wake : true,
     // The figure on the panel's top edge stands there until the user sends it away.
     perch: typeof given.perch === 'boolean' ? given.perch : true,
+    // How far the panel can be seen through, in percent: not at all until the user wants it.
+    clear: Number.isInteger(given.clear) && given.clear >= 0 && given.clear <= CLEAREST ? given.clear : 0,
     // Newer versions are looked for until the user switches it off.
     updates: typeof given.updates === 'boolean' ? given.updates : true,
     sound: typeof given.sound === 'boolean' ? given.sound : true,

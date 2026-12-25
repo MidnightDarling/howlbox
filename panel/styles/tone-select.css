@@ -1,5 +1,4 @@
-/* Choosing an app's sound: a glass trigger, and a drawer that opens under (or over) it where the
-   chosen row is a raised card with a white check key. */
+/* Choosing an app's sound: its shape and its name, and a drawer that opens under (or over) them, where the chosen row is lit. */
 .sel {
   position: relative;
   display: inline-flex;
@@ -10,47 +9,33 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  width: 186px;
+  width: 176px;
   height: 34px;
   box-sizing: border-box;
-  padding: 0 11px 0 13px;
+  padding: 0;
   border: 0;
-  border-radius: 17px;
-  overflow: hidden;
-  color: rgb(var(--ink-rgb) / .9);
+  border-radius: 9px;
+  color: rgb(var(--ink-rgb) / .72);
   font-size: 13px;
   font-weight: 500;
   text-align: left;
-  background: linear-gradient(180deg, rgba(255, 255, 255, .075), rgba(255, 255, 255, .018) 55%, rgba(255, 255, 255, .04));
-  box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, .2), inset 0 -1px 0 rgba(255, 255, 255, .06), inset 0 0 0 1px rgba(255, 255, 255, .08), 0 8px 16px -8px rgba(0, 0, 0, .85);
-  transition: box-shadow .3s ease, transform .14s ease, opacity .3s ease;
+  background: none;
+  transition: color .25s ease, opacity .3s ease;
 }
 
-/* A sheen crosses the glass when the pointer arrives or the drawer opens. */
-.trig::after {
-  content: '';
-  position: absolute;
-  left: -60%;
-  top: 0;
-  width: 60%;
-  height: 100%;
-  pointer-events: none;
-  background: linear-gradient(112deg, rgba(255, 255, 255, 0) 30%, rgba(255, 255, 255, .14) 50%, rgba(255, 255, 255, 0) 70%);
-  transform: translateX(0);
-  transition: transform .9s var(--out);
-}
-
-.trig:hover::after,
-.trig.open::after {
-  transform: translateX(310%);
-}
-
-.trig:active {
-  transform: scale(.975);
-}
-
+.trig:hover,
 .trig.open {
-  box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, .38), inset 0 -1px 0 rgba(255, 255, 255, .08), inset 0 0 0 1px rgba(255, 255, 255, .14), 0 8px 16px -8px rgba(0, 0, 0, .85), 0 0 22px -6px rgba(255, 255, 255, .2);
+  color: var(--ink);
+}
+
+.trig .bar {
+  opacity: .62;
+  transition: opacity .25s ease;
+}
+
+.trig:hover .bar,
+.trig.open .bar {
+  opacity: 1;
 }
 
 .trig-name {
@@ -114,10 +99,10 @@
   width: 214px;
   box-sizing: border-box;
   padding: 6px;
-  border-radius: 20px;
+  border-radius: 18px;
   /* Solid: with nothing to blur what lies behind, any see-through here shows the lines below as ghosts. */
-  background: linear-gradient(180deg, #262629, #131315);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .09), inset 0 1px 0 rgba(255, 255, 255, .16), 0 30px 60px -18px rgba(0, 0, 0, .95), 0 10px 22px -10px rgba(0, 0, 0, .7);
+  background: linear-gradient(180deg, #1d1d1f, #121214);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .07), inset 0 1px 0 rgba(255, 255, 255, .2), 0 30px 60px -18px rgba(0, 0, 0, .95), 0 10px 22px -10px rgba(0, 0, 0, .7);
   opacity: 0;
   transform: translateY(-10px) scale(.96);
   transform-origin: 100% 0;
@@ -183,27 +168,24 @@
   right: 0;
   top: 0;
   z-index: 1;
-  height: 40px;
-  border-radius: 14px;
+  height: 36px;
+  border-radius: 12px;
   pointer-events: none;
-  background: linear-gradient(180deg, #27272a, #17171a);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .13), inset 0 0 0 1px rgba(255, 255, 255, .06), 0 0 0 1px rgba(0, 0, 0, .5), 0 14px 20px -8px rgba(0, 0, 0, .95), 0 22px 30px -18px rgba(0, 0, 0, .9);
-  transform: translateY(calc(var(--at, 0) * 36px - 2px));
-  transition: transform .46s cubic-bezier(.3, 1.25, .4, 1);
+  background: linear-gradient(90deg, rgb(var(--ink-rgb) / .075), rgb(var(--ink-rgb) / .025));
+  transform: translateY(calc(var(--at, 0) * 36px));
+  transition: transform .42s var(--glide);
 }
 
 .tick {
   position: absolute;
-  left: 9px;
+  left: 12px;
   top: 9px;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  background: var(--white-key);
-  box-shadow: inset 0 1px 0 #fff, inset 0 -1px 2px rgba(0, 0, 0, .18), 0 6px 14px -6px rgba(255, 255, 255, .45);
+  width: 18px;
+  height: 18px;
+  color: var(--ink);
 }
 
 .tick.land {

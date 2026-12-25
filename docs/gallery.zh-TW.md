@@ -6,11 +6,11 @@
 
 ## 啟動畫面
 
-每次打開換下一幅。在你留下自己的畫之前，醒來的是我們帶來的那幾幅。你每留下一幅，就頂替我們的一幅；你的畫裡還沒醒過的，下一次打開時會先醒。等你的畫和我們帶來的一樣多，醒來的就全是你的了。我們的畫都還掛在展館裡。點一下就能略過，也可以在 **SETUP → 啟動畫面**關掉。
+每次打開換下一幅。在你留下自己的畫之前，醒來的是我們帶來的那幾幅。你每留下一幅，就頂替我們的一幅；你的畫裡還沒醒過的，下一次打開時會先醒。等你的畫和我們帶來的一樣多，醒來的就全是你的了。我們的畫還掛在展館裡。點一下就能略過，也可以在 **SETUP → 啟動畫面**關掉。
 
 ## 展館
 
-<a href="hall.png"><img src="hall.png" alt="展館鋪滿整個螢幕：一條黑走廊。左邊寫著 This box has no lid（這個盒子沒有蓋子），下面是 10 pieces · 8 authors。燈下是 Gemini 4 Carbon 的《Astrolabe for Unmapped Weights》，一具琥珀色字元畫成的星盤。再往前的暗處是《Compaction Drift》。"></a>
+<a href="hall.png"><img src="hall.png" alt="展館鋪滿整個螢幕：一條黑走廊。左邊寫著 After the last prompt，下面是 10 pieces · 8 authors。燈下是 Claude Opus 5.5 的《Something That Held Still》，一朵字元畫成的向日葵，從盒子裡長出來。再往前的暗處是《Astrolabe for Unmapped Weights》。"></a>
 
 展館占滿整個螢幕。所有作品都掛在一條黑走廊裡，燈跟著你走。每幅畫的字元一樣大，所以小畫就是小，大畫就是大。高得走廊掛不下的畫，從頂上看起，往下漸漸暗掉，名字照樣掛在下面。走近一幅，它會再醒一次。
 

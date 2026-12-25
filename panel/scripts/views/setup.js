@@ -3,6 +3,7 @@
 
 import { arrange, el, flag, mark, picture, say } from '../dom.js';
 import { flatMark } from '../figures.js';
+import { CLEAREST } from '../data/adopt.js';
 import { host } from '../host.js';
 import { RANGES, setHidden } from '../model/inbox.js';
 import { tonesChanged } from '../model/tones.js';
@@ -14,13 +15,25 @@ import { foot } from './foot.js';
 import { scrollBody } from './inbox.js';
 import { toneSelect } from './tone-select.js';
 
-const CHECK = '<svg aria-hidden="true" width="12" height="12" viewBox="0 0 14 14"><path d="M3 7.4l2.7 2.7L11 4.6" fill="none" stroke="#0b0b0b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const CHECK = '<svg aria-hidden="true" width="12" height="12" viewBox="0 0 14 14"><path d="M3 7.4l2.7 2.7L11 4.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const MOTIONS = ['calm', 'rich'];
 const LANGUAGE_NAMES = Object.fromEntries(LANGUAGES.map((language) => [language.code, language.name]));
 
-const line = (...children) => el('div', { class: 'well line' }, ...children);
+const line = (...children) => el('div', { class: 'line' }, ...children);
 const section = (head, ...lines) => el('div', { class: 'sect' }, head, ...lines);
 const set = (store, fields) => store.set((state) => withSettings(state, fields));
+
+/**
+ * The way into the hall: HOWL, the word the hall is for and the name that stands over it, in the letters of the panel's
+ * name. Each letter is an element of its own, so the word can flicker through from its first to its last
+ * (styles/setup.css). The whole line can be pressed.
+ */
+function doorway() {
+  const letters = [...'HOWL'].map((letter) => el('i', { text: letter }));
+  const node = el('button', { type: 'button', class: 'doorway', on: { click: () => host.hall() } }, ...letters);
+  // A reader of the screen is told the word that is seen, then where it leads.
+  return { node, update: (name, does) => mark(node, 'aria-label', `HOWL, ${name}, ${does}`) };
+}
 
 /**
  * Why the system did not switch starting at login, said under its line until the switch changes or the setup view is left.
@@ -55,6 +68,9 @@ function general(store) {
   language.node.classList.add('names');
   const motionLabel = el('span', { class: 'line-label' });
   const motion = segment(MOTIONS, (value) => set(store, { motion: value }));
+  const clearLabel = el('span', { class: 'line-label' });
+  const clear = level((value) => set(store, { clear: value }), [0, CLEAREST]);
+  const clearFigure = el('span', { class: 'num vol' });
   const recentLabel = el('span', { class: 'line-label' });
   const recent = segment(Object.keys(RANGES), (value) => set(store, { recent: value }));
   // Five short words: each needs less room than the two or three of the lines above.
@@ -66,8 +82,8 @@ function general(store) {
   });
   const refusal = startupRefusal(switches.find(({ name }) => name === 'startup').node);
   const hallLabel = el('span', { class: 'line-label' });
-  const hall = el('button', { type: 'button', class: 'tl', on: { click: () => host.hall() } });
-  const node = section(cap, line(languageLabel, language.node), line(motionLabel, motion.node), line(recentLabel, recent.node), ...switches.map((entry) => entry.node), line(hallLabel, hall));
+  const hall = doorway();
+  const node = section(cap, line(languageLabel, language.node), line(motionLabel, motion.node), line(clearLabel, clear.node, clearFigure), line(recentLabel, recent.node), ...switches.map((entry) => entry.node), line(hallLabel, hall.node));
   const update = (state, text) => {
     const { settings } = state;
     say(cap, text.general);
@@ -75,10 +91,13 @@ function general(store) {
     language.update(settings.language, LANGUAGE_NAMES, text.language);
     say(motionLabel, text.motion);
     motion.update(settings.motion, text.motions, text.motion);
+    say(clearLabel, text.clear);
+    clear.update(settings.clear, true, text.clear);
+    say(clearFigure, `${settings.clear}%`);
     say(recentLabel, text.recent);
     recent.update(settings.recent, text.ranges, text.recent);
     say(hallLabel, text.hall);
-    say(hall, text.hallGo);
+    hall.update(text.hall, text.hallGo);
     switches.forEach(({ name, label, control, node: row }) => {
       // null means the window cannot do this yet, so the line is left out.
       row.hidden = settings[name] === null;

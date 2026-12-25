@@ -36,6 +36,21 @@ class Folder(unittest.TestCase):
         return [piece["id"] for piece in gallery.gallery(self.own, self.added)]
 
 
+class SetAside(Folder):
+    def test_a_piece_of_ours_that_is_set_aside_is_left_out_and_one_of_theirs_by_that_name_is_not(self):
+        name = gallery.SET_ASIDE[0]
+        for folder in (self.own, self.added):
+            self.write(folder, f"{name}.howl.txt", text())
+        self.write(self.own, "moon.howl.txt", text())
+        self.assertEqual(self.ids(), ["moon", name])
+        self.assertTrue(gallery.gallery(self.own, self.added)[1]["theirs"])
+
+    def test_what_is_set_aside_is_still_a_file_of_our_gallery(self):
+        for name in gallery.SET_ASIDE:
+            self.assertTrue((gallery.OWN / f"{name}.howl.txt").is_file(), name)
+            self.assertNotIn(name, [piece["id"] for piece in gallery.gallery(gallery.OWN)])
+
+
 class Reading(Folder):
     def test_a_piece_keeps_its_art_exactly_and_its_authors_name(self):
         self.write(self.own, "moon.howl.txt", text(body="  ░▒▓\n\n ▓ ", extra="# wake: grow\n# palette: amber\n"))
@@ -198,7 +213,7 @@ class Moving(Folder):
 
     def test_every_piece_of_our_own_gallery_can_be_shown(self):
         pieces = gallery.gallery(gallery.OWN)
-        self.assertEqual(len(pieces), len(list(gallery.OWN.glob("*.howl.txt"))))
+        self.assertEqual(len(pieces), len(list(gallery.OWN.glob("*.howl.txt"))) - len(gallery.SET_ASIDE), "every file but what is set aside")
         self.assertTrue(all(piece["author"] for piece in pieces))
 
 

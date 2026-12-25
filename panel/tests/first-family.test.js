@@ -21,18 +21,18 @@ function first(t, given, language = 'en') {
   const [names, root, within] = ['div', 'div', 'div'].map((tag) => document.createElement(tag));
   document.body.append(names, within);
   within.append(root);
-  const [asked, lit] = [[], []];
+  const asked = [];
   const ask = (action) => (...values) => new Promise((answer) => { asked.push({ call: [action, ...values], answer }); });
   const text = TEXTS[language];
   const who = mountWho(names, arrange(given), {
-    text, still: true, changed: () => {}, host: { connect: ask('connect'), allow: ask('allow') }, lit: (id) => lit.push(id),
+    text, still: true, changed: () => {}, host: { connect: ask('connect'), allow: ask('allow') },
     chose: (app, y, from, held) => (app ? leave.show(app, y, from, held) : leave.hide()),
   });
   const leave = mountLeave(root, within, { text, connect: who.connect, disconnect: who.disconnect, allow: who.allow, place: who.place, trying: who.trying });
   const rows = () => root.querySelectorAll('.leave-lines .line').filter((row) => !row.hidden);
   const check = (at) => rows()[at].querySelector('.ck');
   return {
-    names, root, asked, lit, who, leave, rows, check, open: () => who.choose('claude'), key: () => root.querySelector('.leave-foot button'),
+    names, root, asked, who, leave, rows, check, open: () => who.choose('claude'), key: () => root.querySelector('.leave-foot button'),
     calls: () => asked.map((one) => one.call), on: (at) => check(at).getAttribute('aria-checked') === 'true',
     said: () => rows().map((row) => row.querySelectorAll('.leave-what span').map((part) => part.textContent).filter(Boolean)),
   };
@@ -96,7 +96,7 @@ test('with nothing chosen there is nothing to connect', (t) => {
 test('once Claude is connected a line switches its app at once, and the leave stays open', async (t) => {
   const page = first(t, [{ ...CLAUDE, connected: true }, DUET]);
   page.open();
-  assert.equal(page.key().textContent, TEXTS.en.disconnect);
+  assert.equal(page.key().hidden, true, 'there is no key: each check switches its own app');
   page.check(1).click();
   assert.deepEqual([page.calls(), page.root.hidden, page.on(1)], [[['connect', 'duet', true, false]], false, true]);
   page.asked[0].answer(kept(true));
@@ -117,10 +117,11 @@ test('a switch that could not be kept goes back', async (t) => {
   assert.deepEqual([page.root.hidden, page.on(1)], [false, false]);
 });
 
-test('the key that disconnects Claude disconnects all of it that is connected', async (t) => {
+test('with both checks taken away nothing of Claude is connected', async (t) => {
   const page = first(t, [{ ...CLAUDE, connected: true }, { ...DUET, connected: true }]);
   page.open();
-  page.key().click();
+  page.check(0).click();
+  page.check(1).click();
   assert.deepEqual(page.calls(), [['connect', 'claude', false, false], ['connect', 'duet', false, false]]);
   page.asked.forEach((one) => one.answer(kept(false)));
   await page.who.idle();
@@ -144,12 +145,12 @@ test('an app that is not here has its line, says what it needs, and cannot be ch
   page.check(1).click();
   page.key().click();
   assert.deepEqual(page.calls(), [['connect', 'claude', true, false]]);
-  assert.deepEqual(page.said()[1], ['Duet', TEXTS.en.places.needs]);
+  assert.deepEqual(page.said()[1], [TEXTS.en.places.duet, TEXTS.en.places.needs]);
   const alone = first(t, [{ ...CLAUDE, missing: true }, DUET]);
   alone.open();
   assert.deepEqual([alone.on(0), alone.on(1), alone.rows().length], [false, false, 2], 'Duet is never chosen for the user');
   assert.deepEqual([alone.key().disabled, document.activeElement], [true, alone.check(1)], 'the one thing that can be pressed has the focus');
-  assert.deepEqual(alone.said()[0], ['Claude Code', TEXTS.en.places.none]);
+  assert.deepEqual(alone.said()[0], [TEXTS.en.places.claude, TEXTS.en.places.none]);
 });
 
 test('what could not be connected is still chosen when the leave comes back, and forgotten when it is opened from the name', async (t) => {
@@ -188,12 +189,12 @@ test('one that is not here can be switched off where it is connected, and then n
   page.open();
   page.check(1).focus();
   page.check(1).click();
-  assert.deepEqual([page.check(1).disabled, page.rows()[1].classList.contains('away'), document.activeElement === page.key()], [true, true, true]);
+  assert.deepEqual([page.check(1).disabled, page.rows()[1].classList.contains('away'), document.activeElement === page.check(0)], [true, true, true]);
   page.check(1).click();
   assert.deepEqual(page.calls(), [['connect', 'duet', false, false]]);
 });
 
-test('after a switch that could not be kept the focus is on that switch, not on the key that disconnects', async (t) => {
+test('after a switch that could not be kept the focus is on that switch', async (t) => {
   const page = first(t, [{ ...CLAUDE, connected: true }, DUET]);
   page.open();
   page.check(1).focus();
@@ -214,12 +215,14 @@ test('the leave is kept inside its part of the page when lines come and go', (t)
   assert.notEqual(top(), before);
 });
 
-test('the lines are a name and a few words, in every language', (t) => {
+test('the lines say in a few words what is read, in every language, and a reader of the screen hears of which app', (t) => {
   for (const language of Object.keys(TEXTS)) {
     const page = first(t, [CLAUDE, DUET], language);
     page.open();
     const [code, duet] = page.said();
-    assert.deepEqual([code[0], duet[0]], ['Claude Code', 'Duet']);
+    assert.deepEqual([code, duet], [[TEXTS[language].places.claude], [TEXTS[language].places.duet]]);
+    assert.match(duet[0], /Duet.*Proje[ck]t/);
+    assert.deepEqual([0, 1].map((at) => page.check(at).getAttribute('aria-label').split(', ')[0]), ['Claude Code', 'Duet']);
     for (const words of Object.values(TEXTS[language].places)) assert.ok(words.length <= 28 && !/[.。!！]/.test(words), `${language}: ${words}`);
   }
 });

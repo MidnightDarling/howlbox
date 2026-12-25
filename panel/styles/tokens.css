@@ -3,9 +3,11 @@
   --ink: #f2f1ee;
   --ink-rgb: 242 241 238;
   --night: #0b0b0b;
-  --font-ui: 'Inter', 'PingFang SC', 'Hiragino Sans GB', system-ui, sans-serif;
+  --font-ui: 'Inter', 'PingFang SC', 'Microsoft YaHei', 'Hiragino Sans GB', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
   --font-name: 'Workbench', 'JetBrains Mono', ui-monospace, monospace;
+  /* A Chinese heading: Source Han Serif in bold, which travels with the panel (fonts.css); a Song of the system after it. */
+  --font-song: 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', 'SimSun', serif;
   --white-key: linear-gradient(180deg, #fff, #dcdad6);
   --dark-key: linear-gradient(180deg, #232326, #151517);
   --well: linear-gradient(180deg, #0a0a0c, #111113);
@@ -25,7 +27,8 @@
 
 /* In Traditional Chinese many characters and the marks between them are drawn another way: this typeface has those forms. */
 :root:lang(zh-TW) {
-  --font-ui: 'Inter', 'PingFang TC', system-ui, sans-serif;
+  --font-ui: 'Inter', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif;
+  --font-song: 'Noto Serif TC', 'Source Han Serif TC', 'Songti TC', 'PMingLiU', serif;
 }
 
 html,

@@ -80,8 +80,8 @@ Use the folder the script named, if it was another one. Ask what they see, and g
 | They see | Tell them |
 | --- | --- |
 | The poem | It goes on by itself. <kbd>Esc</kbd>, or **Skip** at the bottom right, goes past it |
-| Names of apps, one under the other | These apps have records on this Mac. A press on a name shows, line by line, what Howlbox would read of it, and **Connect** connects it. Which ones, if any, is up to them |
-| **LISTEN**, spelled in dots under the names | It leads into the panel, but can be pressed only once an app is connected. With none connected, **Not now** at the bottom right leads there |
+| Names of apps, one under the other, perhaps with a sheet open beside the first | These apps have records on this Mac. A press on a name shows, line by line, what Howlbox would read of it, and **Connect** connects it. Which ones, if any, is up to them |
+| **LISTEN**, spelled in dots under the names | It leads into the panel, but can be pressed only once an app is connected. With none connected, **Skip** at the bottom right leads there (up to 2.0.0 it says **Not now**) |
 | **LISTEN** and no names | None of the apps Howlbox reads has records on this Mac. **LISTEN** leads into the panel all the same |
 | A panel at the top right of the screen, headed AGENT INBOX or AGENT SETUP | This is Howlbox, and they are done. It begins with SETUP as long as no app is connected |
 | A notice from macOS | [When macOS stops it](references/when-macos-stops-it.md) |
@@ -98,15 +98,13 @@ Howlbox speaks English, Simplified and Traditional Chinese, and German. Until th
 
 | English | 简体中文 | 繁體中文 | Deutsch |
 | --- | --- | --- | --- |
-| Skip | 跳过 | 略過 | Überspringen |
 | Connect | 连接 | 連接 | Verbinden |
-| Not now | 先不连接 | 先不連接 | Jetzt nicht |
 | Open conversation | 打开对话 | 打開對話 | Unterhaltung öffnen |
 | Language | 语言 | 語言 | Sprache |
 | Start at login | 登录后自动启动 | 登入後自動啟動 | Bei der Anmeldung starten |
 | Apps | 应用 | App | Apps |
 
-What is spelled in dots, such as **LISTEN**, **INBOX** and **SETUP**, is the same in all of them.
+What is spelled in dots, such as **LISTEN**, **INBOX** and **SETUP**, is the same in all of them. So is **Skip**, at the bottom right of the first run.
 
 ## When they ask for more
 

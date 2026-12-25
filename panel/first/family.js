@@ -1,15 +1,15 @@
 // The leave of apps that stand under one name, such as Claude Code and Duet under Claude: a line for each, with a check of
-// its own, and one key for all that is chosen. Before anything is connected a check is a choice; then it switches its app.
+// its own, and one key that connects all that is chosen. Before anything is connected a check is a choice; then it switches its app.
 
-import { el, flag, picture, say } from '../scripts/dom.js';
+import { el, flag, picture } from '../scripts/dom.js';
 import { PLACES } from './order.js';
 
-/** One app's line: its check, its name, and in a few words what is read or what is missing. `sign` is what a check shows when it is on. */
+/** One app's line: its check, what is read of it in a few words, and what is missing where it is not here. `sign` is what a check shows when it is on. */
 function placeLine(place, text, sign, flip) {
-  const note = !place.missing ? text.places[place.id] : place.within ? text.places.needs : text.places.none;
-  const label = PLACES[place.id];
-  const check = el('button', { type: 'button', class: 'ck', role: 'switch', 'aria-label': `${label}, ${note}`, on: { click: () => flip(place) } }, picture(sign));
-  const row = el('div', { class: 'well line' }, el('span', { class: 'leave-what' }, check, el('span', { class: 'leave-place', text: label }), el('span', { class: 'leave-note', text: note })));
+  const what = text.places[place.id];
+  const missing = place.missing ? [place.within ? text.places.needs : text.places.none] : [];
+  const check = el('button', { type: 'button', class: 'ck', role: 'switch', 'aria-label': [PLACES[place.id], what, ...missing].join(', '), on: { click: () => flip(place) } }, picture(sign));
+  const row = el('div', { class: 'line' }, el('span', { class: 'leave-what' }, check, el('span', { class: 'leave-place', text: what }), ...missing.map((words) => el('span', { class: 'leave-note', text: words }))));
   const draw = () => {
     check.classList.toggle('on', place.on);
     flag(check, 'aria-checked', place.on);
@@ -23,10 +23,10 @@ function placeLine(place, text, sign, flip) {
 /**
  * What the leave of `app` holds, whose `places` are the apps under its name: the `rows`, the `key`, and `settle` for its
  * usage. The usage is that of the app the name belongs to, and has its lines (`usage`) only while that one is chosen.
- * `connect(id, asking)`, `disconnect(id)` and `place(id, on, asking)` carry out what is decided. `trying(ids)` says first which
+ * `connect(id, asking)` and `place(id, on, asking)` carry out what is decided. `trying(ids)` says first which
  * are asked to be connected, and `moved()` is called when lines came or went. `begin(id)` answers what the focus belongs on: the check of `id`, or else the first that can be pressed.
  */
-export function familyLeave(app, usage, sign, { text, connect, disconnect, place: turn, moved, trying = () => {} }) {
+export function familyLeave(app, usage, sign, { text, connect, place: turn, moved, trying = () => {} }) {
   const places = app.places.map((place) => ({ ...place, on: place.connected }));
   const live = () => places.some((place) => place.connected);
   // The app the name belongs to is chosen, where it is here. Any other is for the user to choose. A leave that comes back
@@ -34,11 +34,7 @@ export function familyLeave(app, usage, sign, { text, connect, disconnect, place
   const tried = places.some((place) => place.tried);
   if (!live()) places.forEach((place) => { place.on = !place.missing && (tried ? place.tried === true : place.id === app.id); });
   const asking = (place) => place.id === app.id && usage.asking();
-  const key = el('button', { type: 'button', on: { click: () => {
-    if (live()) {
-      places.filter((place) => place.connected).forEach((place) => disconnect(place.id));
-      return;
-    }
+  const key = el('button', { type: 'button', class: 'leave-go', text: text.connect, on: { click: () => {
     const wanted = places.filter((place) => place.on);
     trying(wanted.map((place) => place.id));
     wanted.forEach((place) => connect(place.id, asking(place)));
@@ -61,15 +57,15 @@ export function familyLeave(app, usage, sign, { text, connect, disconnect, place
     const held = document.activeElement;
     lines.forEach((line) => line.draw());
     usage.rows.forEach((row) => { row.hidden = !places.some((place) => place.on && place.id === app.id); });
-    key.className = live() ? 'tl' : 'leave-go';
+    // Once something is connected there is nothing left to press: each check switches its own app.
+    key.hidden = live();
     key.disabled = !places.some((place) => place.on);
-    say(key, live() ? text.disconnect : text.connect);
     // A check that can no longer be pressed must not keep the focus.
     if (lines.some((line) => line.check === held && line.check.disabled)) begin().focus();
   }
   const open = (id) => lines.find((line) => (id ? line.id === id : true) && !line.check.disabled)?.check;
   function begin(id) {
-    return (id && open(id)) || (key.disabled ? open() : key) || key;
+    return (id && open(id)) || (key.disabled || key.hidden ? open() : key) || key;
   }
   draw();
   return { rows: [...lines.map((line) => line.row), ...usage.rows], key, settle: usage.settle, begin };

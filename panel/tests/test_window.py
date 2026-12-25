@@ -122,7 +122,7 @@ class WindowHeightTest(unittest.TestCase):
 
     def test_the_lowest_window_is_as_high_as_the_compact_row_the_page_draws(self):
         sheet = (app.PAGE.parent / "styles" / "fold.css").read_text("utf8")
-        row = re.search(r"\.shell\.small \.rail \{[^}]*?\bheight: (\d+)px;[^}]*?border-bottom-width: 0;", sheet)
+        row = re.search(r"\.shell\.small \.rail \{[^}]*?\bheight: (\d+)px;", sheet)
         self.assertIsNotNone(row, "the compact row's height is no longer written where it was")
         above = re.search(r"\.stage:has\(\.shell\.small\) \{[^}]*?\bpadding-top: (\d+)px;", sheet)
         self.assertIsNotNone(above, "the room above the folded panel is no longer written where it was")

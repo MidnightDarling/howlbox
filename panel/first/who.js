@@ -6,11 +6,10 @@ import { el, flag, mark, replay, say } from '../scripts/dom.js';
 import { SIGNS, noise } from './field.js';
 import { anyConnected, inFamily, withApp } from './order.js';
 
-/** When the first name is said after the page has opened, the time between two names, and how long one takes, in ms. */
-const FIRST = 700;
-const BETWEEN = 170;
-const SAYING = 260;
-
+/** When the first name is said once the poem is on its way out, the time between two names, and how long one takes, in ms. */
+const FIRST = 0;
+const BETWEEN = 115;
+const SAYING = 280;
 
 function key(app, index, press) {
   const node = el('button', { type: 'button', class: 'who-name unsaid', 'data-app': app.id, text: noise(app.label, 300 + index), on: { click: () => press(app.id) } });
@@ -20,7 +19,7 @@ function key(app, index, press) {
 /** Say a name: its shape in the field's characters becomes its letters, from the left. With `still` it is simply there. */
 function speak(node, name, still) {
   const begun = performance.now();
-  if (!still) node.classList.add('rising');
+  node.classList.add(still ? 'there' : 'rising');
   const step = (now) => {
     const count = still ? name.length : Math.floor((now - begun) / SAYING * name.length);
     if (count >= name.length) {
@@ -141,12 +140,12 @@ export function deciding({ host, get, set, choose, struck, refused }) {
 
 /**
  * Bring the names to the page. `host` asks the window: `connect(id, on, asking)` and `allow(id)` answer what it
- * keeps now, or false when it gave no answer. `changed()` is called after every change, `lit(id)` when an app was
- * connected, and `chose(app, y, name)` when a name was pressed (it stands `y` px down the list, and `name` is its
- * key, with the app whose switch has the focus if one has) or, with null, when none is chosen. Apps that stand under one name have one key: `app` then has them all in
- * `places`, and is connected as soon as one of them is.
+ * keeps now, or false when it gave no answer. `changed()` is called after every change, and `chose(app, y, name)`
+ * when a name was pressed (it stands `y` px down the list, and `name` is its key, with the app whose switch has the
+ * focus if one has) or, with null, when none is chosen. Apps that stand under one name have one key: `app` then has
+ * them all in `places`, and is connected as soon as one of them is.
  */
-export function mountWho(root, given, { text, host, changed, lit, chose, still }) {
+export function mountWho(root, given, { text, host, changed, chose, still }) {
   let [apps, chosen] = [given, null];
   // The apps under one name that were last asked to be connected, for a leave that comes back because one could not be.
   let tried = [];
@@ -171,17 +170,14 @@ export function mountWho(root, given, { text, host, changed, lit, chose, still }
     draw();
     changed();
   };
-  function choose(id, held = null) {
+  function choose(id, held = null, quiet = false) {
     chosen = id;
     draw();
     if (id === null) return chose(null);
     const family = inFamily(apps, id);
-    return chose(family.length > 1 ? { ...apps[at(id)], places: family.map((app) => ({ ...app, tried: tried.includes(app.id) })) } : apps[at(id)], keys.get(id).offsetTop, keys.get(id), held);
+    return chose(family.length > 1 ? { ...apps[at(id)], places: family.map((app) => ({ ...app, tried: tried.includes(app.id) })) } : apps[at(id)], keys.get(id).offsetTop, keys.get(id), held, quiet);
   }
-  const struck = (id) => {
-    replay(keys.get(home(id)), 'struck');
-    lit(home(id));
-  };
+  const struck = (id) => replay(keys.get(home(id)), 'struck');
   mark(root, 'aria-label', text.apps);
   root.append(...keys.values());
   draw();
@@ -190,10 +186,16 @@ export function mountWho(root, given, { text, host, changed, lit, chose, still }
     ...acts,
     /** Which apps under one name are asked to be connected now: these alone are chosen if their leave comes back. */
     trying: (ids) => { tried = ids; },
-    /** The names are said, one after another. */
-    arrive: () => named().forEach((app, index) => setTimeout(() => speak(keys.get(app.id), app.label, still), still ? 0 : FIRST + index * BETWEEN)),
+    /** The names are said, one after another. Resolves when it is the turn of what stands under them. */
+    arrive: () => new Promise((resolve) => {
+      const turn = (index) => (still ? 0 : FIRST + index * BETWEEN);
+      named().forEach((app, index) => setTimeout(() => speak(keys.get(app.id), app.label, still), turn(index)));
+      setTimeout(resolve, turn(named().length));
+    }),
     any: () => anyConnected(apps),
     choose,
+    /** Where nothing is connected yet the first app's leave opens by itself. It takes no focus: nobody connects by a key meant for the poem. */
+    suggest: () => { if (chosen === null && named().length && !anyConnected(apps)) choose(named()[0].id, null, true); },
     holds: (node) => root.contains(node),
   };
 }

@@ -14,8 +14,11 @@
   width: 392px;
   box-sizing: border-box;
   border-radius: 26px;
-  /* Nearly solid: see-through glass washes out over a bright page behind the window. */
-  background: linear-gradient(180deg, rgba(27, 27, 30, .95), rgba(13, 13, 15, .97));
+  /* Solid, unless the user lets something through. What comes through is light, so the more of it there is the blacker the
+     ground: over a white page the panel is no lighter than when it is solid (frame.js). */
+  background: linear-gradient(180deg,
+    rgb(calc(27 * var(--ground, 1)) calc(27 * var(--ground, 1)) calc(30 * var(--ground, 1)) / var(--solid, 1)),
+    rgb(calc(13 * var(--ground, 1)) calc(13 * var(--ground, 1)) calc(15 * var(--ground, 1)) / var(--solid, 1)));
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .07), inset 0 1px 0 rgba(255, 255, 255, .1), 0 36px 80px -28px rgba(0, 0, 0, .9), 0 12px 24px -12px rgba(0, 0, 0, .6);
   isolation: isolate;
 }
@@ -118,10 +121,18 @@
   display: none;
 }
 
-/* Only a list that goes on below the edge fades out there. */
+/* A list fades out at an edge only where it goes on beyond it. */
+.scroll:is(.more, .past) {
+  -webkit-mask-image: linear-gradient(transparent, #000 var(--above, 0px), #000 calc(100% - var(--below, 0px)), transparent);
+  mask-image: linear-gradient(transparent, #000 var(--above, 0px), #000 calc(100% - var(--below, 0px)), transparent);
+}
+
+.scroll.past {
+  --above: 18px;
+}
+
 .scroll.more {
-  -webkit-mask-image: linear-gradient(#000 calc(100% - 18px), transparent);
-  mask-image: linear-gradient(#000 calc(100% - 18px), transparent);
+  --below: 18px;
 }
 
 .foot-gap {

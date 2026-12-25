@@ -1,8 +1,10 @@
 // The setup view as a whole: what the user can switch there reaches the settings, and its foot is there.
 
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
+import { CLEAREST } from '../scripts/data/adopt.js';
 import { createStore, withUi } from '../scripts/store.js';
 import { LANGUAGES, stringsFor } from '../scripts/strings.js';
 import { mountSetup } from '../scripts/views/setup.js';
@@ -164,4 +166,41 @@ test('the line of Claude follows which apps there are', (t) => {
   assert.deepEqual(boxes(root).map(([label]) => label), [text.showApp('Claude Code'), text.showApp('Claude Duet'), text.showApp('GPT')]);
   store.set((now) => ({ ...now, apps: FAMILY.filter((app) => app.id !== 'duet') }));
   assert.equal(root.querySelectorAll('.family').length, 0);
+});
+
+test('the view fades at an edge only where it goes on beyond it: there is no line under the header to cut it off', (t) => {
+  const { root } = setup(t);
+  const scroll = root.querySelector('.scroll');
+  const at = (scrollTop) => {
+    Object.assign(scroll, { scrollHeight: 900, clientHeight: 600, scrollTop });
+    scroll.listeners.get('scroll').forEach((heard) => heard());
+    return ['past', 'more'].map((name) => scroll.classList.contains(name));
+  };
+  assert.deepEqual([at(0), at(120), at(300)], [[false, true], [true, true], [true, false]]);
+});
+
+test('the way into the hall is the word HOWL, a letter at a time, and a reader of the screen hears where it leads', async (t) => {
+  const { root } = setup(t);
+  const door = root.querySelector('.doorway');
+  assert.deepEqual(door.querySelectorAll('i').map((letter) => letter.textContent), [...'HOWL']);
+  assert.equal(door.getAttribute('aria-label'), `HOWL, ${text.hall}, ${text.hallGo}`);
+  let asked = 0;
+  globalThis.window = { pywebview: { api: { hall: async () => { asked += 1; } } } };
+  t.after(() => { delete globalThis.window; });
+  door.click();
+  await new Promise((resolve) => { setTimeout(resolve, 0); });
+  assert.equal(asked, 1);
+});
+
+test('how far the panel can be seen through is set from not at all to as far as its words can still be read', (t) => {
+  const { root, store } = setup(t);
+  const line = root.querySelectorAll('.line').find((node) => node.querySelector('.line-label')?.textContent === text.clear);
+  const track = line.querySelector('.track');
+  const press = (key) => track.listeners.get('keydown').forEach((heard) => heard({ key, preventDefault: () => {} }));
+  assert.deepEqual(['aria-valuemin', 'aria-valuemax', 'aria-valuenow'].map((name) => track.getAttribute(name)), ['0', '10', '0']);
+  press('ArrowLeft');
+  assert.equal(store.get().settings.clear, 0);
+  for (let at = 0; at < 14; at += 1) press('ArrowRight');
+  assert.deepEqual([store.get().settings.clear, line.querySelector('.num').textContent], [10, '10%']);
+  assert.equal(CLEAREST, Number(/^CLEAREST = (\d+)$/m.exec(readFileSync(new URL('../panel_prefs.py', import.meta.url), 'utf8'))[1]), 'the page and the program agree on how far');
 });

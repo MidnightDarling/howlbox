@@ -268,13 +268,18 @@ test('the page hands the fold every part it moves', async (t) => {
   const { parts } = panel(t);
   const named = { shell: parts.shell, 'nav-wrap': parts.bar, fold: parts.fold, tally: parts.tally };
   const found = { '.dock': parts.dock, '.rail': parts.rail, '.name': made('div', 'name', null), '.perch': made('button', 'perch', null) };
-  const doc = { documentElement: { dataset: {} }, defaultView: { matchMedia: () => ({ matches: false }) }, getElementById: (id) => named[id] ?? made('section', 'view', null), querySelector: (selector) => found[selector] };
+  const doc = { documentElement: made('html', '', null), defaultView: { matchMedia: () => ({ matches: false }) }, getElementById: (id) => named[id] ?? made('section', 'view', null), querySelector: (selector) => found[selector] };
   const [update, text] = [mountFrame(doc), stringsFor('en')];
   const [open, small] = [state(), state({ ui: { compact: true } })];
   update(open, text, null);
   update(small, text, open);
   await settled();
   for (const name of ['shell', 'rail', 'bar', 'fold', 'tally', 'dock']) assert.equal(parts[name].played.length, 1, name);
+  // How far the panel is seen through reaches the page as two numbers: how solid it is, and how much of its ground is left.
+  const drawn = () => ['--solid', '--ground'].map((name) => doc.documentElement.style.properties.get(name));
+  assert.deepEqual(drawn(), [1, 1], 'solid until it is set');
+  update({ ...small, settings: { ...small.settings, clear: 10 } }, text, small);
+  assert.deepEqual(drawn(), [0.9, 0], 'as far as it goes: its ground is pure black');
 });
 
 test('every kind of line that folds is one the views make', () => {

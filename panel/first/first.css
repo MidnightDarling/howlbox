@@ -1,20 +1,15 @@
 /* The first run: one dark plate. The poem is said on it, line by line, out of a field of characters; the light
-   is on the line being said. Then the plate opens further down and the apps stand there (who.css). */
+   is on the line being said. Then the poem leaves and the apps have the page (who.css). */
 
 html,
 body {
   height: 100%;
 }
 
-/* The window is cut to the plate, with room above it for Clawd on its top edge. */
+/* The window is cut to the plate. */
 .dock {
   position: fixed;
-  inset: var(--margin) 0 0;
-}
-
-.dock .perch {
-  left: auto;
-  right: 124px;
+  inset: 0;
 }
 
 .plate {
@@ -38,8 +33,6 @@ body {
 .plate .rail {
   flex: none;
   padding: 0 18px 0 24px;
-  border-bottom: 0;
-  box-shadow: none;
 }
 
 /* The name is not there while the poem's own title is in sight. Its letters land one by one, each after a
@@ -106,21 +99,18 @@ body {
   overflow: hidden;
   scrollbar-width: none;
   outline: none;
-  -webkit-mask-image: linear-gradient(180deg, transparent, #000 72px, #000 calc(100% - var(--fade, 96px)), transparent);
-  mask-image: linear-gradient(180deg, transparent, #000 72px, #000 calc(100% - var(--fade, 96px)), transparent);
-}
-
-/* Once the apps stand under it, the poem ends just above them. */
-[data-phase='who'] .poem {
-  --fade: 28px;
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 var(--dusk, 72px), #000 calc(100% - var(--fade, 96px)), transparent);
+  mask-image: linear-gradient(180deg, transparent, #000 var(--dusk, 72px), #000 calc(100% - var(--fade, 96px)), transparent);
 }
 
 .poem::-webkit-scrollbar {
   display: none;
 }
 
-/* Once it has been said it can be read again, by scrolling back through it, with the keyboard too. */
+/* Once it has been said it can be read again, by scrolling back up to it, with the keyboard too. */
 .poem[data-rest] {
+  --dusk: 28px;
+  --fade: 28px;
   overflow-y: auto;
 }
 
@@ -136,11 +126,18 @@ body {
 .lines {
   width: 72ch;
   margin: 0 auto;
-  padding: 34vh 0 60vh;
+  padding: 34vh 0 12vh;
   font: 400 15px/26px var(--font-mono);
   font-variant-ligatures: none;
   /* What has not been said yet is only its own shape, in the field's characters. */
   color: rgb(var(--ink-rgb) / .12);
+  transition: opacity .6s ease;
+}
+
+/* Gone past, the poem goes dark, and comes back at its end. */
+.lines.passing {
+  opacity: 0;
+  transition-duration: .35s;
 }
 
 /* Where nothing moves the poem is simply there, from its title on: it begins where the page can be read, and scrolls from there. */
@@ -173,6 +170,11 @@ body {
 
 .head {
   color: rgb(var(--ink-rgb) / .8);
+}
+
+/* As the poem leaves, its last line and its signature are lit longest: what led there sinks back. */
+:where(.lines.done) .st.past:where(:not(.kept, .signature)) .said {
+  color: rgb(var(--ink-rgb) / .2);
 }
 
 /* The poem turns on one line that stands apart: while it is said, everything before it sinks further. */
@@ -217,23 +219,17 @@ body {
   background: rgb(var(--ink-rgb) / .18);
 }
 
-/* ---- the line under everything: who wrote the poem, and the way on */
+/* ---- the line under everything: the way on. Who wrote the poem is told by its own signature, at its end. */
 .caption {
   flex: none;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 24px;
+  justify-content: flex-end;
   height: 52px;
   padding: 0 24px;
   font: 400 11px/1 var(--font-mono);
   color: rgb(var(--ink-rgb) / .62);
   white-space: nowrap;
-}
-
-#by,
-.way {
-  transition: opacity .5s ease, color .2s ease;
 }
 
 .caption .gone {
@@ -247,6 +243,7 @@ body {
   background: none;
   color: inherit;
   font: inherit;
+  transition: opacity .5s ease, color .2s ease;
 }
 
 .way:hover,

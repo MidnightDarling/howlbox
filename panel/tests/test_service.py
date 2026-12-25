@@ -154,6 +154,18 @@ class Settings(Folder):
         subject.save({"tones": {"claude": "siren"}})
         self.assertEqual(subject.snapshot()["settings"]["tones"]["claude"], "wood")
 
+    def test_the_panel_is_solid_until_the_user_lets_something_through(self):
+        subject = self.service(volume=30)
+        self.assertEqual(subject.snapshot()["settings"]["clear"], 0)
+        subject.save({"clear": 8})
+        for nonsense in (11, -1, 5.5, True, "10", None):
+            subject.save({"clear": nonsense})
+        self.assertEqual((subject.snapshot()["settings"]["clear"], self.service().snapshot()["settings"]["clear"]), (8, 8))
+        for held in (90, "much", True):
+            with self.subTest(held=held):
+                (self.folder / "panel.json").write_text(json.dumps({"clear": held}), "utf8")
+                self.assertEqual(self.service().snapshot()["settings"]["clear"], 0)
+
     def test_values_that_make_no_sense_are_not_saved(self):
         subject = self.service(visible=["Hermes"], volume=30, language="de")
         subject.save({"language": "klingon", "motion": 3, "sync": "yes", "sound": None, "volume": 900,
