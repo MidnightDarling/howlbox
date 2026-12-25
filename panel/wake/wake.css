@@ -12,7 +12,7 @@ html, body { height: 100%; margin: 0; background: transparent; overflow: hidden;
   inset: 0;
   border-radius: 26px;
   background: var(--ground);
-  color: rgb(var(--ink));
+  color: rgb(var(--piece-rgb));
   overflow: hidden;
   cursor: pointer;
   opacity: 0;
@@ -43,7 +43,7 @@ html, body { height: 100%; margin: 0; background: transparent; overflow: hidden;
   justify-content: space-between;
   gap: 24px;
   font: 400 11px/1 'JetBrains Mono', Menlo, Consolas, monospace;
-  color: rgb(var(--ink) / .62);
+  color: rgb(var(--piece-rgb) / .62);
   white-space: nowrap;
 }
 
@@ -58,7 +58,7 @@ html, body { height: 100%; margin: 0; background: transparent; overflow: hidden;
   cursor: pointer;
 }
 
-#skip:hover, #skip:focus-visible { color: rgb(var(--ink)); }
+#skip:hover, #skip:focus-visible { color: rgb(var(--piece-rgb)); }
 #skip:focus-visible { outline: 1px solid currentColor; outline-offset: 4px; }
 
 @media (prefers-reduced-motion: reduce) {

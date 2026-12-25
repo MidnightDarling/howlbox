@@ -40,6 +40,9 @@ Howlbox is a desktop panel for macOS and Windows that shows what your AI agents 
 ### Fixed
 
 - A large moving piece in the gallery no longer holds up the start. On a busy computer, as right after login, the wake screen could be left out because the gallery took too long to read.
+- **Reduced motion is followed at once.** Switch it on in your system's settings while the first run, the hall or the wake screen is open, and what was moving there comes to rest. Until now they asked only when they opened.
+- **In the compact row, keep on top and open answer at once.** After a press on the three small lights all three keys were dead for 0.7 seconds, and a quick press on open was lost. The key that ends Howlbox still waits that long, so that a second press on the lights does not end it.
+- The name over the hall, its headings and the names of pieces seen up close are the soft white of the panel now. They stood in pure white.
 - The figure on top of the panel no longer shows through it for a moment when the panel comes on screen, nor on the page of the first start. It waits behind the panel until the panel has risen and then climbs onto its top edge; for the first quarter of a second the panel is still see-through, and the figure could be seen standing there alone. Now it is not drawn until it climbs.
 - On the first run, a screen reader now says the name of the app whose sheet is open.
 - On macOS, Tab reaches the buttons and checks on the first run and in the hall, also while Keyboard navigation is switched off in the system's settings. Until now it passed over them, and Option and Tab together reached them; now that pair passes over them.
