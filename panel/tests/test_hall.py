@@ -11,6 +11,7 @@ import app
 import panel_closing
 import panel_gallery
 import panel_hall as hall
+import panel_keys
 
 SCREEN = Mock(x=0, y=0, width=1440, height=900)
 
@@ -34,7 +35,9 @@ class Visit(unittest.TestCase):
         self.closed = []
         self.room.events.closed.__iadd__ = lambda event, handler: self.closed.append(handler) or event
         self.webview = Mock(screens=[SCREEN], create_window=Mock(return_value=self.room))
-        for patched in (patch.dict(sys.modules, webview=self.webview), patch.object(panel_closing, "ANSWERED", 0)):
+        # What Tab reaches is asked of the system's web engine, and there is none here.
+        for patched in (patch.dict(sys.modules, webview=self.webview), patch.object(panel_closing, "ANSWERED", 0),
+                        patch.object(panel_keys, "watch")):
             patched.start()
             self.addCleanup(patched.stop)
         self.gone = []

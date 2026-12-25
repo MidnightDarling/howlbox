@@ -13,6 +13,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import app
 import panel_first as first
 import panel_gallery
+import panel_keys
 import panel_wake
 import service
 
@@ -384,6 +385,8 @@ class Start(Folder):
         self.webview = webview
         # The watch is left out: it would look at whatever is connected, and nothing real is read in a test.
         self.enterContext(patch.object(service.Service, "watch"))
+        # What Tab reaches is asked of the system's web engine, and there is none here.
+        self.enterContext(patch.object(panel_keys, "watch"))
         with patch.dict(sys.modules, webview=webview), patch.multiple(first, **firsts), \
                 patch.object(panel_wake, "open_window", self.wake), patch.object(panel_gallery, "added", lambda: self.folder / "none"):
             written = list(logging.root.handlers)

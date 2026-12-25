@@ -56,7 +56,7 @@ export function toneSelect(app, up, store) {
     turn(true);
     options[chosenRow(toneOf(store.get(), app.id))]?.node.focus();
   };
-  // WebKit passes over a button without a `tabindex` unless the system's keyboard navigation is switched on.
+  // By itself WebKit passes over a button without a `tabindex`; in our own windows `panel_keys.py` sees to it that it does not.
   const trigger = el('button', { type: 'button', class: 'trig', tabindex: '0', 'aria-haspopup': 'listbox', on: {
     click: (event) => {
       event.stopPropagation();
