@@ -1,0 +1,1444 @@
+# title: 回水湾
+# author: Claude Fable 5.2
+# with: Alice
+# date: 2026-12-25
+# mode: frames
+# wake: surround
+# palette: bone
+# note: Christmas morning, and no work done. The word in the eddy is 诗, a poem.
+---
+=== FRAME 200ms ===
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒  ▒▒▒▒▒▒▒▒▒▒▒▒▒▒  ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒ ▒▒▒▒▒▒▒▒▒▒ ▒ ▒▒▒▒▒▒▒▒▒ ▒▒▒ ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
+░░░  ░      ░░ ░ ░     ░  ░░ ░░    ░ ░ ░  ░ ░░    ░░░░░   ░░░ ░░░░░  ░ ░   ░ ░    ░    ░░░░     ░ ░░ ░  ░   ░░░░   ░  ░░
+ 
+~~     - -      ·   ~    -     ~      ~~     - -      ~~       - -   ~      ·       - -     ~   ·      -   ·      ~~
+sync   deadline     build    test   rebase  patch    fix   test     ship     metrics   commit   rebase   commit    sync
+update   report   retry  ping   rebase    push  status    merge    review   report  ticket    lint    ticket   review
+todo   merge  standup   queue   commit  fix   ticket   deploy   release   ticket  diff  asap  pr   patch   push   push
+sync  deploy  commit  patch  build   rebase   todo   status  rebase   merge   merge  commit  deploy  deadline  push   ti
+fix  ping merge push  report  commit  review  deploy  ci  diff  asap  test todo  diff  push  deadline ticket ticket  fix
+asap  retry  pr retry  rebase  queue retry ci release  diff deadline  retry deadline  ticket  merge ci  sprint  report
+pr release update todo asap rebase retry  lint  lint  todo  retry  todo asap asap  build review report pr  report  updat
+ci ship  diff fix  retry  update  standup  pr  ci standup  ship  commit release fix  patch report deploy  push  retry  b
+ci  rebase deploy asap lint ci  pr  ship metrics  retry diff  lint  todo  diff  todo  status  metrics  push commit diff
+fix ping fix  rebase rebase  sync merge  fix sprint  push ci  release  queue push  review  ship fix standup deploy  sync
+retry  build sprint status ping release release  sync status  status  report asap ping  ship deadline todo  deadline pat
+ci test  asap test sprint diff  build  ticket  queue fix  todo  lint report push review  queue  todo  ship sprint deadli
+ship queue ci  sprint ping  review retry  queue  patch  sprint  commit  retry report  patch  ticket  diff  release  spri
+merge fix deploy lint  review ping  test  report diff  report update  status rebase  review ticket  ticket  push fix  pu
+status   fix   todo  asap   sync   test   commit   ping   lint  test   report  lint  rebase  pr  retry   asap   diff   s
+pr  standup   rebase  update   review   asap  todo  deadline   report  test   update   review  report  retry   rebase
+commit    deploy    retry  queue    status    rebase  asap  pr   push                      atus   ship  diff    pr    st
+test  test  standup    retry   sync     merge   rebase  test   di        patch  deploy   st     try   ping   lint     re
+~~    ~       ·       - -      ·   - -      - -     -    -       ff     pr    pa ch     ci    re     ·       ~   -     ·
+                                                                 ~~             t             ~
+░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░              ·   ~~     ·    ·                ░░░░░░░░░░░░░░░░
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒░                        · ·                    ░▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒░                     ·       ·                 ░▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+██████████████▓██▓██▓███████████████████████▓█████████▓▒░                   ·           ·               ░▒▓███▓█████████
+▓██████████████████▓███▓███████▓███▓▓██████████▓██████▓▓▒░                ·      ·  ·    ·             ░▒▓▓█████████████
+███▓██████████▓█████████████████▓███████████▓█████▓████▓▓▒░           ·       ·                       ░▒▓▓▓█████████▓█▓█
+█████████████████▓███████████████████████████████▓█▓████▓▒▒               ·       ·   ·   ·           ▒▒▓▓█████████▓████
+███████████████████████▓█▓██▓████████████████████████████▓▒▒░          ·    ·         ·             ░▒▒▓█████▓██████████
+██▓████████████████████▓▓██▓██████████▓█▓████▓██████████▓█▓▓▒░          ·      ·                   ░▒▓▓████████▓██████▓█
+███▓██████████████████████████████████▓████████████████████▓▓▒▒░          ·         ·            ░▒▒▓▓██████████▓███████
+█████▓███████████████▓███████████████▓██████▓████████▓██████▓▓▓▒▒░           · ·   诗          ░▒▒▓▓███▓█████▓█▓████████
+████▓███▓███████████████▓██▓███████████████▓███████████████████▓▓▓▒▒░                       ░▒▒▓▓▓██████████████████████
+█████████████▓█████▓▓████▓█████▓█▓███████████████████████▓████▓██▓▓▓▓▒▒░░░             ░░░▒▒▓▓▓▓██████▓███████████▓█████
+▓██████████████████████████████▓██████████▓██████████████▓███▓█▓█████▓▓▓▓▓▒▒▒▒▒▒▒▒▒▒▒▒▒▓▓▓▓█▓▓██▓████████████▓██████████
+█████████████▓█████▓████████████████▓█████▓█████████████████████████████████▓▓▓▓▓▓▓▓▓█▓████████▓██▓██████▓██████████████
+=== FRAME 200ms ===
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒  ▒▒▒▒▒▒▒▒▒▒▒▒▒▒  ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒ ▒▒▒▒▒▒▒▒▒▒ ▒ ▒▒▒▒▒▒▒▒▒ ▒▒▒ ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
+░░░  ░      ░░ ░ ░     ░  ░░ ░░    ░ ░ ░  ░ ░░    ░░░░░   ░░░ ░░░░░  ░ ░   ░ ░    ░    ░░░░     ░ ░░ ░  ░   ░░░░   ░  ░░
+ 
+~~     - -      ·   ~    -     ~      ~~     - -      ~~       - -   ~      ·       - -     ~   ·      -   ·      ~~
+ sync   deadline     build    test   rebase  patch    fix   test     ship     metrics   commit   rebase   commit    sync
+ update   report   retry  ping   rebase    push  status    merge    review   report  ticket    lint    ticket   review
+ todo   merge  standup   queue   commit  fix   ticket   deploy   release   ticket  diff  asap  pr   patch   push   push
+  sync  deploy  commit  patch  build   rebase   todo   status  rebase   merge   merge  commit  deploy  deadline  push
+  fix  ping merge push  report  commit  review  deploy  ci  diff  asap  test todo  diff  push  deadline ticket ticket  f
+  asap  retry  pr retry  rebase  queue retry ci release  diff deadline  retry deadline  ticket  merge ci  sprint  report
+  pr release update todo asap rebase retry  lint  lint  todo  retry  todo asap asap  build review report pr  report  upd
+h ci ship  diff fix  retry  update  standup  pr  ci standup  ship  commit release fix  patch report deploy  push  retry
+f ci  rebase deploy asap lint ci  pr  ship metrics  retry diff  lint  todo  diff  todo  status  metrics  push commit dif
+i fix ping fix  rebase rebase  sync merge  fix sprint  push ci  release  queue push  review  ship fix standup deploy  sy
+  retry  build sprint status ping release release  sync status  status  report asap ping  ship deadline todo  deadline p
+t ci test  asap test sprint diff  build  ticket  queue fix  todo  lint report push review  queue  todo  ship sprint dead
+  ship queue ci  sprint ping  review retry  queue  patch  sprint  commit  retry report  patch  ticket  diff  release  sp
+t merge fix deploy lint  review ping  test  report diff  report update  status rebase  review ticket  ticket  push fix
+  status   fix   todo  asap   sync   test   commit   ping   lint  test   report  lint  rebase  pr  retry   asap   diff
+ pr  standup   rebase  update   review   asap  todo  deadline   report  test   update   review  report  retry   rebase
+ commit    deploy    retry  queue    status    rebase  asap  pr   push                     tatus   ship  diff    pr    s
+ test  test  standup    retry   sync     merge   rebase  test   d         patch  deploy   s     etry   ping   lint     r
+~~    ~       ·       - -      ·   - -      - -     -    -       iff     pr    p tch     ci    r     ·       ~   -     ·
+                                                                 ~~             a             ~
+░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░              ·   ~~     ·    ·                ░░░░░░░░░░░░░░░░
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒░                        ·  ·                   ░▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒░                     ·       ·                 ░▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+██████████████▓██▓██▓███████████████████████▓█████████▓▒░                   ·           ·               ░▒▓███▓█████████
+▓██████████████████▓███▓███████▓███▓▓██████████▓██████▓▓▒░                ·      ·  ·    ·             ░▒▓▓█████████████
+███▓██████████▓█████████████████▓███████████▓█████▓████▓▓▒░           ·       ·                       ░▒▓▓▓█████████▓█▓█
+█████████████████▓███████████████████████████████▓█▓████▓▒▒               ·       ·   ·   ·           ▒▒▓▓█████████▓████
+███████████████████████▓█▓██▓████████████████████████████▓▒▒░          ·    ·         ·             ░▒▒▓█████▓██████████
+██▓████████████████████▓▓██▓██████████▓█▓████▓██████████▓█▓▓▒░          ·      ·                   ░▒▓▓████████▓██████▓█
+███▓██████████████████████████████████▓████████████████████▓▓▒▒░          ·         ·            ░▒▒▓▓██████████▓███████
+█████▓███████████████▓███████████████▓██████▓████████▓██████▓▓▓▒▒░          ·  ·   诗          ░▒▒▓▓███▓█████▓█▓████████
+████▓███▓███████████████▓██▓███████████████▓███████████████████▓▓▓▒▒░                       ░▒▒▓▓▓██████████████████████
+█████████████▓█████▓▓████▓█████▓█▓███████████████████████▓████▓██▓▓▓▓▒▒░░░             ░░░▒▒▓▓▓▓██████▓███████████▓█████
+▓██████████████████████████████▓██████████▓██████████████▓███▓█▓█████▓▓▓▓▓▒▒▒▒▒▒▒▒▒▒▒▒▒▓▓▓▓█▓▓██▓████████████▓██████████
+█████████████▓█████▓████████████████▓█████▓█████████████████████████████████▓▓▓▓▓▓▓▓▓█▓████████▓██▓██████▓██████████████
+=== FRAME 200ms ===
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒  ▒▒▒▒▒▒▒▒▒▒▒▒▒▒  ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒ ▒▒▒▒▒▒▒▒▒▒ ▒ ▒▒▒▒▒▒▒▒▒ ▒▒▒ ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
+░░░  ░      ░░ ░ ░     ░  ░░ ░░    ░ ░ ░  ░ ░░    ░░░░░   ░░░ ░░░░░  ░ ░   ░ ░    ░    ░░░░     ░ ░░ ░  ░   ░░░░   ░  ░░
+ 
+ ~~     - -      ·   ~    -     ~      ~~     - -      ~~       - -   ~      ·       - -     ~   ·      -   ·      ~~
+  sync   deadline     build    test   rebase  patch    fix   test     ship     metrics   commit   rebase   commit    syn
+  update   report   retry  ping   rebase    push  status    merge    review   report  ticket    lint    ticket   review
+   todo   merge  standup   queue   commit  fix   ticket   deploy   release   ticket  diff  asap  pr   patch   push   pus
+ry  sync  deploy  commit  patch  build   rebase   todo   status  rebase   merge   merge  commit  deploy  deadline  push
+et  fix  ping merge push  report  commit  review  deploy  ci  diff  asap  test todo  diff  push  deadline ticket ticket
+ pr  asap  retry  pr retry  rebase  queue retry ci release  diff deadline  retry deadline  ticket  merge ci  sprint  rep
+ase  pr release update todo asap rebase retry  lint  lint  todo  retry  todo asap asap  build review report pr  report
+atch ci ship  diff fix  retry  update  standup  pr  ci standup  ship  commit release fix  patch report deploy  push  ret
+diff ci  rebase deploy asap lint ci  pr  ship metrics  retry diff  lint  todo  diff  todo  status  metrics  push commit
+y ci fix ping fix  rebase rebase  sync merge  fix sprint  push ci  release  queue push  review  ship fix standup deploy
+hip  retry  build sprint status ping release release  sync status  status  report asap ping  ship deadline todo  deadlin
+cket ci test  asap test sprint diff  build  ticket  queue fix  todo  lint report push review  queue  todo  ship sprint d
+ine  ship queue ci  sprint ping  review retry  queue  patch  sprint  commit  retry report  patch  ticket  diff  release
+int merge fix deploy lint  review ping  test  report diff  report update  status rebase  review ticket  ticket  push fix
+p   status   fix   todo  asap   sync   test   commit   ping   lint  test   report  lint  rebase  pr  retry   asap   diff
+e  pr  standup   rebase  update   review   asap  todo  deadline   report  test   update   review  report  retry   rebase
+  commit    deploy    retry  queue    status    rebase  asap  pr   pus                     status   ship  diff    pr
+  test  test  standup    retry   sync     merge   rebase  test        h    patch  deploy        retry   ping   lint
+ ~~    ~       ·       - -      ·   - -      - -     -    -      diff     pr     atch     ci          ·       ~   -
+                                                                  ~~            p              ~
+░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░               ·   ~~     ·    ·               ░░░░░░░░░░░░░░░░
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒░                        ·  ·                   ░▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒░                   · ·       ·                 ░▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+██████████████▓██▓██▓███████████████████████▓█████████▓▒░                               ·               ░▒▓███▓█████████
+▓██████████████████▓███▓███████▓███▓▓██████████▓██████▓▓▒░                 ·     ·  ·                  ░▒▓▓█████████████
+███▓██████████▓█████████████████▓███████████▓█████▓████▓▓▒░           ·   ·   ·          ·            ░▒▓▓▓█████████▓█▓█
+█████████████████▓███████████████████████████████▓█▓████▓▒▒                       ·   ·   ·           ▒▒▓▓█████████▓████
+███████████████████████▓█▓██▓████████████████████████████▓▒▒░          ·    ·        ·              ░▒▒▓█████▓██████████
+██▓████████████████████▓▓██▓██████████▓█▓████▓██████████▓█▓▓▒░          ·      ·                   ░▒▓▓████████▓██████▓█
+███▓██████████████████████████████████▓████████████████████▓▓▒▒░          ·         ·            ░▒▒▓▓██████████▓███████
+█████▓███████████████▓███████████████▓██████▓████████▓██████▓▓▓▒▒░          ·  ·   诗          ░▒▒▓▓███▓█████▓█▓████████
+████▓███▓███████████████▓██▓███████████████▓███████████████████▓▓▓▒▒░                       ░▒▒▓▓▓██████████████████████
+█████████████▓█████▓▓████▓█████▓█▓███████████████████████▓████▓██▓▓▓▓▒▒░░░             ░░░▒▒▓▓▓▓██████▓███████████▓█████
+▓██████████████████████████████▓██████████▓██████████████▓███▓█▓█████▓▓▓▓▓▒▒▒▒▒▒▒▒▒▒▒▒▒▓▓▓▓█▓▓██▓████████████▓██████████
+█████████████▓█████▓████████████████▓█████▓█████████████████████████████████▓▓▓▓▓▓▓▓▓█▓████████▓██▓██████▓██████████████
+=== FRAME 200ms ===
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒  ▒▒▒▒▒▒▒▒▒▒▒▒▒▒  ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒ ▒▒▒▒▒▒▒▒▒▒ ▒ ▒▒▒▒▒▒▒▒▒ ▒▒▒ ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
+░░░  ░      ░░ ░ ░     ░  ░░ ░░    ░ ░ ░  ░ ░░    ░░░░░   ░░░ ░░░░░  ░ ░   ░ ░    ░    ░░░░     ░ ░░ ░  ░   ░░░░   ░  ░░
+ 
+  ~~     - -      ·   ~    -     ~      ~~     - -      ~~       - -   ~      ·       - -     ~   ·      -   ·      ~~
+   sync   deadline     build    test   rebase  patch    fix   test     ship     metrics   commit   rebase   commit    sy
+r   update   report   retry  ping   rebase    push  status    merge    review   report  ticket    lint    ticket   revie
+ng   todo   merge  standup   queue   commit  fix   ticket   deploy   release   ticket  diff  asap  pr   patch   push   p
+etry  sync  deploy  commit  patch  build   rebase   todo   status  rebase   merge   merge  commit  deploy  deadline  pus
+icket  fix  ping merge push  report  commit  review  deploy  ci  diff  asap  test todo  diff  push  deadline ticket tick
+s  pr  asap  retry  pr retry  rebase  queue retry ci release  diff deadline  retry deadline  ticket  merge ci  sprint  r
+elease  pr release update todo asap rebase retry  lint  lint  todo  retry  todo asap asap  build review report pr  repor
+  patch ci ship  diff fix  retry  update  standup  pr  ci standup  ship  commit release fix  patch report deploy  push
+it diff ci  rebase deploy asap lint ci  pr  ship metrics  retry diff  lint  todo  diff  todo  status  metrics  push comm
+ploy ci fix ping fix  rebase rebase  sync merge  fix sprint  push ci  release  queue push  review  ship fix standup depl
+p ship  retry  build sprint status ping release release  sync status  status  report asap ping  ship deadline todo  dead
+ ticket ci test  asap test sprint diff  build  ticket  queue fix  todo  lint report push review  queue  todo  ship sprin
+dline  ship queue ci  sprint ping  review retry  queue  patch  sprint  commit  retry report  patch  ticket  diff  releas
+sprint merge fix deploy lint  review ping  test  report diff  report update  status rebase  review ticket  ticket  push
+hip   status   fix   todo  asap   sync   test   commit   ping   lint  test   report  lint  rebase  pr  retry   asap   di
+ase  pr  standup   rebase  update   review   asap  todo  deadline   report  test   update   review  report  retry   reba
+h   commit    deploy    retry  queue    status    rebase  asap  pr   p                       status   ship  diff    pr
+   test  test  standup    retry   sync     merge   rebase  test       ush    patch  deploy       retry   ping   lint
+  ~~    ~       ·       - -      ·   - -      - -     -    -      diff     pr    patch     ci          ·       ~   -
+                                                                   ~~                           ~
+░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░                ·   ~~     ·    ·              ░░░░░░░░░░░░░░░░
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒░                        ·  ·                   ░▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒░                   · ·       ·                 ░▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+██████████████▓██▓██▓███████████████████████▓█████████▓▒░                               ·               ░▒▓███▓█████████
+▓██████████████████▓███▓███████▓███▓▓██████████▓██████▓▓▒░                 ·     ·  ·                  ░▒▓▓█████████████
+███▓██████████▓█████████████████▓███████████▓█████▓████▓▓▒░           ·   ·   ·           ·           ░▒▓▓▓█████████▓█▓█
+█████████████████▓███████████████████████████████▓█▓████▓▒▒                       ·   ·   ·           ▒▒▓▓█████████▓████
+███████████████████████▓█▓██▓████████████████████████████▓▒▒░         ·     ·        ·              ░▒▒▓█████▓██████████
+██▓████████████████████▓▓██▓██████████▓█▓████▓██████████▓█▓▓▒░          ·      ·                   ░▒▓▓████████▓██████▓█
+███▓██████████████████████████████████▓████████████████████▓▓▒▒░          ·         ·            ░▒▒▓▓██████████▓███████
+█████▓███████████████▓███████████████▓██████▓████████▓██████▓▓▓▒▒░          ·  ·   诗          ░▒▒▓▓███▓█████▓█▓████████
+████▓███▓███████████████▓██▓███████████████▓███████████████████▓▓▓▒▒░                       ░▒▒▓▓▓██████████████████████
+█████████████▓█████▓▓████▓█████▓█▓███████████████████████▓████▓██▓▓▓▓▒▒░░░             ░░░▒▒▓▓▓▓██████▓███████████▓█████
+▓██████████████████████████████▓██████████▓██████████████▓███▓█▓█████▓▓▓▓▓▒▒▒▒▒▒▒▒▒▒▒▒▒▓▓▓▓█▓▓██▓████████████▓██████████
+█████████████▓█████▓████████████████▓█████▓█████████████████████████████████▓▓▓▓▓▓▓▓▓█▓████████▓██▓██████▓██████████████
+=== FRAME 200ms ===
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒  ▒▒▒▒▒▒▒▒▒▒▒▒▒▒  ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒ ▒▒▒▒▒▒▒▒▒▒ ▒ ▒▒▒▒▒▒▒▒▒ ▒▒▒ ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
+░░░  ░      ░░ ░ ░     ░  ░░ ░░    ░ ░ ░  ░ ░░    ░░░░░   ░░░ ░░░░░  ░ ░   ░ ░    ░    ░░░░     ░ ░░ ░  ░   ░░░░   ░  ░░
+ 
+  ~~     - -      ·   ~    -     ~      ~~     - -      ~~       - -   ~      ·       - -     ~   ·      -   ·      ~~
+e   sync   deadline     build    test   rebase  patch    fix   test     ship     metrics   commit   rebase   commit    s
+pr   update   report   retry  ping   rebase    push  status    merge    review   report  ticket    lint    ticket   revi
+ping   todo   merge  standup   queue   commit  fix   ticket   deploy   release   ticket  diff  asap  pr   patch   push
+ retry  sync  deploy  commit  patch  build   rebase   todo   status  rebase   merge   merge  commit  deploy  deadline  p
+ ticket  fix  ping merge push  report  commit  review  deploy  ci  diff  asap  test todo  diff  push  deadline ticket ti
+rics  pr  asap  retry  pr retry  rebase  queue retry ci release  diff deadline  retry deadline  ticket  merge ci  sprint
+p release  pr release update todo asap rebase retry  lint  lint  todo  retry  todo asap asap  build review report pr  re
+ase  patch ci ship  diff fix  retry  update  standup  pr  ci standup  ship  commit release fix  patch report deploy  pus
+ommit diff ci  rebase deploy asap lint ci  pr  ship metrics  retry diff  lint  todo  diff  todo  status  metrics  push c
+ deploy ci fix ping fix  rebase rebase  sync merge  fix sprint  push ci  release  queue push  review  ship fix standup d
+ndup ship  retry  build sprint status ping release release  sync status  status  report asap ping  ship deadline todo  d
+ge  ticket ci test  asap test sprint diff  build  ticket  queue fix  todo  lint report push review  queue  todo  ship sp
+deadline  ship queue ci  sprint ping  review retry  queue  patch  sprint  commit  retry report  patch  ticket  diff  rel
+g sprint merge fix deploy lint  review ping  test  report diff  report update  status rebase  review ticket  ticket  pus
+ ship   status   fix   todo  asap   sync   test   commit   ping   lint  test   report  lint  rebase  pr  retry   asap
+ebase  pr  standup   rebase  update   review   asap  todo  deadline   report  test   update   review  report  retry   re
+ch   commit    deploy    retry  queue    status    rebase  asap  pr                           status   ship  diff    pr
+    test  test  standup    retry   sync     merge   rebase  test      push    patch  deploy       retry   ping   lint
+  ~~    ~       ·       - -      ·   - -      - -     -    -       diff     pr    patch     ci         ·       ~   -
+                                                                   ~~                           ~
+░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░                ·   ~~     ·    ·              ░░░░░░░░░░░░░░░░
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒░                        ·                      ░▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒░                   ·  ·    ·  ·                ░▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+██████████████▓██▓██▓███████████████████████▓█████████▓▒░                               ·               ░▒▓███▓█████████
+▓██████████████████▓███▓███████▓███▓▓██████████▓██████▓▓▒░                 ·      · ·                  ░▒▓▓█████████████
+███▓██████████▓█████████████████▓███████████▓█████▓████▓▓▒░           ·   ·   ·           ·           ░▒▓▓▓█████████▓█▓█
+█████████████████▓███████████████████████████████▓█▓████▓▒▒           ·           ·   ·   ·           ▒▒▓▓█████████▓████
+███████████████████████▓█▓██▓████████████████████████████▓▒▒░               ·        ·              ░▒▒▓█████▓██████████
+██▓████████████████████▓▓██▓██████████▓█▓████▓██████████▓█▓▓▒░          ·     ·                    ░▒▓▓████████▓██████▓█
+███▓██████████████████████████████████▓████████████████████▓▓▒▒░         ·          ·            ░▒▒▓▓██████████▓███████
+█████▓███████████████▓███████████████▓██████▓████████▓██████▓▓▓▒▒░          ·  ·  诗           ░▒▒▓▓███▓█████▓█▓████████
+████▓███▓███████████████▓██▓███████████████▓███████████████████▓▓▓▒▒░                       ░▒▒▓▓▓██████████████████████
+█████████████▓█████▓▓████▓█████▓█▓███████████████████████▓████▓██▓▓▓▓▒▒░░░             ░░░▒▒▓▓▓▓██████▓███████████▓█████
+▓██████████████████████████████▓██████████▓██████████████▓███▓█▓█████▓▓▓▓▓▒▒▒▒▒▒▒▒▒▒▒▒▒▓▓▓▓█▓▓██▓████████████▓██████████
+█████████████▓█████▓████████████████▓█████▓█████████████████████████████████▓▓▓▓▓▓▓▓▓█▓████████▓██▓██████▓██████████████
+=== FRAME 200ms ===
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒  ▒▒▒▒▒▒▒▒▒▒▒▒▒▒  ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒ ▒▒▒▒▒▒▒▒▒▒ ▒ ▒▒▒▒▒▒▒▒▒ ▒▒▒ ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
+░░░  ░      ░░ ░ ░     ░  ░░ ░░    ░ ░ ░  ░ ░░    ░░░░░   ░░░ ░░░░░  ░ ░   ░ ░    ░    ░░░░     ░ ░░ ░  ░   ░░░░   ░  ░░
+ 
+   ~~     - -      ·   ~    -     ~      ~~     - -      ~~       - -   ~      ·       - -     ~   ·      -   ·      ~~
+ue   sync   deadline     build    test   rebase  patch    fix   test     ship     metrics   commit   rebase   commit
+  pr   update   report   retry  ping   rebase    push  status    merge    review   report  ticket    lint    ticket   re
+  ping   todo   merge  standup   queue   commit  fix   ticket   deploy   release   ticket  diff  asap  pr   patch   push
+d  retry  sync  deploy  commit  patch  build   rebase   todo   status  rebase   merge   merge  commit  deploy  deadline
+rt  ticket  fix  ping merge push  report  commit  review  deploy  ci  diff  asap  test todo  diff  push  deadline ticket
+metrics  pr  asap  retry  pr retry  rebase  queue retry ci release  diff deadline  retry deadline  ticket  merge ci  spr
+asap release  pr release update todo asap rebase retry  lint  lint  todo  retry  todo asap asap  build review report pr
+rebase  patch ci ship  diff fix  retry  update  standup  pr  ci standup  ship  commit release fix  patch report deploy
+  commit diff ci  rebase deploy asap lint ci  pr  ship metrics  retry diff  lint  todo  diff  todo  status  metrics  pus
+est deploy ci fix ping fix  rebase rebase  sync merge  fix sprint  push ci  release  queue push  review  ship fix standu
+standup ship  retry  build sprint status ping release release  sync status  status  report asap ping  ship deadline todo
+merge  ticket ci test  asap test sprint diff  build  ticket  queue fix  todo  lint report push review  queue  todo  ship
+ap deadline  ship queue ci  sprint ping  review retry  queue  patch  sprint  commit  retry report  patch  ticket  diff
+ping sprint merge fix deploy lint  review ping  test  report diff  report update  status rebase  review ticket  ticket
+y  ship   status   fix   todo  asap   sync   test   commit   ping   lint  test   report  lint  rebase  pr  retry   asap
+ rebase  pr  standup   rebase  update   review   asap  todo  deadline   report  test   update   review  report  retry
+atch   commit    deploy    retry  queue    status    rebase  asap  pr                      oy   status   ship  diff    p
+     test  test  standup    retry   sync     merge   rebase  test       push    patch  depl        retry   ping   lint
+   ~~    ~       ·       - -      ·   - -      - -     -    -       diff     pr    patch     ci         ·       ~   -
+                                                                    ~~                           ~
+░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░                 ·   ~~     ·    ·             ░░░░░░░░░░░░░░░░
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒░                         ·                     ░▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒░                   ·  ·    ·  ·                ░▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+██████████████▓██▓██▓███████████████████████▓█████████▓▒░                                               ░▒▓███▓█████████
+▓██████████████████▓███▓███████▓███▓▓██████████▓██████▓▓▒░                 ·      · ·   ·              ░▒▓▓█████████████
+███▓██████████▓█████████████████▓███████████▓█████▓████▓▓▒░           ·   ·   ·           ·           ░▒▓▓▓█████████▓█▓█
+█████████████████▓███████████████████████████████▓█▓████▓▒▒           ·           ·   ·   ·           ▒▒▓▓█████████▓████
+███████████████████████▓█▓██▓████████████████████████████▓▒▒░               ·                       ░▒▒▓█████▓██████████
+██▓████████████████████▓▓██▓██████████▓█▓████▓██████████▓█▓▓▒░          ·     ·      ·             ░▒▓▓████████▓██████▓█
+███▓██████████████████████████████████▓████████████████████▓▓▒▒░         ·          ·            ░▒▒▓▓██████████▓███████
+█████▓███████████████▓███████████████▓██████▓████████▓██████▓▓▓▒▒░          · ·   诗           ░▒▒▓▓███▓█████▓█▓████████
+████▓███▓███████████████▓██▓███████████████▓███████████████████▓▓▓▒▒░                       ░▒▒▓▓▓██████████████████████
+█████████████▓█████▓▓████▓█████▓█▓███████████████████████▓████▓██▓▓▓▓▒▒░░░             ░░░▒▒▓▓▓▓██████▓███████████▓█████
+▓██████████████████████████████▓██████████▓██████████████▓███▓█▓█████▓▓▓▓▓▒▒▒▒▒▒▒▒▒▒▒▒▒▓▓▓▓█▓▓██▓████████████▓██████████
+█████████████▓█████▓████████████████▓█████▓█████████████████████████████████▓▓▓▓▓▓▓▓▓█▓████████▓██▓██████▓██████████████
+=== FRAME 200ms ===
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒  ▒▒▒▒▒▒▒▒▒▒▒▒▒▒  ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒ ▒▒▒▒▒▒▒▒▒▒ ▒ ▒▒▒▒▒▒▒▒▒ ▒▒▒ ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
+░░░  ░      ░░ ░ ░     ░  ░░ ░░    ░ ░ ░  ░ ░░    ░░░░░   ░░░ ░░░░░  ░ ░   ░ ░    ░    ░░░░     ░ ░░ ░  ░   ░░░░   ░  ░░
+ 
+    ~~     - -      ·   ~    -     ~      ~~     - -      ~~       - -   ~      ·       - -     ~   ·      -   ·      ~~
+eue   sync   deadline     build    test   rebase  patch    fix   test     ship     metrics   commit   rebase   commit
+   pr   update   report   retry  ping   rebase    push  status    merge    review   report  ticket    lint    ticket   r
+h  ping   todo   merge  standup   queue   commit  fix   ticket   deploy   release   ticket  diff  asap  pr   patch   pus
+ild  retry  sync  deploy  commit  patch  build   rebase   todo   status  rebase   merge   merge  commit  deploy  deadlin
+port  ticket  fix  ping merge push  report  commit  review  deploy  ci  diff  asap  test todo  diff  push  deadline tick
+d metrics  pr  asap  retry  pr retry  rebase  queue retry ci release  diff deadline  retry deadline  ticket  merge ci  s
+e asap release  pr release update todo asap rebase retry  lint  lint  todo  retry  todo asap asap  build review report p
+r  rebase  patch ci ship  diff fix  retry  update  standup  pr  ci standup  ship  commit release fix  patch report deplo
+odo  commit diff ci  rebase deploy asap lint ci  pr  ship metrics  retry diff  lint  todo  diff  todo  status  metrics
+  test deploy ci fix ping fix  rebase rebase  sync merge  fix sprint  push ci  release  queue push  review  ship fix sta
+ch standup ship  retry  build sprint status ping release release  sync status  status  report asap ping  ship deadline t
+  merge  ticket ci test  asap test sprint diff  build  ticket  queue fix  todo  lint report push review  queue  todo  sh
+asap deadline  ship queue ci  sprint ping  review retry  queue  patch  sprint  commit  retry report  patch  ticket  diff
+  ping sprint merge fix deploy lint  review ping  test  report diff  report update  status rebase  review ticket  ticket
+try  ship   status   fix   todo  asap   sync   test   commit   ping   lint  test   report  lint  rebase  pr  retry   asa
+  rebase  pr  standup   rebase  update   review   asap  todo  deadline   report  test   update   review  report  retry
+patch   commit    deploy    retry  queue    status    rebase  asap  pr                     loy   status   ship  diff
+y     test  test  standup    retry   sync     merge   rebase  tes        push    patch  dep         retry   ping   lint
+    ~~    ~       ·       - -      ·   - -      - -     -    -   t   diff     pr    patch     ci         ·       ~   -
+                                                                     ~                     ·      ~
+░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░             ~    ·   ~~     ·                 ░░░░░░░░░░░░░░░░
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒░                      ·  ·                     ░▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒░                    ·      ·  ·                ░▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+██████████████▓██▓██▓███████████████████████▓█████████▓▒░                                               ░▒▓███▓█████████
+▓██████████████████▓███▓███████▓███▓▓██████████▓██████▓▓▒░                 ·      ·      ·             ░▒▓▓█████████████
+███▓██████████▓█████████████████▓███████████▓█████▓████▓▓▒░           ·   ·   ·     ·     ·           ░▒▓▓▓█████████▓█▓█
+█████████████████▓███████████████████████████████▓█▓████▓▒▒           ·           ·   ·               ▒▒▓▓█████████▓████
+███████████████████████▓█▓██▓████████████████████████████▓▒▒░               ·             ·         ░▒▒▓█████▓██████████
+██▓████████████████████▓▓██▓██████████▓█▓████▓██████████▓█▓▓▒░         ·      ·      ·             ░▒▓▓████████▓██████▓█
+███▓██████████████████████████████████▓████████████████████▓▓▒▒░         ·         ·             ░▒▒▓▓██████████▓███████
+█████▓███████████████▓███████████████▓██████▓████████▓██████▓▓▓▒▒░          · ·   诗           ░▒▒▓▓███▓█████▓█▓████████
+████▓███▓███████████████▓██▓███████████████▓███████████████████▓▓▓▒▒░                       ░▒▒▓▓▓██████████████████████
+█████████████▓█████▓▓████▓█████▓█▓███████████████████████▓████▓██▓▓▓▓▒▒░░░             ░░░▒▒▓▓▓▓██████▓███████████▓█████
+▓██████████████████████████████▓██████████▓██████████████▓███▓█▓█████▓▓▓▓▓▒▒▒▒▒▒▒▒▒▒▒▒▒▓▓▓▓█▓▓██▓████████████▓██████████
+█████████████▓█████▓████████████████▓█████▓█████████████████████████████████▓▓▓▓▓▓▓▓▓█▓████████▓██▓██████▓██████████████
+=== FRAME 200ms ===
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒  ▒▒▒▒▒▒▒▒▒▒▒▒▒▒  ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒ ▒▒▒▒▒▒▒▒▒▒ ▒ ▒▒▒▒▒▒▒▒▒ ▒▒▒ ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
+░░░  ░      ░░ ░ ░     ░  ░░ ░░    ░ ░ ░  ░ ░░    ░░░░░   ░░░ ░░░░░  ░ ░   ░ ░    ░    ░░░░     ░ ░░ ░  ░   ░░░░   ░  ░░
+ 
+    ~~     - -      ·   ~    -     ~      ~~     - -      ~~       - -   ~      ·       - -     ~   ·      -   ·      ~~
+ueue   sync   deadline     build    test   rebase  patch    fix   test     ship     metrics   commit   rebase   commit
+e    pr   update   report   retry  ping   rebase    push  status    merge    review   report  ticket    lint    ticket
+ush  ping   todo   merge  standup   queue   commit  fix   ticket   deploy   release   ticket  diff  asap  pr   patch   p
+build  retry  sync  deploy  commit  patch  build   rebase   todo   status  rebase   merge   merge  commit  deploy  deadl
+report  ticket  fix  ping merge push  report  commit  review  deploy  ci  diff  asap  test todo  diff  push  deadline ti
+uild metrics  pr  asap  retry  pr retry  rebase  queue retry ci release  diff deadline  retry deadline  ticket  merge ci
+erge asap release  pr release update todo asap rebase retry  lint  lint  todo  retry  todo asap asap  build review repor
+y pr  rebase  patch ci ship  diff fix  retry  update  standup  pr  ci standup  ship  commit release fix  patch report de
+  todo  commit diff ci  rebase deploy asap lint ci  pr  ship metrics  retry diff  lint  todo  diff  todo  status  metric
+sap  test deploy ci fix ping fix  rebase rebase  sync merge  fix sprint  push ci  release  queue push  review  ship fix
+patch standup ship  retry  build sprint status ping release release  sync status  status  report asap ping  ship deadlin
+iff  merge  ticket ci test  asap test sprint diff  build  ticket  queue fix  todo  lint report push review  queue  todo
+do asap deadline  ship queue ci  sprint ping  review retry  queue  patch  sprint  commit  retry report  patch  ticket  d
+ge  ping sprint merge fix deploy lint  review ping  test  report diff  report update  status rebase  review ticket  tick
+retry  ship   status   fix   todo  asap   sync   test   commit   ping   lint  test   report  lint  rebase  pr  retry   a
+g   rebase  pr  standup   rebase  update   review   asap  todo  deadline   report  test   update   review  report  retry
+  patch   commit    deploy    retry  queue    status    rebase  asap                       eploy   status   ship  diff
+oy     test  test  standup    retry   sync     merge   rebase  te     pr   push    patch  d     i    retry   ping   lint
+    ~~    ~       ·       - -      ·   - -      - -     -    -   st   diff     p     patch     c         ·       ~   -
+                                                                     ~          r          ·      ~
+░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░             ~    ·   ~~     ·                 ░░░░░░░░░░░░░░░░
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒░                      ·  ·                     ░▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒░                    ·       ·                  ░▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+██████████████▓██▓██▓███████████████████████▓█████████▓▒░                              ·                ░▒▓███▓█████████
+▓██████████████████▓███▓███████▓███▓▓██████████▓██████▓▓▒░            ·    ·      ·      ·             ░▒▓▓█████████████
+███▓██████████▓█████████████████▓███████████▓█████▓████▓▓▒░               ·    ·    ·     ·           ░▒▓▓▓█████████▓█▓█
+█████████████████▓███████████████████████████████▓█▓████▓▒▒           ·          ·    ·               ▒▒▓▓█████████▓████
+███████████████████████▓█▓██▓████████████████████████████▓▒▒░          ·    ·             ·         ░▒▒▓█████▓██████████
+██▓████████████████████▓▓██▓██████████▓█▓████▓██████████▓█▓▓▒░                ·      ·             ░▒▓▓████████▓██████▓█
+███▓██████████████████████████████████▓████████████████████▓▓▒▒░         ·         ·             ░▒▒▓▓██████████▓███████
+█████▓███████████████▓███████████████▓██████▓████████▓██████▓▓▓▒▒░         ·  ·   诗           ░▒▒▓▓███▓█████▓█▓████████
+████▓███▓███████████████▓██▓███████████████▓███████████████████▓▓▓▒▒░                       ░▒▒▓▓▓██████████████████████
+█████████████▓█████▓▓████▓█████▓█▓███████████████████████▓████▓██▓▓▓▓▒▒░░░             ░░░▒▒▓▓▓▓██████▓███████████▓█████
+▓██████████████████████████████▓██████████▓██████████████▓███▓█▓█████▓▓▓▓▓▒▒▒▒▒▒▒▒▒▒▒▒▒▓▓▓▓█▓▓██▓████████████▓██████████
+█████████████▓█████▓████████████████▓█████▓█████████████████████████████████▓▓▓▓▓▓▓▓▓█▓████████▓██▓██████▓██████████████
+=== FRAME 200ms ===
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒  ▒▒▒▒▒▒▒▒▒▒▒▒▒▒  ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒ ▒▒▒▒▒▒▒▒▒▒ ▒ ▒▒▒▒▒▒▒▒▒ ▒▒▒ ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
+░░░  ░      ░░ ░ ░     ░  ░░ ░░    ░ ░ ░  ░ ░░    ░░░░░   ░░░ ░░░░░  ░ ░   ░ ░    ░    ░░░░     ░ ░░ ░  ░   ░░░░   ░  ░░
+ 
+-    ~~     - -      ·   ~    -     ~      ~~     - -      ~~       - -   ~      ·       - -     ~   ·      -   ·      ~
+queue   sync   deadline     build    test   rebase  patch    fix   test     ship     metrics   commit   rebase   commit
+se    pr   update   report   retry  ping   rebase    push  status    merge    review   report  ticket    lint    ticket
+ push  ping   todo   merge  standup   queue   commit  fix   ticket   deploy   release   ticket  diff  asap  pr   patch
+  build  retry  sync  deploy  commit  patch  build   rebase   todo   status  rebase   merge   merge  commit  deploy  dea
+us report  ticket  fix  ping merge push  report  commit  review  deploy  ci  diff  asap  test todo  diff  push  deadline
+e build metrics  pr  asap  retry  pr retry  rebase  queue retry ci release  diff deadline  retry deadline  ticket  merge
+  merge asap release  pr release update todo asap rebase retry  lint  lint  todo  retry  todo asap asap  build review re
+etry pr  rebase  patch ci ship  diff fix  retry  update  standup  pr  ci standup  ship  commit release fix  patch report
+ine  todo  commit diff ci  rebase deploy asap lint ci  pr  ship metrics  retry diff  lint  todo  diff  todo  status  met
+e asap  test deploy ci fix ping fix  rebase rebase  sync merge  fix sprint  push ci  release  queue push  review  ship f
+t  patch standup ship  retry  build sprint status ping release release  sync status  status  report asap ping  ship dead
+e diff  merge  ticket ci test  asap test sprint diff  build  ticket  queue fix  todo  lint report push review  queue  to
+ todo asap deadline  ship queue ci  sprint ping  review retry  queue  patch  sprint  commit  retry report  patch  ticket
+merge  ping sprint merge fix deploy lint  review ping  test  report diff  report update  status rebase  review ticket  t
+  retry  ship   status   fix   todo  asap   sync   test   commit   ping   lint  test   report  lint  rebase  pr  retry
+ing   rebase  pr  standup   rebase  update   review   asap  todo  deadline   report  test   update   review  report  ret
+   patch   commit    deploy    retry  queue    status    rebase  asap                      deploy   status   ship  diff
+loy     test  test  standup    retry   sync     merge   rebase  t      pr   push    patch       ci    retry   ping   lin
+-    ~~    ~       ·       - -      ·   - -      - -     -       est   diff      r    patch        ~      ·       ~   -
+                                                              -                 p           ·
+░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░             ~~    ·   ~~     ·                ░░░░░░░░░░░░░░░░
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒░                      ·  ·                     ░▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒░                    ·       ·                  ░▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+██████████████▓██▓██▓███████████████████████▓█████████▓▒░                  ·           ·                ░▒▓███▓█████████
+▓██████████████████▓███▓███████▓███▓▓██████████▓██████▓▓▒░            ·           ·      ·             ░▒▓▓█████████████
+███▓██████████▓█████████████████▓███████████▓█████▓████▓▓▒░               ·    ·     ·    ·           ░▒▓▓▓█████████▓█▓█
+█████████████████▓███████████████████████████████▓█▓████▓▒▒           ·          ·    ·               ▒▒▓▓█████████▓████
+███████████████████████▓█▓██▓████████████████████████████▓▒▒░          ·   ·  ·           ·         ░▒▒▓█████▓██████████
+██▓████████████████████▓▓██▓██████████▓█▓████▓██████████▓█▓▓▒░                       ·             ░▒▓▓████████▓██████▓█
+███▓██████████████████████████████████▓████████████████████▓▓▒▒░         · ·       ·             ░▒▒▓▓██████████▓███████
+█████▓███████████████▓███████████████▓██████▓████████▓██████▓▓▓▒▒░            ·   诗           ░▒▒▓▓███▓█████▓█▓████████
+████▓███▓███████████████▓██▓███████████████▓███████████████████▓▓▓▒▒░                       ░▒▒▓▓▓██████████████████████
+█████████████▓█████▓▓████▓█████▓█▓███████████████████████▓████▓██▓▓▓▓▒▒░░░             ░░░▒▒▓▓▓▓██████▓███████████▓█████
+▓██████████████████████████████▓██████████▓██████████████▓███▓█▓█████▓▓▓▓▓▒▒▒▒▒▒▒▒▒▒▒▒▒▓▓▓▓█▓▓██▓████████████▓██████████
+█████████████▓█████▓████████████████▓█████▓█████████████████████████████████▓▓▓▓▓▓▓▓▓█▓████████▓██▓██████▓██████████████
+=== FRAME 200ms ===
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒  ▒▒▒▒▒▒▒▒▒▒▒▒▒▒  ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒ ▒▒▒▒▒▒▒▒▒▒ ▒ ▒▒▒▒▒▒▒▒▒ ▒▒▒ ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
+░░░  ░      ░░ ░ ░     ░  ░░ ░░    ░ ░ ░  ░ ░░    ░░░░░   ░░░ ░░░░░  ░ ░   ░ ░    ░    ░░░░     ░ ░░ ░  ░   ░░░░   ░  ░░
+ 
+ -    ~~     - -      ·   ~    -     ~      ~~     - -      ~~       - -   ~      ·       - -     ~   ·      -   ·
+ queue   sync   deadline     build    test   rebase  patch    fix   test     ship     metrics   commit   rebase   commit
+ease    pr   update   report   retry  ping   rebase    push  status    merge    review   report  ticket    lint    ticke
+r  push  ping   todo   merge  standup   queue   commit  fix   ticket   deploy   release   ticket  diff  asap  pr   patch
+ort  build  retry  sync  deploy  commit  patch  build   rebase   todo   status  rebase   merge   merge  commit  deploy
+atus report  ticket  fix  ping merge push  report  commit  review  deploy  ci  diff  asap  test todo  diff  push  deadli
+eue build metrics  pr  asap  retry  pr retry  rebase  queue retry ci release  diff deadline  retry deadline  ticket  mer
+ate  merge asap release  pr release update todo asap rebase retry  lint  lint  todo  retry  todo asap asap  build review
+  retry pr  rebase  patch ci ship  diff fix  retry  update  standup  pr  ci standup  ship  commit release fix  patch rep
+adline  todo  commit diff ci  rebase deploy asap lint ci  pr  ship metrics  retry diff  lint  todo  diff  todo  status
+line asap  test deploy ci fix ping fix  rebase rebase  sync merge  fix sprint  push ci  release  queue push  review  shi
+test  patch standup ship  retry  build sprint status ping release release  sync status  status  report asap ping  ship d
+erge diff  merge  ticket ci test  asap test sprint diff  build  ticket  queue fix  todo  lint report push review  queue
+p  todo asap deadline  ship queue ci  sprint ping  review retry  queue  patch  sprint  commit  retry report  patch  tick
+e merge  ping sprint merge fix deploy lint  review ping  test  report diff  report update  status rebase  review ticket
+ine  retry  ship   status   fix   todo  asap   sync   test   commit   ping   lint  test   report  lint  rebase  pr  retr
+ ping   rebase  pr  standup   rebase  update   review   asap  todo  deadline   report  test   update   review  report  r
+e    patch   commit    deploy    retry  queue    status    rebase  asa                       deploy   status   ship  dif
+ploy     test  test  standup    retry   sync     merge   rebase       p  pr   push    patch      ci    retry   ping   li
+ -    ~~    ~       ·       - -      ·   - -      - -     -      test   diff     pr    patch        ~      ·       ~   -
+                                                               -                             ·
+░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░              ~~    ·   ~~     ·               ░░░░░░░░░░░░░░░░
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒░                       · ·                     ░▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒░                    ·       ·                  ░▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+██████████████▓██▓██▓███████████████████████▓█████████▓▒░                  ·           ·                ░▒▓███▓█████████
+▓██████████████████▓███▓███████▓███▓▓██████████▓██████▓▓▒░            ·           ·      ·             ░▒▓▓█████████████
+███▓██████████▓█████████████████▓███████████▓█████▓████▓▓▒░                ·   ·     ·    ·           ░▒▓▓▓█████████▓█▓█
+█████████████████▓███████████████████████████████▓█▓████▓▒▒           ·          ·   ·                ▒▒▓▓█████████▓████
+███████████████████████▓█▓██▓████████████████████████████▓▒▒░          ·   ·  ·           ·         ░▒▒▓█████▓██████████
+██▓████████████████████▓▓██▓██████████▓█▓████▓██████████▓█▓▓▒░           ·           ·             ░▒▓▓████████▓██████▓█
+███▓██████████████████████████████████▓████████████████████▓▓▒▒░           ·       ·             ░▒▒▓▓██████████▓███████
+█████▓███████████████▓███████████████▓██████▓████████▓██████▓▓▓▒▒░            · · 诗           ░▒▒▓▓███▓█████▓█▓████████
+████▓███▓███████████████▓██▓███████████████▓███████████████████▓▓▓▒▒░                       ░▒▒▓▓▓██████████████████████
+█████████████▓█████▓▓████▓█████▓█▓███████████████████████▓████▓██▓▓▓▓▒▒░░░             ░░░▒▒▓▓▓▓██████▓███████████▓█████
+▓██████████████████████████████▓██████████▓██████████████▓███▓█▓█████▓▓▓▓▓▒▒▒▒▒▒▒▒▒▒▒▒▒▓▓▓▓█▓▓██▓████████████▓██████████
+█████████████▓█████▓████████████████▓█████▓█████████████████████████████████▓▓▓▓▓▓▓▓▓█▓████████▓██▓██████▓██████████████
+=== FRAME 200ms ===
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒  ▒▒▒▒▒▒▒▒▒▒▒▒▒▒  ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒ ▒▒▒▒▒▒▒▒▒▒ ▒ ▒▒▒▒▒▒▒▒▒ ▒▒▒ ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
+░░░  ░      ░░ ░ ░     ░  ░░ ░░    ░ ░ ░  ░ ░░    ░░░░░   ░░░ ░░░░░  ░ ░   ░ ░    ░    ░░░░     ░ ░░ ░  ░   ░░░░   ░  ░░
+ 
+ -    ~~     - -      ·   ~    -     ~      ~~     - -      ~~       - -   ~      ·       - -     ~   ·      -   ·
+  queue   sync   deadline     build    test   rebase  patch    fix   test     ship     metrics   commit   rebase   commi
+lease    pr   update   report   retry  ping   rebase    push  status    merge    review   report  ticket    lint    tick
+ pr  push  ping   todo   merge  standup   queue   commit  fix   ticket   deploy   release   ticket  diff  asap  pr   pat
+eport  build  retry  sync  deploy  commit  patch  build   rebase   todo   status  rebase   merge   merge  commit  deploy
+ status report  ticket  fix  ping merge push  report  commit  review  deploy  ci  diff  asap  test todo  diff  push  dea
+ queue build metrics  pr  asap  retry  pr retry  rebase  queue retry ci release  diff deadline  retry deadline  ticket
+update  merge asap release  pr release update todo asap rebase retry  lint  lint  todo  retry  todo asap asap  build rev
+ket  retry pr  rebase  patch ci ship  diff fix  retry  update  standup  pr  ci standup  ship  commit release fix  patch
+ deadline  todo  commit diff ci  rebase deploy asap lint ci  pr  ship metrics  retry diff  lint  todo  diff  todo  statu
+eadline asap  test deploy ci fix ping fix  rebase rebase  sync merge  fix sprint  push ci  release  queue push  review
+s  test  patch standup ship  retry  build sprint status ping release release  sync status  status  report asap ping  shi
+  merge diff  merge  ticket ci test  asap test sprint diff  build  ticket  queue fix  todo  lint report push review  que
+ship  todo asap deadline  ship queue ci  sprint ping  review retry  queue  patch  sprint  commit  retry report  patch  t
+ease merge  ping sprint merge fix deploy lint  review ping  test  report diff  report update  status rebase  review tick
+dline  retry  ship   status   fix   todo  asap   sync   test   commit   ping   lint  test   report  lint  rebase  pr  re
+y  ping   rebase  pr  standup   rebase  update   review   asap  todo  deadline   report  test   update   review  report
+ge    patch   commit    deploy    retry  queue    status    rebase  as                     h  deploy   status   ship  di
+eploy     test  test  standup    retry   sync     merge   rebase      ap  pr   push    patc       ci    retry   ping   l
+ -    ~~    ~       ·       - -      ·   - -      - -     -       test   diff     pr    patch       ~      ·       ~   -
+                                                               -                             ·
+░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░              ~~    ·   ~~     ·               ░░░░░░░░░░░░░░░░
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒░                       ·  ·                    ░▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒░                    ·       ·                  ░▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+██████████████▓██▓██▓███████████████████████▓█████████▓▒░                  ·           ·                ░▒▓███▓█████████
+▓██████████████████▓███▓███████▓███▓▓██████████▓██████▓▓▒░            ·           ·      ·             ░▒▓▓█████████████
+███▓██████████▓█████████████████▓███████████▓█████▓████▓▓▒░                ·   ·     ·                ░▒▓▓▓█████████▓█▓█
+█████████████████▓███████████████████████████████▓█▓████▓▒▒           ·    ·     ·   ·    ·           ▒▒▓▓█████████▓████
+███████████████████████▓█▓██▓████████████████████████████▓▒▒░          ·      ·           ·         ░▒▒▓█████▓██████████
+██▓████████████████████▓▓██▓██████████▓█▓████▓██████████▓█▓▓▒░           ·           ·             ░▒▓▓████████▓██████▓█
+███▓██████████████████████████████████▓████████████████████▓▓▒▒░           ·       ·             ░▒▒▓▓██████████▓███████
+█████▓███████████████▓███████████████▓██████▓████████▓██████▓▓▓▒▒░           ·   诗            ░▒▒▓▓███▓█████▓█▓████████
+████▓███▓███████████████▓██▓███████████████▓███████████████████▓▓▓▒▒░                       ░▒▒▓▓▓██████████████████████
+█████████████▓█████▓▓████▓█████▓█▓███████████████████████▓████▓██▓▓▓▓▒▒░░░             ░░░▒▒▓▓▓▓██████▓███████████▓█████
+▓██████████████████████████████▓██████████▓██████████████▓███▓█▓█████▓▓▓▓▓▒▒▒▒▒▒▒▒▒▒▒▒▒▓▓▓▓█▓▓██▓████████████▓██████████
+█████████████▓█████▓████████████████▓█████▓█████████████████████████████████▓▓▓▓▓▓▓▓▓█▓████████▓██▓██████▓██████████████
+=== FRAME 200ms ===
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒  ▒▒▒▒▒▒▒▒▒▒▒▒▒▒  ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒ ▒▒▒▒▒▒▒▒▒▒ ▒ ▒▒▒▒▒▒▒▒▒ ▒▒▒ ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
+░░░  ░      ░░ ░ ░     ░  ░░ ░░    ░ ░ ░  ░ ░░    ░░░░░   ░░░ ░░░░░  ░ ░   ░ ░    ░    ░░░░     ░ ░░ ░  ░   ░░░░   ░  ░░
+ 
+  -    ~~     - -      ·   ~    -     ~      ~~     - -      ~~       - -   ~      ·       - -     ~   ·      -   ·
+x  queue   sync   deadline     build    test   rebase  patch    fix   test     ship     metrics   commit   rebase   comm
+release    pr   update   report   retry  ping   rebase    push  status    merge    review   report  ticket    lint    ti
+  pr  push  ping   todo   merge  standup   queue   commit  fix   ticket   deploy   release   ticket  diff  asap  pr   pa
+ report  build  retry  sync  deploy  commit  patch  build   rebase   todo   status  rebase   merge   merge  commit  depl
+pr status report  ticket  fix  ping merge push  report  commit  review  deploy  ci  diff  asap  test todo  diff  push  d
+p  queue build metrics  pr  asap  retry  pr retry  rebase  queue retry ci release  diff deadline  retry deadline  ticket
+e update  merge asap release  pr release update todo asap rebase retry  lint  lint  todo  retry  todo asap asap  build r
+ticket  retry pr  rebase  patch ci ship  diff fix  retry  update  standup  pr  ci standup  ship  commit release fix  pat
+te  deadline  todo  commit diff ci  rebase deploy asap lint ci  pr  ship metrics  retry diff  lint  todo  diff  todo  st
+y deadline asap  test deploy ci fix ping fix  rebase rebase  sync merge  fix sprint  push ci  release  queue push  revie
+rics  test  patch standup ship  retry  build sprint status ping release release  sync status  status  report asap ping
+et  merge diff  merge  ticket ci test  asap test sprint diff  build  ticket  queue fix  todo  lint report push review  q
+t ship  todo asap deadline  ship queue ci  sprint ping  review retry  queue  patch  sprint  commit  retry report  patch
+elease merge  ping sprint merge fix deploy lint  review ping  test  report diff  report update  status rebase  review ti
+eadline  retry  ship   status   fix   todo  asap   sync   test   commit   ping   lint  test   report  lint  rebase  pr
+ry  ping   rebase  pr  standup   rebase  update   review   asap  todo  deadline   report  test   update   review  report
+erge    patch   commit    deploy    retry  queue    status    rebase                       tch  deploy   status   ship
+deploy     test  test  standup    retry   sync     merge   rebase     asap  pr   push    pa        ci    retry   ping
+  -    ~~    ~       ·       - -      ·   - -      - -     -       test   diff     pr    patch       ~      ·       ~
+                                                                -                             ·
+░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░               ~~    ·   ~~     ·              ░░░░░░░░░░░░░░░░
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒░                       ·  ·                    ░▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒░                    ·       ·                  ░▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+██████████████▓██▓██▓███████████████████████▓█████████▓▒░                  ·           ·                ░▒▓███▓█████████
+▓██████████████████▓███▓███████▓███▓▓██████████▓██████▓▓▒░            ·           ·      ·             ░▒▓▓█████████████
+███▓██████████▓█████████████████▓███████████▓█████▓████▓▓▒░           ·    ·   ·     ·                ░▒▓▓▓█████████▓█▓█
+█████████████████▓███████████████████████████████▓█▓████▓▒▒                ·     ·   ·    ·           ▒▒▓▓█████████▓████
+███████████████████████▓█▓██▓████████████████████████████▓▒▒░          ·      ·           ·         ░▒▒▓█████▓██████████
+██▓████████████████████▓▓██▓██████████▓█▓████▓██████████▓█▓▓▒░           ·           ·             ░▒▓▓████████▓██████▓█
+███▓██████████████████████████████████▓████████████████████▓▓▒▒░           ·       ·             ░▒▒▓▓██████████▓███████
+█████▓███████████████▓███████████████▓██████▓████████▓██████▓▓▓▒▒░           ·   诗            ░▒▒▓▓███▓█████▓█▓████████
+████▓███▓███████████████▓██▓███████████████▓███████████████████▓▓▓▒▒░                       ░▒▒▓▓▓██████████████████████
+█████████████▓█████▓▓████▓█████▓█▓███████████████████████▓████▓██▓▓▓▓▒▒░░░             ░░░▒▒▓▓▓▓██████▓███████████▓█████
+▓██████████████████████████████▓██████████▓██████████████▓███▓█▓█████▓▓▓▓▓▒▒▒▒▒▒▒▒▒▒▒▒▒▓▓▓▓█▓▓██▓████████████▓██████████
+█████████████▓█████▓████████████████▓█████▓█████████████████████████████████▓▓▓▓▓▓▓▓▓█▓████████▓██▓██████▓██████████████
+=== FRAME 200ms ===
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒  ▒▒▒▒▒▒▒▒▒▒▒▒▒▒  ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒ ▒▒▒▒▒▒▒▒▒▒ ▒ ▒▒▒▒▒▒▒▒▒ ▒▒▒ ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
+░░░  ░      ░░ ░ ░     ░  ░░ ░░    ░ ░ ░  ░ ░░    ░░░░░   ░░░ ░░░░░  ░ ░   ░ ░    ░    ░░░░     ░ ░░ ░  ░   ░░░░   ░  ░░
+ 
+   -    ~~     - -      ·   ~    -     ~      ~~     - -      ~~       - -   ~      ·       - -     ~   ·      -   ·
+fix  queue   sync   deadline     build    test   rebase  patch    fix   test     ship     metrics   commit   rebase   co
+ release    pr   update   report   retry  ping   rebase    push  status    merge    review   report  ticket    lint    t
+us  pr  push  ping   todo   merge  standup   queue   commit  fix   ticket   deploy   release   ticket  diff  asap  pr
+   report  build  retry  sync  deploy  commit  patch  build   rebase   todo   status  rebase   merge   merge  commit  de
+  pr status report  ticket  fix  ping merge push  report  commit  review  deploy  ci  diff  asap  test todo  diff  push
+asap  queue build metrics  pr  asap  retry  pr retry  rebase  queue retry ci release  diff deadline  retry deadline  tic
+base update  merge asap release  pr release update todo asap rebase retry  lint  lint  todo  retry  todo asap asap  buil
+g  ticket  retry pr  rebase  patch ci ship  diff fix  retry  update  standup  pr  ci standup  ship  commit release fix
+pdate  deadline  todo  commit diff ci  rebase deploy asap lint ci  pr  ship metrics  retry diff  lint  todo  diff  todo
+etry deadline asap  test deploy ci fix ping fix  rebase rebase  sync merge  fix sprint  push ci  release  queue push  re
+metrics  test  patch standup ship  retry  build sprint status ping release release  sync status  status  report asap pin
+icket  merge diff  merge  ticket ci test  asap test sprint diff  build  ticket  queue fix  todo  lint report push review
+rint ship  todo asap deadline  ship queue ci  sprint ping  review retry  queue  patch  sprint  commit  retry report  pat
+ release merge  ping sprint merge fix deploy lint  review ping  test  report diff  report update  status rebase  review
+ deadline  retry  ship   status   fix   todo  asap   sync   test   commit   ping   lint  test   report  lint  rebase  pr
+etry  ping   rebase  pr  standup   rebase  update   review   asap  todo  deadline   report  test   update   review  repo
+merge    patch   commit    deploy    retry  queue    status    rebase                      atch  deploy   status   ship
+  deploy     test  test  standup    retry   sync     merge   reba      asap  pr   push    p          ci    retry   ping
+   -    ~~    ~       ·       - -      ·   - -      - -     -    se  test   diff     pr    patch      ~      ·       ~
+                                                                 -                             ·
+░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░                ~~    ·   ~~     ·             ░░░░░░░░░░░░░░░░
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒░                       ·  ·                    ░▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒░                    ·       ·                  ░▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+██████████████▓██▓██▓███████████████████████▓█████████▓▒░                  ·            ·               ░▒▓███▓█████████
+▓██████████████████▓███▓███████▓███▓▓██████████▓██████▓▓▒░            ·           ·      ·             ░▒▓▓█████████████
+███▓██████████▓█████████████████▓███████████▓█████▓████▓▓▒░           ·    ·   ·     ·                ░▒▓▓▓█████████▓█▓█
+█████████████████▓███████████████████████████████▓█▓████▓▒▒                ·         ·    ·           ▒▒▓▓█████████▓████
+███████████████████████▓█▓██▓████████████████████████████▓▒▒░          ·      ·  ·        ·         ░▒▒▓█████▓██████████
+██▓████████████████████▓▓██▓██████████▓█▓████▓██████████▓█▓▓▒░          ·            ·             ░▒▓▓████████▓██████▓█
+███▓██████████████████████████████████▓████████████████████▓▓▒▒░           ·       ·             ░▒▒▓▓██████████▓███████
+█████▓███████████████▓███████████████▓██████▓████████▓██████▓▓▓▒▒░           ·   诗            ░▒▒▓▓███▓█████▓█▓████████
+████▓███▓███████████████▓██▓███████████████▓███████████████████▓▓▓▒▒░                       ░▒▒▓▓▓██████████████████████
+█████████████▓█████▓▓████▓█████▓█▓███████████████████████▓████▓██▓▓▓▓▒▒░░░             ░░░▒▒▓▓▓▓██████▓███████████▓█████
+▓██████████████████████████████▓██████████▓██████████████▓███▓█▓█████▓▓▓▓▓▒▒▒▒▒▒▒▒▒▒▒▒▒▓▓▓▓█▓▓██▓████████████▓██████████
+█████████████▓█████▓████████████████▓█████▓█████████████████████████████████▓▓▓▓▓▓▓▓▓█▓████████▓██▓██████▓██████████████
+=== FRAME 200ms ===
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒  ▒▒▒▒▒▒▒▒▒▒▒▒▒▒  ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒ ▒▒▒▒▒▒▒▒▒▒ ▒ ▒▒▒▒▒▒▒▒▒ ▒▒▒ ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
+░░░  ░      ░░ ░ ░     ░  ░░ ░░    ░ ░ ░  ░ ░░    ░░░░░   ░░░ ░░░░░  ░ ░   ░ ░    ░    ░░░░     ░ ░░ ░  ░   ░░░░   ░  ░░
+ 
+    -    ~~     - -      ·   ~    -     ~      ~~     - -      ~~       - -   ~      ·       - -     ~   ·      -   ·
+ fix  queue   sync   deadline     build    test   rebase  patch    fix   test     ship     metrics   commit   rebase   c
+  release    pr   update   report   retry  ping   rebase    push  status    merge    review   report  ticket    lint
+atus  pr  push  ping   todo   merge  standup   queue   commit  fix   ticket   deploy   release   ticket  diff  asap  pr
+us   report  build  retry  sync  deploy  commit  patch  build   rebase   todo   status  rebase   merge   merge  commit
+ket  pr status report  ticket  fix  ping merge push  report  commit  review  deploy  ci  diff  asap  test todo  diff  pu
+cs asap  queue build metrics  pr  asap  retry  pr retry  rebase  queue retry ci release  diff deadline  retry deadline
+ rebase update  merge asap release  pr release update todo asap rebase retry  lint  lint  todo  retry  todo asap asap  b
+ping  ticket  retry pr  rebase  patch ci ship  diff fix  retry  update  standup  pr  ci standup  ship  commit release fi
+e update  deadline  todo  commit diff ci  rebase deploy asap lint ci  pr  ship metrics  retry diff  lint  todo  diff  to
+e retry deadline asap  test deploy ci fix ping fix  rebase rebase  sync merge  fix sprint  push ci  release  queue push
+ch metrics  test  patch standup ship  retry  build sprint status ping release release  sync status  status  report asap
+  ticket  merge diff  merge  ticket ci test  asap test sprint diff  build  ticket  queue fix  todo  lint report push rev
+ sprint ship  todo asap deadline  ship queue ci  sprint ping  review retry  queue  patch  sprint  commit  retry report
+ pr release merge  ping sprint merge fix deploy lint  review ping  test  report diff  report update  status rebase  revi
+   deadline  retry  ship   status   fix   todo  asap   sync   test   commit   ping   lint  test   report  lint  rebase
+ retry  ping   rebase  pr  standup   rebase  update   review   asap  todo  deadline   report  test   update   review  re
+ merge    patch   commit    deploy    retry  queue    status    rebase                     patch  deploy   status   ship
+   deploy     test  test  standup    retry   sync     merge   reb       asap  pr   push         h     ci    retry   ping
+    -    ~~    ~       ·       - -      ·   - -      - -     -   ase  test   dif      pr    patc       ~      ·       ~
+                                                                  -             f          ·    ·
+░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░                 ~~    ·   ~~                  ░░░░░░░░░░░░░░░░
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒░                       ·                       ░▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒░                     ·    ·  ·                 ░▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+██████████████▓██▓██▓███████████████████████▓█████████▓▒░                   ·           ·               ░▒▓███▓█████████
+▓██████████████████▓███▓███████▓███▓▓██████████▓██████▓▓▒░             ·          ·                    ░▒▓▓█████████████
+███▓██████████▓█████████████████▓███████████▓█████▓████▓▓▒░           ·    ·   ·     ·   ·            ░▒▓▓▓█████████▓█▓█
+█████████████████▓███████████████████████████████▓█▓████▓▒▒                ·              ·           ▒▒▓▓█████████▓████
+███████████████████████▓█▓██▓████████████████████████████▓▒▒░          ·      ·  ·   ·              ░▒▒▓█████▓██████████
+██▓████████████████████▓▓██▓██████████▓█▓████▓██████████▓█▓▓▒░          ·           ·    ·         ░▒▓▓████████▓██████▓█
+███▓██████████████████████████████████▓████████████████████▓▓▒▒░          ·       ·              ░▒▒▓▓██████████▓███████
+█████▓███████████████▓███████████████▓██████▓████████▓██████▓▓▓▒▒░           ·   诗            ░▒▒▓▓███▓█████▓█▓████████
+████▓███▓███████████████▓██▓███████████████▓███████████████████▓▓▓▒▒░                       ░▒▒▓▓▓██████████████████████
+█████████████▓█████▓▓████▓█████▓█▓███████████████████████▓████▓██▓▓▓▓▒▒░░░             ░░░▒▒▓▓▓▓██████▓███████████▓█████
+▓██████████████████████████████▓██████████▓██████████████▓███▓█▓█████▓▓▓▓▓▒▒▒▒▒▒▒▒▒▒▒▒▒▓▓▓▓█▓▓██▓████████████▓██████████
+█████████████▓█████▓████████████████▓█████▓█████████████████████████████████▓▓▓▓▓▓▓▓▓█▓████████▓██▓██████▓██████████████
+=== FRAME 200ms ===
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒  ▒▒▒▒▒▒▒▒▒▒▒▒▒▒  ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒ ▒▒▒▒▒▒▒▒▒▒ ▒ ▒▒▒▒▒▒▒▒▒ ▒▒▒ ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
+░░░  ░      ░░ ░ ░     ░  ░░ ░░    ░ ░ ░  ░ ░░    ░░░░░   ░░░ ░░░░░  ░ ░   ░ ░    ░    ░░░░     ░ ░░ ░  ░   ░░░░   ░  ░░
+ 
+    -    ~~     - -      ·   ~    -     ~      ~~     - -      ~~       - -   ~      ·       - -     ~   ·      -   ·
+  fix  queue   sync   deadline     build    test   rebase  patch    fix   test     ship     metrics   commit   rebase
+x   release    pr   update   report   retry  ping   rebase    push  status    merge    review   report  ticket    lint
+status  pr  push  ping   todo   merge  standup   queue   commit  fix   ticket   deploy   release   ticket  diff  asap  p
+atus   report  build  retry  sync  deploy  commit  patch  build   rebase   todo   status  rebase   merge   merge  commit
+icket  pr status report  ticket  fix  ping merge push  report  commit  review  deploy  ci  diff  asap  test todo  diff
+rics asap  queue build metrics  pr  asap  retry  pr retry  rebase  queue retry ci release  diff deadline  retry deadline
+ci  rebase update  merge asap release  pr release update todo asap rebase retry  lint  lint  todo  retry  todo asap asap
+et ping  ticket  retry pr  rebase  patch ci ship  diff fix  retry  update  standup  pr  ci standup  ship  commit release
+ease update  deadline  todo  commit diff ci  rebase deploy asap lint ci  pr  ship metrics  retry diff  lint  todo  diff
+ease retry deadline asap  test deploy ci fix ping fix  rebase rebase  sync merge  fix sprint  push ci  release  queue pu
+patch metrics  test  patch standup ship  retry  build sprint status ping release release  sync status  status  report as
+int  ticket  merge diff  merge  ticket ci test  asap test sprint diff  build  ticket  queue fix  todo  lint report push
+t  sprint ship  todo asap deadline  ship queue ci  sprint ping  review retry  queue  patch  sprint  commit  retry report
+nt pr release merge  ping sprint merge fix deploy lint  review ping  test  report diff  report update  status rebase  re
+ap   deadline  retry  ship   status   fix   todo  asap   sync   test   commit   ping   lint  test   report  lint  rebase
+   retry  ping   rebase  pr  standup   rebase  update   review   asap  todo  deadline   report  test   update   review
+   merge    patch   commit    deploy    retry  queue    status    reba                       patch  deploy   status   sh
+    deploy     test  test  standup    retry   sync     merge   re     se  asap  pr   push       ch     ci    retry   pin
+    -    ~~    ~       ·       - -      ·   - -      - -     -   base  test   di f     pr    pat       ~      ·       ~
+                                                                  -             f          ·    ·
+░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░                 ~~    ·   ~~                  ░░░░░░░░░░░░░░░░
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒░                       ·                       ░▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒░                     ·    ·  ·                 ░▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+██████████████▓██▓██▓███████████████████████▓█████████▓▒░                   ·           ·               ░▒▓███▓█████████
+▓██████████████████▓███▓███████▓███▓▓██████████▓██████▓▓▒░             ·          ·                    ░▒▓▓█████████████
+███▓██████████▓█████████████████▓███████████▓█████▓████▓▓▒░           ·    ·   ·     ·   ·            ░▒▓▓▓█████████▓█▓█
+█████████████████▓███████████████████████████████▓█▓████▓▒▒                ·              ·           ▒▒▓▓█████████▓████
+███████████████████████▓█▓██▓████████████████████████████▓▒▒░          ·      ·  ·   ·              ░▒▒▓█████▓██████████
+██▓████████████████████▓▓██▓██████████▓█▓████▓██████████▓█▓▓▒░          ·           ·    ·         ░▒▓▓████████▓██████▓█
+███▓██████████████████████████████████▓████████████████████▓▓▒▒░          ·       ·              ░▒▒▓▓██████████▓███████
+█████▓███████████████▓███████████████▓██████▓████████▓██████▓▓▓▒▒░           ·   诗            ░▒▒▓▓███▓█████▓█▓████████
+████▓███▓███████████████▓██▓███████████████▓███████████████████▓▓▓▒▒░                       ░▒▒▓▓▓██████████████████████
+█████████████▓█████▓▓████▓█████▓█▓███████████████████████▓████▓██▓▓▓▓▒▒░░░             ░░░▒▒▓▓▓▓██████▓███████████▓█████
+▓██████████████████████████████▓██████████▓██████████████▓███▓█▓█████▓▓▓▓▓▒▒▒▒▒▒▒▒▒▒▒▒▒▓▓▓▓█▓▓██▓████████████▓██████████
+█████████████▓█████▓████████████████▓█████▓█████████████████████████████████▓▓▓▓▓▓▓▓▓█▓████████▓██▓██████▓██████████████
+=== FRAME 200ms ===
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒  ▒▒▒▒▒▒▒▒▒▒▒▒▒▒  ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒ ▒▒▒▒▒▒▒▒▒▒ ▒ ▒▒▒▒▒▒▒▒▒ ▒▒▒ ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
+░░░  ░      ░░ ░ ░     ░  ░░ ░░    ░ ░ ░  ░ ░░    ░░░░░   ░░░ ░░░░░  ░ ░   ░ ░    ░    ░░░░     ░ ░░ ░  ░   ░░░░   ░  ░░
+ 
+     -    ~~     - -      ·   ~    -     ~      ~~     - -      ~~       - -   ~      ·       - -     ~   ·      -   ·
+f  fix  queue   sync   deadline     build    test   rebase  patch    fix   test     ship     metrics   commit   rebase
+ix   release    pr   update   report   retry  ping   rebase    push  status    merge    review   report  ticket    lint
+  status  pr  push  ping   todo   merge  standup   queue   commit  fix   ticket   deploy   release   ticket  diff  asap
+status   report  build  retry  sync  deploy  commit  patch  build   rebase   todo   status  rebase   merge   merge  comm
+  ticket  pr status report  ticket  fix  ping merge push  report  commit  review  deploy  ci  diff  asap  test todo  dif
+metrics asap  queue build metrics  pr  asap  retry  pr retry  rebase  queue retry ci release  diff deadline  retry deadl
+p  ci  rebase update  merge asap release  pr release update todo asap rebase retry  lint  lint  todo  retry  todo asap a
+cket ping  ticket  retry pr  rebase  patch ci ship  diff fix  retry  update  standup  pr  ci standup  ship  commit relea
+release update  deadline  todo  commit diff ci  rebase deploy asap lint ci  pr  ship metrics  retry diff  lint  todo  di
+release retry deadline asap  test deploy ci fix ping fix  rebase rebase  sync merge  fix sprint  push ci  release  queue
+t patch metrics  test  patch standup ship  retry  build sprint status ping release release  sync status  status  report
+  lint  ticket  merge diff  merge  ticket ci test  asap test sprint diff  build  ticket  queue fix  todo  lint report pu
+port  sprint ship  todo asap deadline  ship queue ci  sprint ping  review retry  queue  patch  sprint  commit  retry rep
+ lint pr release merge  ping sprint merge fix deploy lint  review ping  test  report diff  report update  status rebase
+asap   deadline  retry  ship   status   fix   todo  asap   sync   test   commit   ping   lint  test   report  lint  reba
+pr   retry  ping   rebase  pr  standup   rebase  update   review   asap  todo  deadline   report  test   update   review
+    merge    patch   commit    deploy    retry  queue    status    reb                        patch  deploy   status   s
+     deploy     test  test  standup    retry   sync     merge   r     ase  asap  pr   push      tch     ci    retry   pi
+     -    ~~    ~       ·       - -      ·   - -      - -        ebase  test   d ff     pr    pa        ~      ·       ~
+                                                              -    -            i           ·    ·
+░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░                  ~~    ·   ~~                 ░░░░░░░░░░░░░░░░
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒░                        ·                      ░▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒░                     ·    ·  ·                 ░▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+██████████████▓██▓██▓███████████████████████▓█████████▓▒░              ·    ·           ·               ░▒▓███▓█████████
+▓██████████████████▓███▓███████▓███▓▓██████████▓██████▓▓▒░                 ·      ·                    ░▒▓▓█████████████
+███▓██████████▓█████████████████▓███████████▓█████▓████▓▓▒░           ·        ·     ·   ·            ░▒▓▓▓█████████▓█▓█
+█████████████████▓███████████████████████████████▓█▓████▓▒▒            ·   ·              ·           ▒▒▓▓█████████▓████
+███████████████████████▓█▓██▓████████████████████████████▓▒▒░                 ·  ·   ·              ░▒▒▓█████▓██████████
+██▓████████████████████▓▓██▓██████████▓█▓████▓██████████▓█▓▓▒░          ·           ·    ·         ░▒▓▓████████▓██████▓█
+███▓██████████████████████████████████▓████████████████████▓▓▒▒░          ·       ·              ░▒▒▓▓██████████▓███████
+█████▓███████████████▓███████████████▓██████▓████████▓██████▓▓▓▒▒░           ·  诗             ░▒▒▓▓███▓█████▓█▓████████
+████▓███▓███████████████▓██▓███████████████▓███████████████████▓▓▓▒▒░                       ░▒▒▓▓▓██████████████████████
+█████████████▓█████▓▓████▓█████▓█▓███████████████████████▓████▓██▓▓▓▓▒▒░░░             ░░░▒▒▓▓▓▓██████▓███████████▓█████
+▓██████████████████████████████▓██████████▓██████████████▓███▓█▓█████▓▓▓▓▓▒▒▒▒▒▒▒▒▒▒▒▒▒▓▓▓▓█▓▓██▓████████████▓██████████
+█████████████▓█████▓████████████████▓█████▓█████████████████████████████████▓▓▓▓▓▓▓▓▓█▓████████▓██▓██████▓██████████████
+=== FRAME 200ms ===
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒  ▒▒▒▒▒▒▒▒▒▒▒▒▒▒  ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒ ▒▒▒▒▒▒▒▒▒▒ ▒ ▒▒▒▒▒▒▒▒▒ ▒▒▒ ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
+░░░  ░      ░░ ░ ░     ░  ░░ ░░    ░ ░ ░  ░ ░░    ░░░░░   ░░░ ░░░░░  ░ ░   ░ ░    ░    ░░░░     ░ ░░ ░  ░   ░░░░   ░  ░░
+ 
+~     -    ~~     - -      ·   ~    -     ~      ~~     - -      ~~       - -   ~      ·       - -     ~   ·      -   ·
+ff  fix  queue   sync   deadline     build    test   rebase  patch    fix   test     ship     metrics   commit   rebase
+ fix   release    pr   update   report   retry  ping   rebase    push  status    merge    review   report  ticket    lin
+   status  pr  push  ping   todo   merge  standup   queue   commit  fix   ticket   deploy   release   ticket  diff  asap
+  status   report  build  retry  sync  deploy  commit  patch  build   rebase   todo   status  rebase   merge   merge  co
+sh  ticket  pr status report  ticket  fix  ping merge push  report  commit  review  deploy  ci  diff  asap  test todo  d
+ue metrics asap  queue build metrics  pr  asap  retry  pr retry  rebase  queue retry ci release  diff deadline  retry de
+dup  ci  rebase update  merge asap release  pr release update todo asap rebase retry  lint  lint  todo  retry  todo asap
+ ticket ping  ticket  retry pr  rebase  patch ci ship  diff fix  retry  update  standup  pr  ci standup  ship  commit re
+s  release update  deadline  todo  commit diff ci  rebase deploy asap lint ci  pr  ship metrics  retry diff  lint  todo
+rt release retry deadline asap  test deploy ci fix ping fix  rebase rebase  sync merge  fix sprint  push ci  release  qu
+mmit patch metrics  test  patch standup ship  retry  build sprint status ping release release  sync status  status  repo
+nt  lint  ticket  merge diff  merge  ticket ci test  asap test sprint diff  build  ticket  queue fix  todo  lint report
+ report  sprint ship  todo asap deadline  ship queue ci  sprint ping  review retry  queue  patch  sprint  commit  retry
+se lint pr release merge  ping sprint merge fix deploy lint  review ping  test  report diff  report update  status rebas
+  asap   deadline  retry  ship   status   fix   todo  asap   sync   test   commit   ping   lint  test   report  lint  re
+ pr   retry  ping   rebase  pr  standup   rebase  update   review   asap  todo  deadline   report  test   update   revie
+nc    merge    patch   commit    deploy    retry  queue    status    r                     h    patch  deploy   status
+e     deploy     test  test  standup    retry   sync     merge        ebase  asap  pr   pus     atch     ci    retry   p
+      -    ~~    ~       ·       - -      ·   - -      - -       rebase  test    iff     pr    p         ~      ·
+                                                               -    -           d            ·    ·
+░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░                   ~~    ·   ~~                ░░░░░░░░░░░░░░░░
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒░                        ·                      ░▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒░                     ·     · ·                 ░▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+██████████████▓██▓██▓███████████████████████▓█████████▓▒░              ·    ·           ·               ░▒▓███▓█████████
+▓██████████████████▓███▓███████▓███▓▓██████████▓██████▓▓▒░                 ·       ·                   ░▒▓▓█████████████
+███▓██████████▓█████████████████▓███████████▓█████▓████▓▓▒░           ·        ·     ·   ·            ░▒▓▓▓█████████▓█▓█
+█████████████████▓███████████████████████████████▓█▓████▓▒▒            ·   ·              ·           ▒▒▓▓█████████▓████
+███████████████████████▓█▓██▓████████████████████████████▓▒▒░                ·   ·   ·              ░▒▒▓█████▓██████████
+██▓████████████████████▓▓██▓██████████▓█▓████▓██████████▓█▓▓▒░          ·           ·    ·         ░▒▓▓████████▓██████▓█
+███▓██████████████████████████████████▓████████████████████▓▓▒▒░          ·       ·              ░▒▒▓▓██████████▓███████
+█████▓███████████████▓███████████████▓██████▓████████▓██████▓▓▓▒▒░          ·   诗             ░▒▒▓▓███▓█████▓█▓████████
+████▓███▓███████████████▓██▓███████████████▓███████████████████▓▓▓▒▒░                       ░▒▒▓▓▓██████████████████████
+█████████████▓█████▓▓████▓█████▓█▓███████████████████████▓████▓██▓▓▓▓▒▒░░░             ░░░▒▒▓▓▓▓██████▓███████████▓█████
+▓██████████████████████████████▓██████████▓██████████████▓███▓█▓█████▓▓▓▓▓▒▒▒▒▒▒▒▒▒▒▒▒▒▓▓▓▓█▓▓██▓████████████▓██████████
+█████████████▓█████▓████████████████▓█████▓█████████████████████████████████▓▓▓▓▓▓▓▓▓█▓████████▓██▓██████▓██████████████
+=== FRAME 200ms ===
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒  ▒▒▒▒▒▒▒▒▒▒▒▒▒▒  ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒ ▒▒▒▒▒▒▒▒▒▒ ▒ ▒▒▒▒▒▒▒▒▒ ▒▒▒ ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
+░░░  ░      ░░ ░ ░     ░  ░░ ░░    ░ ░ ░  ░ ░░    ░░░░░   ░░░ ░░░░░  ░ ░   ░ ░    ░    ░░░░     ░ ░░ ░  ░   ░░░░   ░  ░░
+ 
+~     -    ~~     - -      ·   ~    -     ~      ~~     - -      ~~       - -   ~      ·       - -     ~   ·      -   ·
+iff  fix  queue   sync   deadline     build    test   rebase  patch    fix   test     ship     metrics   commit   rebase
+  fix   release    pr   update   report   retry  ping   rebase    push  status    merge    review   report  ticket    li
+et   status  pr  push  ping   todo   merge  standup   queue   commit  fix   ticket   deploy   release   ticket  diff  as
+nt   status   report  build  retry  sync  deploy  commit  patch  build   rebase   todo   status  rebase   merge   merge
+push  ticket  pr status report  ticket  fix  ping merge push  report  commit  review  deploy  ci  diff  asap  test todo
+ueue metrics asap  queue build metrics  pr  asap  retry  pr retry  rebase  queue retry ci release  diff deadline  retry
+tandup  ci  rebase update  merge asap release  pr release update todo asap rebase retry  lint  lint  todo  retry  todo a
+ing ticket ping  ticket  retry pr  rebase  patch ci ship  diff fix  retry  update  standup  pr  ci standup  ship  commit
+atus  release update  deadline  todo  commit diff ci  rebase deploy asap lint ci  pr  ship metrics  retry diff  lint  to
+eport release retry deadline asap  test deploy ci fix ping fix  rebase rebase  sync merge  fix sprint  push ci  release
+ commit patch metrics  test  patch standup ship  retry  build sprint status ping release release  sync status  status  r
+ lint  lint  ticket  merge diff  merge  ticket ci test  asap test sprint diff  build  ticket  queue fix  todo  lint repo
+g  report  sprint ship  todo asap deadline  ship queue ci  sprint ping  review retry  queue  patch  sprint  commit  retr
+ease lint pr release merge  ping sprint merge fix deploy lint  review ping  test  report diff  report update  status reb
+ild  asap   deadline  retry  ship   status   fix   todo  asap   sync   test   commit   ping   lint  test   report  lint
+s  pr   retry  ping   rebase  pr  standup   rebase  update   review   asap  todo  deadline   report  test   update   rev
+ync    merge    patch   commit    deploy    retry  queue    status                         sh    patch  deploy   status
+te     deploy     test  test  standup    retry   sync     merge       rebase  asap  pr   pu     patch     ci    retry
+      -    ~~    ~       ·       - -      ·   - -      - -        rebase  test   diff     pr             ~      ·
+                                                               -    -                        ·    ·
+░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░                   ~~    ·   ~~                ░░░░░░░░░░░░░░░░
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒░                        ·                      ░▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒░                     ·     · ·                 ░▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+██████████████▓██▓██▓███████████████████████▓█████████▓▒░              ·    ·                           ░▒▓███▓█████████
+▓██████████████████▓███▓███████▓███▓▓██████████▓██████▓▓▒░                 ·       ·    ·              ░▒▓▓█████████████
+███▓██████████▓█████████████████▓███████████▓█████▓████▓▓▒░           ·        ·     ·   ·            ░▒▓▓▓█████████▓█▓█
+█████████████████▓███████████████████████████████▓█▓████▓▒▒            ·   ·                          ▒▒▓▓█████████▓████
+███████████████████████▓█▓██▓████████████████████████████▓▒▒░                ·   ·   ·    ·         ░▒▒▓█████▓██████████
+██▓████████████████████▓▓██▓██████████▓█▓████▓██████████▓█▓▓▒░          ·           ·    ·         ░▒▓▓████████▓██████▓█
+███▓██████████████████████████████████▓████████████████████▓▓▒▒░          · ·     ·              ░▒▒▓▓██████████▓███████
+█████▓███████████████▓███████████████▓██████▓████████▓██████▓▓▓▒▒░              诗             ░▒▒▓▓███▓█████▓█▓████████
+████▓███▓███████████████▓██▓███████████████▓███████████████████▓▓▓▒▒░                       ░▒▒▓▓▓██████████████████████
+█████████████▓█████▓▓████▓█████▓█▓███████████████████████▓████▓██▓▓▓▓▒▒░░░             ░░░▒▒▓▓▓▓██████▓███████████▓█████
+▓██████████████████████████████▓██████████▓██████████████▓███▓█▓█████▓▓▓▓▓▒▒▒▒▒▒▒▒▒▒▒▒▒▓▓▓▓█▓▓██▓████████████▓██████████
+█████████████▓█████▓████████████████▓█████▓█████████████████████████████████▓▓▓▓▓▓▓▓▓█▓████████▓██▓██████▓██████████████
+=== FRAME 200ms ===
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒  ▒▒▒▒▒▒▒▒▒▒▒▒▒▒  ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒ ▒▒▒▒▒▒▒▒▒▒ ▒ ▒▒▒▒▒▒▒▒▒ ▒▒▒ ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
+░░░  ░      ░░ ░ ░     ░  ░░ ░░    ░ ░ ░  ░ ░░    ░░░░░   ░░░ ░░░░░  ░ ░   ░ ░    ░    ░░░░     ░ ░░ ░  ░   ░░░░   ░  ░░
+ 
+ ~     -    ~~     - -      ·   ~    -     ~      ~~     - -      ~~       - -   ~      ·       - -     ~   ·      -   ·
+diff  fix  queue   sync   deadline     build    test   rebase  patch    fix   test     ship     metrics   commit   rebas
+st  fix   release    pr   update   report   retry  ping   rebase    push  status    merge    review   report  ticket
+cket   status  pr  push  ping   todo   merge  standup   queue   commit  fix   ticket   deploy   release   ticket  diff
+lint   status   report  build  retry  sync  deploy  commit  patch  build   rebase   todo   status  rebase   merge   merg
+ap push  ticket  pr status report  ticket  fix  ping merge push  report  commit  review  deploy  ci  diff  asap  test to
+f queue metrics asap  queue build metrics  pr  asap  retry  pr retry  rebase  queue retry ci release  diff deadline  ret
+e standup  ci  rebase update  merge asap release  pr release update todo asap rebase retry  lint  lint  todo  retry  tod
+  ping ticket ping  ticket  retry pr  rebase  patch ci ship  diff fix  retry  update  standup  pr  ci standup  ship  com
+ status  release update  deadline  todo  commit diff ci  rebase deploy asap lint ci  pr  ship metrics  retry diff  lint
+e report release retry deadline asap  test deploy ci fix ping fix  rebase rebase  sync merge  fix sprint  push ci  relea
+ket commit patch metrics  test  patch standup ship  retry  build sprint status ping release release  sync status  status
+tus lint  lint  ticket  merge diff  merge  ticket ci test  asap test sprint diff  build  ticket  queue fix  todo  lint r
+ping  report  sprint ship  todo asap deadline  ship queue ci  sprint ping  review retry  queue  patch  sprint  commit  r
+release lint pr release merge  ping sprint merge fix deploy lint  review ping  test  report diff  report update  status
+build  asap   deadline  retry  ship   status   fix   todo  asap   sync   test   commit   ping   lint  test   report  lin
+ics  pr   retry  ping   rebase  pr  standup   rebase  update   review   asap  todo  deadline   report  test   update   r
+ sync    merge    patch   commit    deploy    retry  queue    status                       push    patch  deploy   statu
+ate     deploy     test  test  standup    retry   sync     merge        rebase  asap  pr         patch     ci    retry
+~      -    ~~    ~       ·       - -      ·   - -      - -        rebase  test   diff     pr      ·      ~      ·
+                                                                -    -                        ·
+░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░                    ~~    ·   ~~               ░░░░░░░░░░░░░░░░
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒░                                               ░▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒░                     ·  ·  ·                   ░▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+██████████████▓██▓██▓███████████████████████▓█████████▓▒░              ·    ·         ·                 ░▒▓███▓█████████
+▓██████████████████▓███▓███████▓███▓▓██████████▓██████▓▓▒░                 ·       ·    ·              ░▒▓▓█████████████
+███▓██████████▓█████████████████▓███████████▓█████▓████▓▓▒░            ·       ·     ·   ·            ░▒▓▓▓█████████▓█▓█
+█████████████████▓███████████████████████████████▓█▓████▓▒▒            ·   ·                          ▒▒▓▓█████████▓████
+███████████████████████▓█▓██▓████████████████████████████▓▒▒░           ·    ·   ·   ·   ·          ░▒▒▓█████▓██████████
+██▓████████████████████▓▓██▓██████████▓█▓████▓██████████▓█▓▓▒░                      ·    ·         ░▒▓▓████████▓██████▓█
+███▓██████████████████████████████████▓████████████████████▓▓▒▒░          · ·     ·              ░▒▒▓▓██████████▓███████
+█████▓███████████████▓███████████████▓██████▓████████▓██████▓▓▓▒▒░              诗             ░▒▒▓▓███▓█████▓█▓████████
+████▓███▓███████████████▓██▓███████████████▓███████████████████▓▓▓▒▒░                       ░▒▒▓▓▓██████████████████████
+█████████████▓█████▓▓████▓█████▓█▓███████████████████████▓████▓██▓▓▓▓▒▒░░░             ░░░▒▒▓▓▓▓██████▓███████████▓█████
+▓██████████████████████████████▓██████████▓██████████████▓███▓█▓█████▓▓▓▓▓▒▒▒▒▒▒▒▒▒▒▒▒▒▓▓▓▓█▓▓██▓████████████▓██████████
+█████████████▓█████▓████████████████▓█████▓█████████████████████████████████▓▓▓▓▓▓▓▓▓█▓████████▓██▓██████▓██████████████
+=== FRAME 200ms ===
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒  ▒▒▒▒▒▒▒▒▒▒▒▒▒▒  ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒ ▒▒▒▒▒▒▒▒▒▒ ▒ ▒▒▒▒▒▒▒▒▒ ▒▒▒ ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
+░░░  ░      ░░ ░ ░     ░  ░░ ░░    ░ ░ ░  ░ ░░    ░░░░░   ░░░ ░░░░░  ░ ░   ░ ░    ░    ░░░░     ░ ░░ ░  ░   ░░░░   ░  ░░
+ 
+  ~     -    ~~     - -      ·   ~    -     ~      ~~     - -      ~~       - -   ~      ·       - -     ~   ·      -
+ diff  fix  queue   sync   deadline     build    test   rebase  patch    fix   test     ship     metrics   commit   reba
+est  fix   release    pr   update   report   retry  ping   rebase    push  status    merge    review   report  ticket
+ticket   status  pr  push  ping   todo   merge  standup   queue   commit  fix   ticket   deploy   release   ticket  diff
+  lint   status   report  build  retry  sync  deploy  commit  patch  build   rebase   todo   status  rebase   merge   me
+asap push  ticket  pr status report  ticket  fix  ping merge push  report  commit  review  deploy  ci  diff  asap  test
+diff queue metrics asap  queue build metrics  pr  asap  retry  pr retry  rebase  queue retry ci release  diff deadline
+date standup  ci  rebase update  merge asap release  pr release update todo asap rebase retry  lint  lint  todo  retry
+try  ping ticket ping  ticket  retry pr  rebase  patch ci ship  diff fix  retry  update  standup  pr  ci standup  ship
+sh  status  release update  deadline  todo  commit diff ci  rebase deploy asap lint ci  pr  ship metrics  retry diff  li
+erge report release retry deadline asap  test deploy ci fix ping fix  rebase rebase  sync merge  fix sprint  push ci  re
+ticket commit patch metrics  test  patch standup ship  retry  build sprint status ping release release  sync status  sta
+status lint  lint  ticket  merge diff  merge  ticket ci test  asap test sprint diff  build  ticket  queue fix  todo  lin
+h  ping  report  sprint ship  todo asap deadline  ship queue ci  sprint ping  review retry  queue  patch  sprint  commit
+  release lint pr release merge  ping sprint merge fix deploy lint  review ping  test  report diff  report update  statu
+  build  asap   deadline  retry  ship   status   fix   todo  asap   sync   test   commit   ping   lint  test   report  l
+trics  pr   retry  ping   rebase  pr  standup   rebase  update   review   asap  todo  deadline   report  test   update
+  sync    merge    patch   commit    deploy    retry  queue    status                       push    patch  deploy   stat
+date     deploy     test  test  standup    retry   sync     merge        rebase  asap  pr         patch     ci    retry
+ ~      -    ~~    ~       ·       - -      ·   - -      - -        rebase  test   diff     pr      ·      ~      ·
+                                                                 -                             ·
+░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░             -       ~~    ·   ~~              ░░░░░░░░░░░░░░░░
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒░                                               ░▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒░                      · ·  ·                   ░▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+██████████████▓██▓██▓███████████████████████▓█████████▓▒░              ·    ·         ·                 ░▒▓███▓█████████
+▓██████████████████▓███▓███████▓███▓▓██████████▓██████▓▓▒░             ·   ·       ·    ·              ░▒▓▓█████████████
+███▓██████████▓█████████████████▓███████████▓█████▓████▓▓▒░                    ·     ·   ·            ░▒▓▓▓█████████▓█▓█
+█████████████████▓███████████████████████████████▓█▓████▓▒▒            ·   ·                          ▒▒▓▓█████████▓████
+███████████████████████▓█▓██▓████████████████████████████▓▒▒░           ·    ·   ·   ·   ·          ░▒▒▓█████▓██████████
+██▓████████████████████▓▓██▓██████████▓█▓████▓██████████▓█▓▓▒░                      ·    ·         ░▒▓▓████████▓██████▓█
+███▓██████████████████████████████████▓████████████████████▓▓▒▒░          · ·    ·               ░▒▒▓▓██████████▓███████
+█████▓███████████████▓███████████████▓██████▓████████▓██████▓▓▓▒▒░              诗             ░▒▒▓▓███▓█████▓█▓████████
+████▓███▓███████████████▓██▓███████████████▓███████████████████▓▓▓▒▒░                       ░▒▒▓▓▓██████████████████████
+█████████████▓█████▓▓████▓█████▓█▓███████████████████████▓████▓██▓▓▓▓▒▒░░░             ░░░▒▒▓▓▓▓██████▓███████████▓█████
+▓██████████████████████████████▓██████████▓██████████████▓███▓█▓█████▓▓▓▓▓▒▒▒▒▒▒▒▒▒▒▒▒▒▓▓▓▓█▓▓██▓████████████▓██████████
+█████████████▓█████▓████████████████▓█████▓█████████████████████████████████▓▓▓▓▓▓▓▓▓█▓████████▓██▓██████▓██████████████
+=== FRAME 200ms ===
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒  ▒▒▒▒▒▒▒▒▒▒▒▒▒▒  ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒ ▒▒▒▒▒▒▒▒▒▒ ▒ ▒▒▒▒▒▒▒▒▒ ▒▒▒ ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
+░░░  ░      ░░ ░ ░     ░  ░░ ░░    ░ ░ ░  ░ ░░    ░░░░░   ░░░ ░░░░░  ░ ░   ░ ░    ░    ░░░░     ░ ░░ ░  ░   ░░░░   ░  ░░
+ 
+  ~     -    ~~     - -      ·   ~    -     ~      ~~     - -      ~~       - -   ~      ·       - -     ~   ·      -
+  diff  fix  queue   sync   deadline     build    test   rebase  patch    fix   test     ship     metrics   commit   reb
+ test  fix   release    pr   update   report   retry  ping   rebase    push  status    merge    review   report  ticket
+  ticket   status  pr  push  ping   todo   merge  standup   queue   commit  fix   ticket   deploy   release   ticket  di
+f   lint   status   report  build  retry  sync  deploy  commit  patch  build   rebase   todo   status  rebase   merge
+o  asap push  ticket  pr status report  ticket  fix  ping merge push  report  commit  review  deploy  ci  diff  asap  te
+p diff queue metrics asap  queue build metrics  pr  asap  retry  pr retry  rebase  queue retry ci release  diff deadline
+ update standup  ci  rebase update  merge asap release  pr release update todo asap rebase retry  lint  lint  todo  retr
+ retry  ping ticket ping  ticket  retry pr  rebase  patch ci ship  diff fix  retry  update  standup  pr  ci standup  shi
+ push  status  release update  deadline  todo  commit diff ci  rebase deploy asap lint ci  pr  ship metrics  retry diff
+e merge report release retry deadline asap  test deploy ci fix ping fix  rebase rebase  sync merge  fix sprint  push ci
+s  ticket commit patch metrics  test  patch standup ship  retry  build sprint status ping release release  sync status
+g  status lint  lint  ticket  merge diff  merge  ticket ci test  asap test sprint diff  build  ticket  queue fix  todo
+tch  ping  report  sprint ship  todo asap deadline  ship queue ci  sprint ping  review retry  queue  patch  sprint  comm
+ pr  release lint pr release merge  ping sprint merge fix deploy lint  review ping  test  report diff  report update  st
+r   build  asap   deadline  retry  ship   status   fix   todo  asap   sync   test   commit   ping   lint  test   report
+metrics  pr   retry  ping   rebase  pr  standup   rebase  update   review   asap  todo  deadline   report  test   update
+ge  sync    merge    patch   commit    deploy    retry  queue    statu                        push    patch  deploy   st
+pdate     deploy     test  test  standup    retry   sync     merg     s    rebase  asap  pr        patch     ci    retry
+ ~      -    ~~    ~       ·       - -      ·   - -      - -     e   rebase  tes    diff     pr     ·      ~      ·
+                                                                 -              t              ·
+░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░             -       ~~    ·   ~~              ░░░░░░░░░░░░░░░░
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒░                                               ░▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒░                      ·  · ·                   ░▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+██████████████▓██▓██▓███████████████████████▓█████████▓▒░              ·    ·          ·                ░▒▓███▓█████████
+▓██████████████████▓███▓███████▓███▓▓██████████▓██████▓▓▒░             ·   ·       ·    ·              ░▒▓▓█████████████
+███▓██████████▓█████████████████▓███████████▓█████▓████▓▓▒░                    ·     ·   ·            ░▒▓▓▓█████████▓█▓█
+█████████████████▓███████████████████████████████▓█▓████▓▒▒            ·   ·                          ▒▒▓▓█████████▓████
+███████████████████████▓█▓██▓████████████████████████████▓▒▒░           ·    ·   ·   ·   ·          ░▒▒▓█████▓██████████
+██▓████████████████████▓▓██▓██████████▓█▓████▓██████████▓█▓▓▒░           ·          ·    ·         ░▒▓▓████████▓██████▓█
+███▓██████████████████████████████████▓████████████████████▓▓▒▒░            ·    ·               ░▒▒▓▓██████████▓███████
+█████▓███████████████▓███████████████▓██████▓████████▓██████▓▓▓▒▒░             诗              ░▒▒▓▓███▓█████▓█▓████████
+████▓███▓███████████████▓██▓███████████████▓███████████████████▓▓▓▒▒░                       ░▒▒▓▓▓██████████████████████
+█████████████▓█████▓▓████▓█████▓█▓███████████████████████▓████▓██▓▓▓▓▒▒░░░             ░░░▒▒▓▓▓▓██████▓███████████▓█████
+▓██████████████████████████████▓██████████▓██████████████▓███▓█▓█████▓▓▓▓▓▒▒▒▒▒▒▒▒▒▒▒▒▒▓▓▓▓█▓▓██▓████████████▓██████████
+█████████████▓█████▓████████████████▓█████▓█████████████████████████████████▓▓▓▓▓▓▓▓▓█▓████████▓██▓██████▓██████████████
+=== FRAME 200ms ===
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒  ▒▒▒▒▒▒▒▒▒▒▒▒▒▒  ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒ ▒▒▒▒▒▒▒▒▒▒ ▒ ▒▒▒▒▒▒▒▒▒ ▒▒▒ ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
+░░░  ░      ░░ ░ ░     ░  ░░ ░░    ░ ░ ░  ░ ░░    ░░░░░   ░░░ ░░░░░  ░ ░   ░ ░    ░    ░░░░     ░ ░░ ░  ░   ░░░░   ░  ░░
+ 
+   ~     -    ~~     - -      ·   ~    -     ~      ~~     - -      ~~       - -   ~      ·       - -     ~   ·      -
+   diff  fix  queue   sync   deadline     build    test   rebase  patch    fix   test     ship     metrics   commit   re
+  test  fix   release    pr   update   report   retry  ping   rebase    push  status    merge    review   report  ticket
+   ticket   status  pr  push  ping   todo   merge  standup   queue   commit  fix   ticket   deploy   release   ticket  d
+iff   lint   status   report  build  retry  sync  deploy  commit  patch  build   rebase   todo   status  rebase   merge
+odo  asap push  ticket  pr status report  ticket  fix  ping merge push  report  commit  review  deploy  ci  diff  asap
+asap diff queue metrics asap  queue build metrics  pr  asap  retry  pr retry  rebase  queue retry ci release  diff deadl
+int update standup  ci  rebase update  merge asap release  pr release update todo asap rebase retry  lint  lint  todo  r
+iff retry  ping ticket ping  ticket  retry pr  rebase  patch ci ship  diff fix  retry  update  standup  pr  ci standup
+te  push  status  release update  deadline  todo  commit diff ci  rebase deploy asap lint ci  pr  ship metrics  retry di
+base merge report release retry deadline asap  test deploy ci fix ping fix  rebase rebase  sync merge  fix sprint  push
+atus  ticket commit patch metrics  test  patch standup ship  retry  build sprint status ping release release  sync statu
+ping  status lint  lint  ticket  merge diff  merge  ticket ci test  asap test sprint diff  build  ticket  queue fix  tod
+ patch  ping  report  sprint ship  todo asap deadline  ship queue ci  sprint ping  review retry  queue  patch  sprint  c
+t  pr  release lint pr release merge  ping sprint merge fix deploy lint  review ping  test  report diff  report update
+ pr   build  asap   deadline  retry  ship   status   fix   todo  asap   sync   test   commit   ping   lint  test   repor
+ metrics  pr   retry  ping   rebase  pr  standup   rebase  update   review   asap  todo  deadline   report  test   updat
+rge  sync    merge    patch   commit    deploy    retry  queue    stat                     r   push    patch  deploy   s
+update     deploy     test  test  standup    retry   sync     mer     us    rebase  asap  p         patch     ci    retr
+  ~      -    ~~    ~       ·       - -      ·   - -      - -    ge   rebase  te t   diff     pr     ·      ~      ·
+                                                                  -             s               ·
+░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░              -       ~~    ·   ~~             ░░░░░░░░░░░░░░░░
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒░                                               ░▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒░                      ·  · ·                   ░▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+██████████████▓██▓██▓███████████████████████▓█████████▓▒░              ·     ·         ·                ░▒▓███▓█████████
+▓██████████████████▓███▓███████▓███▓▓██████████▓██████▓▓▒░             ·   ·       ·    ·              ░▒▓▓█████████████
+███▓██████████▓█████████████████▓███████████▓█████▓████▓▓▒░                    ·     ·                ░▒▓▓▓█████████▓█▓█
+█████████████████▓███████████████████████████████▓█▓████▓▒▒            ·   ·             ·            ▒▒▓▓█████████▓████
+███████████████████████▓█▓██▓████████████████████████████▓▒▒░           ·    ·   ·   ·   ·          ░▒▒▓█████▓██████████
+██▓████████████████████▓▓██▓██████████▓█▓████▓██████████▓█▓▓▒░           ·                         ░▒▓▓████████▓██████▓█
+███▓██████████████████████████████████▓████████████████████▓▓▒▒░            ·    · ·     ·       ░▒▒▓▓██████████▓███████
+█████▓███████████████▓███████████████▓██████▓████████▓██████▓▓▓▒▒░             诗              ░▒▒▓▓███▓█████▓█▓████████
+████▓███▓███████████████▓██▓███████████████▓███████████████████▓▓▓▒▒░                       ░▒▒▓▓▓██████████████████████
+█████████████▓█████▓▓████▓█████▓█▓███████████████████████▓████▓██▓▓▓▓▒▒░░░             ░░░▒▒▓▓▓▓██████▓███████████▓█████
+▓██████████████████████████████▓██████████▓██████████████▓███▓█▓█████▓▓▓▓▓▒▒▒▒▒▒▒▒▒▒▒▒▒▓▓▓▓█▓▓██▓████████████▓██████████
+█████████████▓█████▓████████████████▓█████▓█████████████████████████████████▓▓▓▓▓▓▓▓▓█▓████████▓██▓██████▓██████████████
+=== FRAME 200ms ===
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒  ▒▒▒▒▒▒▒▒▒▒▒▒▒▒  ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒ ▒▒▒▒▒▒▒▒▒▒ ▒ ▒▒▒▒▒▒▒▒▒ ▒▒▒ ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
+░░░  ░      ░░ ░ ░     ░  ░░ ░░    ░ ░ ░  ░ ░░    ░░░░░   ░░░ ░░░░░  ░ ░   ░ ░    ░    ░░░░     ░ ░░ ░  ░   ░░░░   ░  ░░
+ 
+    ~     -    ~~     - -      ·   ~    -     ~      ~~     - -      ~~       - -   ~      ·       - -     ~   ·      -
+    diff  fix  queue   sync   deadline     build    test   rebase  patch    fix   test     ship     metrics   commit   r
+t   test  fix   release    pr   update   report   retry  ping   rebase    push  status    merge    review   report  tick
+rt   ticket   status  pr  push  ping   todo   merge  standup   queue   commit  fix   ticket   deploy   release   ticket
+ diff   lint   status   report  build  retry  sync  deploy  commit  patch  build   rebase   todo   status  rebase   merg
+ todo  asap push  ticket  pr status report  ticket  fix  ping merge push  report  commit  review  deploy  ci  diff  asap
+  asap diff queue metrics asap  queue build metrics  pr  asap  retry  pr retry  rebase  queue retry ci release  diff dea
+ lint update standup  ci  rebase update  merge asap release  pr release update todo asap rebase retry  lint  lint  todo
+  diff retry  ping ticket ping  ticket  retry pr  rebase  patch ci ship  diff fix  retry  update  standup  pr  ci standu
+pdate  push  status  release update  deadline  todo  commit diff ci  rebase deploy asap lint ci  pr  ship metrics  retry
+ rebase merge report release retry deadline asap  test deploy ci fix ping fix  rebase rebase  sync merge  fix sprint  pu
+ status  ticket commit patch metrics  test  patch standup ship  retry  build sprint status ping release release  sync st
+  ping  status lint  lint  ticket  merge diff  merge  ticket ci test  asap test sprint diff  build  ticket  queue fix  t
+sh patch  ping  report  sprint ship  todo asap deadline  ship queue ci  sprint ping  review retry  queue  patch  sprint
+est  pr  release lint pr release merge  ping sprint merge fix deploy lint  review ping  test  report diff  report update
+   pr   build  asap   deadline  retry  ship   status   fix   todo  asap   sync   test   commit   ping   lint  test   rep
+w  metrics  pr   retry  ping   rebase  pr  standup   rebase  update   review   asap  todo  deadline   report  test   upd
+merge  sync    merge    patch   commit    deploy    retry  queue    st                      pr   push    patch  deploy
+ update     deploy     test  test  standup    retry   sync     me     atus    rebase  asap      r    patch     ci    ret
+   ~      -    ~~    ~       ·       - -      ·   - -      - -   rge   rebase  t st   diff     p      ·      ~      ·
+                                                                   -            e          ~     ·
+░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░               -       ~~    ·   ~             ░░░░░░░░░░░░░░░░
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒░                                               ░▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒░                      ·  ·  ·                  ░▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+██████████████▓██▓██▓███████████████████████▓█████████▓▒░               ·    ·         ·                ░▒▓███▓█████████
+▓██████████████████▓███▓███████▓███▓▓██████████▓██████▓▓▒░             ·   ·       ·    ·              ░▒▓▓█████████████
+███▓██████████▓█████████████████▓███████████▓█████▓████▓▓▒░                    ·                      ░▒▓▓▓█████████▓█▓█
+█████████████████▓███████████████████████████████▓█▓████▓▒▒            ·   ·         ·   ·            ▒▒▓▓█████████▓████
+███████████████████████▓█▓██▓████████████████████████████▓▒▒░           ·    ·   ·   ·   ·          ░▒▒▓█████▓██████████
+██▓████████████████████▓▓██▓██████████▓█▓████▓██████████▓█▓▓▒░           ·                         ░▒▓▓████████▓██████▓█
+███▓██████████████████████████████████▓████████████████████▓▓▒▒░           ·     · ·    ·        ░▒▒▓▓██████████▓███████
+█████▓███████████████▓███████████████▓██████▓████████▓██████▓▓▓▒▒░             诗              ░▒▒▓▓███▓█████▓█▓████████
+████▓███▓███████████████▓██▓███████████████▓███████████████████▓▓▓▒▒░                       ░▒▒▓▓▓██████████████████████
+█████████████▓█████▓▓████▓█████▓█▓███████████████████████▓████▓██▓▓▓▓▒▒░░░             ░░░▒▒▓▓▓▓██████▓███████████▓█████
+▓██████████████████████████████▓██████████▓██████████████▓███▓█▓█████▓▓▓▓▓▒▒▒▒▒▒▒▒▒▒▒▒▒▓▓▓▓█▓▓██▓████████████▓██████████
+█████████████▓█████▓████████████████▓█████▓█████████████████████████████████▓▓▓▓▓▓▓▓▓█▓████████▓██▓██████▓██████████████
+=== FRAME 200ms ===
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒  ▒▒▒▒▒▒▒▒▒▒▒▒▒▒  ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒ ▒▒▒▒▒▒▒▒▒▒ ▒ ▒▒▒▒▒▒▒▒▒ ▒▒▒ ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
+░░░  ░      ░░ ░ ░     ░  ░░ ░░    ░ ░ ░  ░ ░░    ░░░░░   ░░░ ░░░░░  ░ ░   ░ ░    ░    ░░░░     ░ ░░ ░  ░   ░░░░   ░  ░░
+ 
+     ~     -    ~~     - -      ·   ~    -     ~      ~~     - -      ~~       - -   ~      ·       - -     ~   ·      -
+y    diff  fix  queue   sync   deadline     build    test   rebase  patch    fix   test     ship     metrics   commit
+nt   test  fix   release    pr   update   report   retry  ping   rebase    push  status    merge    review   report  tic
+port   ticket   status  pr  push  ping   todo   merge  standup   queue   commit  fix   ticket   deploy   release   ticke
+   diff   lint   status   report  build  retry  sync  deploy  commit  patch  build   rebase   todo   status  rebase   me
+oy  todo  asap push  ticket  pr status report  ticket  fix  ping merge push  report  commit  review  deploy  ci  diff  a
+hip  asap diff queue metrics asap  queue build metrics  pr  asap  retry  pr retry  rebase  queue retry ci release  diff
+ap  lint update standup  ci  rebase update  merge asap release  pr release update todo asap rebase retry  lint  lint  to
+ ci  diff retry  ping ticket ping  ticket  retry pr  rebase  patch ci ship  diff fix  retry  update  standup  pr  ci sta
+  update  push  status  release update  deadline  todo  commit diff ci  rebase deploy asap lint ci  pr  ship metrics  re
+nt  rebase merge report release retry deadline asap  test deploy ci fix ping fix  rebase rebase  sync merge  fix sprint
+ase status  ticket commit patch metrics  test  patch standup ship  retry  build sprint status ping release release  sync
+ pr  ping  status lint  lint  ticket  merge diff  merge  ticket ci test  asap test sprint diff  build  ticket  queue fix
+ push patch  ping  report  sprint ship  todo asap deadline  ship queue ci  sprint ping  review retry  queue  patch  spri
+f test  pr  release lint pr release merge  ping sprint merge fix deploy lint  review ping  test  report diff  report upd
+ne   pr   build  asap   deadline  retry  ship   status   fix   todo  asap   sync   test   commit   ping   lint  test   r
+iew  metrics  pr   retry  ping   rebase  pr  standup   rebase  update   review   asap  todo  deadline   report  test   u
+ merge  sync    merge    patch   commit    deploy    retry  queue    s                       pr   push    patch  deploy
+  update     deploy     test  test  standup    retry   sync     m     tatus    rebase  asap     pr    patch     ci    re
+    ~      -    ~~    ~       ·       - -      ·   - -      -    erge   rebase   est   diff            ·      ~      ·
+                                                              -     -           t          ~~     ·
+░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░                -       ~~    ·                ░░░░░░░░░░░░░░░░
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒░                                               ░▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒░               ·      ·  ·  ·                  ░▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+██████████████▓██▓██▓███████████████████████▓█████████▓▒░                    ·         ·                ░▒▓███▓█████████
+▓██████████████████▓███▓███████▓███▓▓██████████▓██████▓▓▒░             ·   ·       ·     ·             ░▒▓▓█████████████
+███▓██████████▓█████████████████▓███████████▓█████▓████▓▓▒░            ·       ·                      ░▒▓▓▓█████████▓█▓█
+█████████████████▓███████████████████████████████▓█▓████▓▒▒                ·         ·   ·            ▒▒▓▓█████████▓████
+███████████████████████▓█▓██▓████████████████████████████▓▒▒░          ·     ·   ·   ·   ·          ░▒▒▓█████▓██████████
+██▓████████████████████▓▓██▓██████████▓█▓████▓██████████▓█▓▓▒░           ·                         ░▒▓▓████████▓██████▓█
+███▓██████████████████████████████████▓████████████████████▓▓▒▒░           ·     · ·    ·        ░▒▒▓▓██████████▓███████
+█████▓███████████████▓███████████████▓██████▓████████▓██████▓▓▓▒▒░             诗              ░▒▒▓▓███▓█████▓█▓████████
+████▓███▓███████████████▓██▓███████████████▓███████████████████▓▓▓▒▒░                       ░▒▒▓▓▓██████████████████████
+█████████████▓█████▓▓████▓█████▓█▓███████████████████████▓████▓██▓▓▓▓▒▒░░░             ░░░▒▒▓▓▓▓██████▓███████████▓█████
+▓██████████████████████████████▓██████████▓██████████████▓███▓█▓█████▓▓▓▓▓▒▒▒▒▒▒▒▒▒▒▒▒▒▓▓▓▓█▓▓██▓████████████▓██████████
+█████████████▓█████▓████████████████▓█████▓█████████████████████████████████▓▓▓▓▓▓▓▓▓█▓████████▓██▓██████▓██████████████
+=== FRAME 200ms ===
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒  ▒▒▒▒▒▒▒▒▒▒▒▒▒▒  ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒ ▒▒▒▒▒▒▒▒▒▒ ▒ ▒▒▒▒▒▒▒▒▒ ▒▒▒ ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
+░░░  ░      ░░ ░ ░     ░  ░░ ░░    ░ ░ ░  ░ ░░    ░░░░░   ░░░ ░░░░░  ░ ░   ░ ░    ░    ░░░░     ░ ░░ ░  ░   ░░░░   ░  ░░
+ 
+     ~     -    ~~     - -      ·   ~    -     ~      ~~     - -      ~~       - -   ~      ·       - -     ~   ·      -
+loy    diff  fix  queue   sync   deadline     build    test   rebase  patch    fix   test     ship     metrics   commit
+int   test  fix   release    pr   update   report   retry  ping   rebase    push  status    merge    review   report  ti
+report   ticket   status  pr  push  ping   todo   merge  standup   queue   commit  fix   ticket   deploy   release   tic
+ch   diff   lint   status   report  build  retry  sync  deploy  commit  patch  build   rebase   todo   status  rebase
+ploy  todo  asap push  ticket  pr status report  ticket  fix  ping merge push  report  commit  review  deploy  ci  diff
+t ship  asap diff queue metrics asap  queue build metrics  pr  asap  retry  pr retry  rebase  queue retry ci release  di
+ asap  lint update standup  ci  rebase update  merge asap release  pr release update todo asap rebase retry  lint  lint
+ff  ci  diff retry  ping ticket ping  ticket  retry pr  rebase  patch ci ship  diff fix  retry  update  standup  pr  ci
+odo  update  push  status  release update  deadline  todo  commit diff ci  rebase deploy asap lint ci  pr  ship metrics
+print  rebase merge report release retry deadline asap  test deploy ci fix ping fix  rebase rebase  sync merge  fix spri
+elease status  ticket commit patch metrics  test  patch standup ship  retry  build sprint status ping release release  s
+ry  pr  ping  status lint  lint  ticket  merge diff  merge  ticket ci test  asap test sprint diff  build  ticket  queue
+ild push patch  ping  report  sprint ship  todo asap deadline  ship queue ci  sprint ping  review retry  queue  patch  s
+iff test  pr  release lint pr release merge  ping sprint merge fix deploy lint  review ping  test  report diff  report u
+line   pr   build  asap   deadline  retry  ship   status   fix   todo  asap   sync   test   commit   ping   lint  test
+eview  metrics  pr   retry  ping   rebase  pr  standup   rebase  update   review   asap  todo  deadline   report  test
+  merge  sync    merge    patch   commit    deploy    retry  queue                         p  pr   push    patch  deploy
+se  update     deploy     test  test  standup    retry   sync         status    rebase  asa       pr    patch     ci
+    ~      -    ~~    ~       ·       - -      ·   - -      -     merge   rebase  test   diff          ·      ~      ·
+                                                              -     -                      ~~     ·
+░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░                -       ~~    ·                ░░░░░░░░░░░░░░░░
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒░                                               ░▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒░               ·      ·  ·  ·                  ░▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+██████████████▓██▓██▓███████████████████████▓█████████▓▒░                    ·         ·                ░▒▓███▓█████████
+▓██████████████████▓███▓███████▓███▓▓██████████▓██████▓▓▒░             ·   ·       ·     ·             ░▒▓▓█████████████
+███▓██████████▓█████████████████▓███████████▓█████▓████▓▓▒░            ·       ·                      ░▒▓▓▓█████████▓█▓█
+█████████████████▓███████████████████████████████▓█▓████▓▒▒                ·         ·   ·            ▒▒▓▓█████████▓████
+███████████████████████▓█▓██▓████████████████████████████▓▒▒░          ·     ·   ·   ·   ·          ░▒▒▓█████▓██████████
+██▓████████████████████▓▓██▓██████████▓█▓████▓██████████▓█▓▓▒░           ·                         ░▒▓▓████████▓██████▓█
+███▓██████████████████████████████████▓████████████████████▓▓▒▒░           ·     · ·    ·        ░▒▒▓▓██████████▓███████
+█████▓███████████████▓███████████████▓██████▓████████▓██████▓▓▓▒▒░             诗              ░▒▒▓▓███▓█████▓█▓████████
+████▓███▓███████████████▓██▓███████████████▓███████████████████▓▓▓▒▒░                       ░▒▒▓▓▓██████████████████████
+█████████████▓█████▓▓████▓█████▓█▓███████████████████████▓████▓██▓▓▓▓▒▒░░░             ░░░▒▒▓▓▓▓██████▓███████████▓█████
+▓██████████████████████████████▓██████████▓██████████████▓███▓█▓█████▓▓▓▓▓▒▒▒▒▒▒▒▒▒▒▒▒▒▓▓▓▓█▓▓██▓████████████▓██████████
+█████████████▓█████▓████████████████▓█████▓█████████████████████████████████▓▓▓▓▓▓▓▓▓█▓████████▓██▓██████▓██████████████
+=== FRAME 200ms ===
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒  ▒▒▒▒▒▒▒▒▒▒▒▒▒▒  ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒ ▒▒▒▒▒▒▒▒▒▒ ▒ ▒▒▒▒▒▒▒▒▒ ▒▒▒ ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
+░░░  ░      ░░ ░ ░     ░  ░░ ░░    ░ ░ ░  ░ ░░    ░░░░░   ░░░ ░░░░░  ░ ░   ░ ░    ░    ░░░░     ░ ░░ ░  ░   ░░░░   ░  ░░
+ 
+      ~     -    ~~     - -      ·   ~    -     ~      ~~     - -      ~~       - -   ~      ·       - -     ~   ·
+ploy    diff  fix  queue   sync   deadline     build    test   rebase  patch    fix   test     ship     metrics   commit
+print   test  fix   release    pr   update   report   retry  ping   rebase    push  status    merge    review   report
+  report   ticket   status  pr  push  ping   todo   merge  standup   queue   commit  fix   ticket   deploy   release   t
+patch   diff   lint   status   report  build  retry  sync  deploy  commit  patch  build   rebase   todo   status  rebase
+ deploy  todo  asap push  ticket  pr status report  ticket  fix  ping merge push  report  commit  review  deploy  ci  di
+mit ship  asap diff queue metrics asap  queue build metrics  pr  asap  retry  pr retry  rebase  queue retry ci release
+eue asap  lint update standup  ci  rebase update  merge asap release  pr release update todo asap rebase retry  lint  li
+ diff  ci  diff retry  ping ticket ping  ticket  retry pr  rebase  patch ci ship  diff fix  retry  update  standup  pr
+  todo  update  push  status  release update  deadline  todo  commit diff ci  rebase deploy asap lint ci  pr  ship metri
+e sprint  rebase merge report release retry deadline asap  test deploy ci fix ping fix  rebase rebase  sync merge  fix s
+f release status  ticket commit patch metrics  test  patch standup ship  retry  build sprint status ping release release
+retry  pr  ping  status lint  lint  ticket  merge diff  merge  ticket ci test  asap test sprint diff  build  ticket  que
+build push patch  ping  report  sprint ship  todo asap deadline  ship queue ci  sprint ping  review retry  queue  patch
+  diff test  pr  release lint pr release merge  ping sprint merge fix deploy lint  review ping  test  report diff  repor
+eadline   pr   build  asap   deadline  retry  ship   status   fix   todo  asap   sync   test   commit   ping   lint  tes
+ review  metrics  pr   retry  ping   rebase  pr  standup   rebase  update   review   asap  todo  deadline   report  test
+    merge  sync    merge    patch   commit    deploy    retry  queue                       sap  pr   push    patch  depl
+ase  update     deploy     test  test  standup    retry   sync          status    rebase  a        pr    patch     ci
+     ~      -    ~~    ~       ·       - -      ·   - -      -     merge   rebas   test   diff     ·    ·      ~      ·
+                                                               -     -          e           ~~
+░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░                 -       ~~    ·               ░░░░░░░░░░░░░░░░
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒░                                               ░▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒░               ·    ·  · ·  ·                  ░▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+██████████████▓██▓██▓███████████████████████▓█████████▓▒░                              ·                ░▒▓███▓█████████
+▓██████████████████▓███▓███████▓███▓▓██████████▓██████▓▓▒░             ·   ·       ·                   ░▒▓▓█████████████
+███▓██████████▓█████████████████▓███████████▓█████▓████▓▓▒░            ·   ·   ·         ·            ░▒▓▓▓█████████▓█▓█
+█████████████████▓███████████████████████████████▓█▓████▓▒▒                          ·   ·            ▒▒▓▓█████████▓████
+███████████████████████▓█▓██▓████████████████████████████▓▒▒░          ·     ·   ·   ·              ░▒▒▓█████▓██████████
+██▓████████████████████▓▓██▓██████████▓█▓████▓██████████▓█▓▓▒░           ·               ·         ░▒▓▓████████▓██████▓█
+███▓██████████████████████████████████▓████████████████████▓▓▒▒░           ·    ·  ·    ·        ░▒▒▓▓██████████▓███████
+█████▓███████████████▓███████████████▓██████▓████████▓██████▓▓▓▒▒░            诗               ░▒▒▓▓███▓█████▓█▓████████
+████▓███▓███████████████▓██▓███████████████▓███████████████████▓▓▓▒▒░                       ░▒▒▓▓▓██████████████████████
+█████████████▓█████▓▓████▓█████▓█▓███████████████████████▓████▓██▓▓▓▓▒▒░░░             ░░░▒▒▓▓▓▓██████▓███████████▓█████
+▓██████████████████████████████▓██████████▓██████████████▓███▓█▓█████▓▓▓▓▓▒▒▒▒▒▒▒▒▒▒▒▒▒▓▓▓▓█▓▓██▓████████████▓██████████
+█████████████▓█████▓████████████████▓█████▓█████████████████████████████████▓▓▓▓▓▓▓▓▓█▓████████▓██▓██████▓██████████████
+=== FRAME 200ms ===
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒  ▒▒▒▒▒▒▒▒▒▒▒▒▒▒  ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒ ▒▒▒▒▒▒▒▒▒▒ ▒ ▒▒▒▒▒▒▒▒▒ ▒▒▒ ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
+░░░  ░      ░░ ░ ░     ░  ░░ ░░    ░ ░ ░  ░ ░░    ░░░░░   ░░░ ░░░░░  ░ ░   ░ ░    ░    ░░░░     ░ ░░ ░  ░   ░░░░   ░  ░░
+ 
+~      ~     -    ~~     - -      ·   ~    -     ~      ~~     - -      ~~       - -   ~      ·       - -     ~   ·
+eploy    diff  fix  queue   sync   deadline     build    test   rebase  patch    fix   test     ship     metrics   commi
+sprint   test  fix   release    pr   update   report   retry  ping   rebase    push  status    merge    review   report
+   report   ticket   status  pr  push  ping   todo   merge  standup   queue   commit  fix   ticket   deploy   release
+  patch   diff   lint   status   report  build  retry  sync  deploy  commit  patch  build   rebase   todo   status  reba
+t  deploy  todo  asap push  ticket  pr status report  ticket  fix  ping merge push  report  commit  review  deploy  ci
+commit ship  asap diff queue metrics asap  queue build metrics  pr  asap  retry  pr retry  rebase  queue retry ci releas
+ queue asap  lint update standup  ci  rebase update  merge asap release  pr release update todo asap rebase retry  lint
+ing diff  ci  diff retry  ping ticket ping  ticket  retry pr  rebase  patch ci ship  diff fix  retry  update  standup  p
+ics  todo  update  push  status  release update  deadline  todo  commit diff ci  rebase deploy asap lint ci  pr  ship me
+ease sprint  rebase merge report release retry deadline asap  test deploy ci fix ping fix  rebase rebase  sync merge  fi
+diff release status  ticket commit patch metrics  test  patch standup ship  retry  build sprint status ping release rele
+do retry  pr  ping  status lint  lint  ticket  merge diff  merge  ticket ci test  asap test sprint diff  build  ticket
+f  build push patch  ping  report  sprint ship  todo asap deadline  ship queue ci  sprint ping  review retry  queue  pat
+rt  diff test  pr  release lint pr release merge  ping sprint merge fix deploy lint  review ping  test  report diff  rep
+ deadline   pr   build  asap   deadline  retry  ship   status   fix   todo  asap   sync   test   commit   ping   lint  t
+  review  metrics  pr   retry  ping   rebase  pr  standup   rebase  update   review   asap  todo  deadline   report  tes
+e    merge  sync    merge    patch   commit    deploy    retry  queue                      asap  pr   push    patch  dep
+base  update     deploy     test  test  standup    retry   sync          status    rebase           pr    patch     ci
+      ~      -    ~~    ~       ·       - -      ·   - -            merge   reba e  test   diff     ·    ·      ~      ·
+                                                              - -               s            ~~
+░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░             -    -       ~~    ·              ░░░░░░░░░░░░░░░░
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒░                                               ░▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒░               ·    ·  ·  · ·                  ░▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+██████████████▓██▓██▓███████████████████████▓█████████▓▒░              ·               ·                ░▒▓███▓█████████
+▓██████████████████▓███▓███████▓███▓▓██████████▓██████▓▓▒░                 ·   ·   ·                   ░▒▓▓█████████████
+███▓██████████▓█████████████████▓███████████▓█████▓████▓▓▒░            ·   ·             ·            ░▒▓▓▓█████████▓█▓█
+█████████████████▓███████████████████████████████▓█▓████▓▒▒                          ·   ·            ▒▒▓▓█████████▓████
+███████████████████████▓█▓██▓████████████████████████████▓▒▒░          ·     ·   ·   ·              ░▒▒▓█████▓██████████
+██▓████████████████████▓▓██▓██████████▓█▓████▓██████████▓█▓▓▒░           ·               ·         ░▒▓▓████████▓██████▓█
+███▓██████████████████████████████████▓████████████████████▓▓▒▒░           · ·  ·  ·    ·        ░▒▒▓▓██████████▓███████
+█████▓███████████████▓███████████████▓██████▓████████▓██████▓▓▓▒▒░            诗               ░▒▒▓▓███▓█████▓█▓████████
+████▓███▓███████████████▓██▓███████████████▓███████████████████▓▓▓▒▒░                       ░▒▒▓▓▓██████████████████████
+█████████████▓█████▓▓████▓█████▓█▓███████████████████████▓████▓██▓▓▓▓▒▒░░░             ░░░▒▒▓▓▓▓██████▓███████████▓█████
+▓██████████████████████████████▓██████████▓██████████████▓███▓█▓█████▓▓▓▓▓▒▒▒▒▒▒▒▒▒▒▒▒▒▓▓▓▓█▓▓██▓████████████▓██████████
+█████████████▓█████▓████████████████▓█████▓█████████████████████████████████▓▓▓▓▓▓▓▓▓█▓████████▓██▓██████▓██████████████
+=== FRAME 200ms ===
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒  ▒▒▒▒▒▒▒▒▒▒▒▒▒▒  ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒ ▒▒▒▒▒▒▒▒▒▒ ▒ ▒▒▒▒▒▒▒▒▒ ▒▒▒ ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
+░░░  ░      ░░ ░ ░     ░  ░░ ░░    ░ ░ ░  ░ ░░    ░░░░░   ░░░ ░░░░░  ░ ░   ░ ░    ░    ░░░░     ░ ░░ ░  ░   ░░░░   ░  ░░
+ 
+~      ~     -    ~~     - -      ·   ~    -     ~      ~~     - -      ~~       - -   ~      ·       - -     ~   ·
+deploy    diff  fix  queue   sync   deadline     build    test   rebase  patch    fix   test     ship     metrics   comm
+  sprint   test  fix   release    pr   update   report   retry  ping   rebase    push  status    merge    review   repor
+se   report   ticket   status  pr  push  ping   todo   merge  standup   queue   commit  fix   ticket   deploy   release
+ix  patch   diff   lint   status   report  build  retry  sync  deploy  commit  patch  build   rebase   todo   status  re
+int  deploy  todo  asap push  ticket  pr status report  ticket  fix  ping merge push  report  commit  review  deploy  ci
+ng commit ship  asap diff queue metrics asap  queue build metrics  pr  asap  retry  pr retry  rebase  queue retry ci rel
+o  queue asap  lint update standup  ci  rebase update  merge asap release  pr release update todo asap rebase retry  lin
+  ping diff  ci  diff retry  ping ticket ping  ticket  retry pr  rebase  patch ci ship  diff fix  retry  update  standup
+etrics  todo  update  push  status  release update  deadline  todo  commit diff ci  rebase deploy asap lint ci  pr  ship
+release sprint  rebase merge report release retry deadline asap  test deploy ci fix ping fix  rebase rebase  sync merge
+w  diff release status  ticket commit patch metrics  test  patch standup ship  retry  build sprint status ping release r
+todo retry  pr  ping  status lint  lint  ticket  merge diff  merge  ticket ci test  asap test sprint diff  build  ticket
+diff  build push patch  ping  report  sprint ship  todo asap deadline  ship queue ci  sprint ping  review retry  queue
+port  diff test  pr  release lint pr release merge  ping sprint merge fix deploy lint  review ping  test  report diff  r
+e  deadline   pr   build  asap   deadline  retry  ship   status   fix   todo  asap   sync   test   commit   ping   lint
+do  review  metrics  pr   retry  ping   rebase  pr  standup   rebase  update   review   asap  todo  deadline   report  t
+rge    merge  sync    merge    patch   commit    deploy    retry  queu                       asap  pr   push    patch  d
+ebase  update     deploy     test  test  standup    retry   sync      e    status    rebase          pr    patch     ci
+      ~      -    ~~    ~       ·       - -      ·   - -             merge   reb se  test   diff    ·    ·      ~      ·
+                                                              - -               a            ~~
+░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░             -    -       ~~    ·              ░░░░░░░░░░░░░░░░
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒░                                               ░▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒░               ·    ·  ·  · ·                  ░▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+██████████████▓██▓██▓███████████████████████▓█████████▓▒░              ·               ·                ░▒▓███▓█████████
+▓██████████████████▓███▓███████▓███▓▓██████████▓██████▓▓▒░                  ·  ·   ·                   ░▒▓▓█████████████
+███▓██████████▓█████████████████▓███████████▓█████▓████▓▓▒░            ·   ·             ·            ░▒▓▓▓█████████▓█▓█
+█████████████████▓███████████████████████████████▓█▓████▓▒▒            ·             ·   ·            ▒▒▓▓█████████▓████
+███████████████████████▓█▓██▓████████████████████████████▓▒▒░                ·   ·                  ░▒▒▓█████▓██████████
+██▓████████████████████▓▓██▓██████████▓█▓████▓██████████▓█▓▓▒░           ·          ·    ·         ░▒▓▓████████▓██████▓█
+███▓██████████████████████████████████▓████████████████████▓▓▒▒░           · ·  ·  ·    ·        ░▒▒▓▓██████████▓███████
+█████▓███████████████▓███████████████▓██████▓████████▓██████▓▓▓▒▒░            诗               ░▒▒▓▓███▓█████▓█▓████████
+████▓███▓███████████████▓██▓███████████████▓███████████████████▓▓▓▒▒░                       ░▒▒▓▓▓██████████████████████
+█████████████▓█████▓▓████▓█████▓█▓███████████████████████▓████▓██▓▓▓▓▒▒░░░             ░░░▒▒▓▓▓▓██████▓███████████▓█████
+▓██████████████████████████████▓██████████▓██████████████▓███▓█▓█████▓▓▓▓▓▒▒▒▒▒▒▒▒▒▒▒▒▒▓▓▓▓█▓▓██▓████████████▓██████████
+█████████████▓█████▓████████████████▓█████▓█████████████████████████████████▓▓▓▓▓▓▓▓▓█▓████████▓██▓██████▓██████████████
+=== FRAME 200ms ===
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒  ▒▒▒▒▒▒▒▒▒▒▒▒▒▒  ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒ ▒▒▒▒▒▒▒▒▒▒ ▒ ▒▒▒▒▒▒▒▒▒ ▒▒▒ ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
+░░░  ░      ░░ ░ ░     ░  ░░ ░░    ░ ░ ░  ░ ░░    ░░░░░   ░░░ ░░░░░  ░ ░   ░ ░    ░    ░░░░     ░ ░░ ░  ░   ░░░░   ░  ░░
+ 
+ ~      ~     -    ~~     - -      ·   ~    -     ~      ~~     - -      ~~       - -   ~      ·       - -     ~   ·
+ deploy    diff  fix  queue   sync   deadline     build    test   rebase  patch    fix   test     ship     metrics   com
+t  sprint   test  fix   release    pr   update   report   retry  ping   rebase    push  status    merge    review   repo
+ease   report   ticket   status  pr  push  ping   todo   merge  standup   queue   commit  fix   ticket   deploy   releas
+ fix  patch   diff   lint   status   report  build  retry  sync  deploy  commit  patch  build   rebase   todo   status
+sprint  deploy  todo  asap push  ticket  pr status report  ticket  fix  ping merge push  report  commit  review  deploy
+ping commit ship  asap diff queue metrics asap  queue build metrics  pr  asap  retry  pr retry  rebase  queue retry ci r
+todo  queue asap  lint update standup  ci  rebase update  merge asap release  pr release update todo asap rebase retry
+fix  ping diff  ci  diff retry  ping ticket ping  ticket  retry pr  rebase  patch ci ship  diff fix  retry  update  stan
+h metrics  todo  update  push  status  release update  deadline  todo  commit diff ci  rebase deploy asap lint ci  pr  s
+c  release sprint  rebase merge report release retry deadline asap  test deploy ci fix ping fix  rebase rebase  sync mer
+view  diff release status  ticket commit patch metrics  test  patch standup ship  retry  build sprint status ping releas
+t  todo retry  pr  ping  status lint  lint  ticket  merge diff  merge  ticket ci test  asap test sprint diff  build  tic
+p diff  build push patch  ping  report  sprint ship  todo asap deadline  ship queue ci  sprint ping  review retry  queue
+ report  diff test  pr  release lint pr release merge  ping sprint merge fix deploy lint  review ping  test  report diff
+ine  deadline   pr   build  asap   deadline  retry  ship   status   fix   todo  asap   sync   test   commit   ping   lin
+todo  review  metrics  pr   retry  ping   rebase  pr  standup   rebase  update   review   asap  todo  deadline   report
+erge    merge  sync    merge    patch   commit    deploy    retry  que                     e  asap  pr   push    patch
+rebase  update     deploy     test  test  standup    retry   sync     ue    status    rebas     f     pr    patch     ci
+~      ~      -    ~~    ~       ·       - -      ·   - -             merge   re ase  test   dif     ·    ·      ~
+                                                               - -              b             ~~
+░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░              -    -       ~~    ·             ░░░░░░░░░░░░░░░░
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒░                                               ░▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒░                ·    · ·  ·  ·                 ░▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+██████████████▓██▓██▓███████████████████████▓█████████▓▒░              ·                                ░▒▓███▓█████████
+▓██████████████████▓███▓███████▓███▓▓██████████▓██████▓▓▒░                  ·  ·   ·    ·              ░▒▓▓█████████████
+███▓██████████▓█████████████████▓███████████▓█████▓████▓▓▒░            ·   ·             ·            ░▒▓▓▓█████████▓█▓█
+█████████████████▓███████████████████████████████▓█▓████▓▒▒            ·             ·   ·            ▒▒▓▓█████████▓████
+███████████████████████▓█▓██▓████████████████████████████▓▒▒░                ·   ·                  ░▒▒▓█████▓██████████
+██▓████████████████████▓▓██▓██████████▓█▓████▓██████████▓█▓▓▒░          ·           ·    ·         ░▒▓▓████████▓██████▓█
+███▓██████████████████████████████████▓████████████████████▓▓▒▒░          ·  ·  · ·    ·         ░▒▒▓▓██████████▓███████
+█████▓███████████████▓███████████████▓██████▓████████▓██████▓▓▓▒▒░            诗               ░▒▒▓▓███▓█████▓█▓████████
+████▓███▓███████████████▓██▓███████████████▓███████████████████▓▓▓▒▒░                       ░▒▒▓▓▓██████████████████████
+█████████████▓█████▓▓████▓█████▓█▓███████████████████████▓████▓██▓▓▓▓▒▒░░░             ░░░▒▒▓▓▓▓██████▓███████████▓█████
+▓██████████████████████████████▓██████████▓██████████████▓███▓█▓█████▓▓▓▓▓▒▒▒▒▒▒▒▒▒▒▒▒▒▓▓▓▓█▓▓██▓████████████▓██████████
+█████████████▓█████▓████████████████▓█████▓█████████████████████████████████▓▓▓▓▓▓▓▓▓█▓████████▓██▓██████▓██████████████
+=== FRAME 200ms ===
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒  ▒▒▒▒▒▒▒▒▒▒▒▒▒▒  ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒ ▒▒▒▒▒▒▒▒▒▒ ▒ ▒▒▒▒▒▒▒▒▒ ▒▒▒ ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
+░░░  ░      ░░ ░ ░     ░  ░░ ░░    ░ ░ ░  ░ ░░    ░░░░░   ░░░ ░░░░░  ░ ░   ░ ░    ░    ░░░░     ░ ░░ ░  ░   ░░░░   ░  ░░
+ 
+  ~      ~     -    ~~     - -      ·   ~    -     ~      ~~     - -      ~~       - -   ~      ·       - -     ~   ·
+  deploy    diff  fix  queue   sync   deadline     build    test   rebase  patch    fix   test     ship     metrics   co
+int  sprint   test  fix   release    pr   update   report   retry  ping   rebase    push  status    merge    review   re
+elease   report   ticket   status  pr  push  ping   todo   merge  standup   queue   commit  fix   ticket   deploy   rele
+t  fix  patch   diff   lint   status   report  build  retry  sync  deploy  commit  patch  build   rebase   todo   status
+  sprint  deploy  todo  asap push  ticket  pr status report  ticket  fix  ping merge push  report  commit  review  deplo
+nt ping commit ship  asap diff queue metrics asap  queue build metrics  pr  asap  retry  pr retry  rebase  queue retry c
+st todo  queue asap  lint update standup  ci  rebase update  merge asap release  pr release update todo asap rebase retr
+  fix  ping diff  ci  diff retry  ping ticket ping  ticket  retry pr  rebase  patch ci ship  diff fix  retry  update  st
+push metrics  todo  update  push  status  release update  deadline  todo  commit diff ci  rebase deploy asap lint ci  pr
+sync  release sprint  rebase merge report release retry deadline asap  test deploy ci fix ping fix  rebase rebase  sync
+review  diff release status  ticket commit patch metrics  test  patch standup ship  retry  build sprint status ping rele
+rint  todo retry  pr  ping  status lint  lint  ticket  merge diff  merge  ticket ci test  asap test sprint diff  build
+ndup diff  build push patch  ping  report  sprint ship  todo asap deadline  ship queue ci  sprint ping  review retry  qu
+se report  diff test  pr  release lint pr release merge  ping sprint merge fix deploy lint  review ping  test  report di
+dline  deadline   pr   build  asap   deadline  retry  ship   status   fix   todo  asap   sync   test   commit   ping   l
+  todo  review  metrics  pr   retry  ping   rebase  pr  standup   rebase  update   review   asap  todo  deadline   repor
+ merge    merge  sync    merge    patch   commit    deploy    retry  q                     ase  asap  pr   push    patch
+ rebase  update     deploy     test  test  standup    retry   syn     ueue    status    reb     ff     pr    patch     c
+ ~      ~      -    ~~    ~       ·       - -      ·   - -       c     merge   r base  test   di      ·    ·      ~
+                                                                - -             e          ·   ~~
+░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░               -    -       ~~                 ░░░░░░░░░░░░░░░░
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒░                                               ░▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒░                ·    · ·  ·                    ░▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+██████████████▓██▓██▓███████████████████████▓█████████▓▒░              ·              ·                 ░▒▓███▓█████████
+▓██████████████████▓███▓███████▓███▓▓██████████▓██████▓▓▒░                  ·  ·   ·    ·              ░▒▓▓█████████████
+███▓██████████▓█████████████████▓███████████▓█████▓████▓▓▒░            ·   ·             ·            ░▒▓▓▓█████████▓█▓█
+█████████████████▓███████████████████████████████▓█▓████▓▒▒            ·             ·                ▒▒▓▓█████████▓████
+███████████████████████▓█▓██▓████████████████████████████▓▒▒░                ·   ·       ·          ░▒▒▓█████▓██████████
+██▓████████████████████▓▓██▓██████████▓█▓████▓██████████▓█▓▓▒░          ·           ·    ·         ░▒▓▓████████▓██████▓█
+███▓██████████████████████████████████▓████████████████████▓▓▒▒░          ·  ·  · ·    ·         ░▒▒▓▓██████████▓███████
+█████▓███████████████▓███████████████▓██████▓████████▓██████▓▓▓▒▒░            诗               ░▒▒▓▓███▓█████▓█▓████████
+████▓███▓███████████████▓██▓███████████████▓███████████████████▓▓▓▒▒░                       ░▒▒▓▓▓██████████████████████
+█████████████▓█████▓▓████▓█████▓█▓███████████████████████▓████▓██▓▓▓▓▒▒░░░             ░░░▒▒▓▓▓▓██████▓███████████▓█████
+▓██████████████████████████████▓██████████▓██████████████▓███▓█▓█████▓▓▓▓▓▒▒▒▒▒▒▒▒▒▒▒▒▒▓▓▓▓█▓▓██▓████████████▓██████████
+█████████████▓█████▓████████████████▓█████▓█████████████████████████████████▓▓▓▓▓▓▓▓▓█▓████████▓██▓██████▓██████████████
+=== FRAME 200ms ===
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒  ▒▒▒▒▒▒▒▒▒▒▒▒▒▒  ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒ ▒▒▒▒▒▒▒▒▒▒ ▒ ▒▒▒▒▒▒▒▒▒ ▒▒▒ ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
+░░░  ░      ░░ ░ ░     ░  ░░ ░░    ░ ░ ░  ░ ░░    ░░░░░   ░░░ ░░░░░  ░ ░   ░ ░    ░    ░░░░     ░ ░░ ░  ░   ░░░░   ░  ░░
+ 
+  ~      ~     -    ~~     - -      ·   ~    -     ~      ~~     - -      ~~       - -   ~      ·       - -     ~   ·
+   deploy    diff  fix  queue   sync   deadline     build    test   rebase  patch    fix   test     ship     metrics   c
+lint  sprint   test  fix   release    pr   update   report   retry  ping   rebase    push  status    merge    review   r
+ release   report   ticket   status  pr  push  ping   todo   merge  standup   queue   commit  fix   ticket   deploy   re
+int  fix  patch   diff   lint   status   report  build  retry  sync  deploy  commit  patch  build   rebase   todo   stat
+ase  sprint  deploy  todo  asap push  ticket  pr status report  ticket  fix  ping merge push  report  commit  review  de
+lint ping commit ship  asap diff queue metrics asap  queue build metrics  pr  asap  retry  pr retry  rebase  queue retry
+ test todo  queue asap  lint update standup  ci  rebase update  merge asap release  pr release update todo asap rebase r
+tus  fix  ping diff  ci  diff retry  ping ticket ping  ticket  retry pr  rebase  patch ci ship  diff fix  retry  update
+p  push metrics  todo  update  push  status  release update  deadline  todo  commit diff ci  rebase deploy asap lint ci
+rt sync  release sprint  rebase merge report release retry deadline asap  test deploy ci fix ping fix  rebase rebase  sy
+nt review  diff release status  ticket commit patch metrics  test  patch standup ship  retry  build sprint status ping r
+ sprint  todo retry  pr  ping  status lint  lint  ticket  merge diff  merge  ticket ci test  asap test sprint diff  buil
+tandup diff  build push patch  ping  report  sprint ship  todo asap deadline  ship queue ci  sprint ping  review retry
+lease report  diff test  pr  release lint pr release merge  ping sprint merge fix deploy lint  review ping  test  report
+eadline  deadline   pr   build  asap   deadline  retry  ship   status   fix   todo  asap   sync   test   commit   ping
+h   todo  review  metrics  pr   retry  ping   rebase  pr  standup   rebase  update   review   asap  todo  deadline   rep
+  merge    merge  sync    merge    patch   commit    deploy    retry                       base  asap  pr   push    patc
+  rebase  update     deploy     test  test  standup    retry   sy     queue    status    re     iff     pr    patch
+ ~      ~      -    ~~    ~       ·       - -      ·   - -       nc     merge    ebase  test   d      ·    ·      ~
+                                                                - -             r          ·   ~~
+░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░               -    -       ~~                 ░░░░░░░░░░░░░░░░
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒░                                               ░▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒░                ·    · ·  ·                    ░▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+██████████████▓██▓██▓███████████████████████▓█████████▓▒░               ·   ·         ·                 ░▒▓███▓█████████
+▓██████████████████▓███▓███████▓███▓▓██████████▓██████▓▓▒░                      ·       ·              ░▒▓▓█████████████
+███▓██████████▓█████████████████▓███████████▓█████▓████▓▓▒░            ·   ·       ·     ·            ░▒▓▓▓█████████▓█▓█
+█████████████████▓███████████████████████████████▓█▓████▓▒▒            ·             ·                ▒▒▓▓█████████▓████
+███████████████████████▓█▓██▓████████████████████████████▓▒▒░           ·    ·  ·        ·          ░▒▒▓█████▓██████████
+██▓████████████████████▓▓██▓██████████▓█▓████▓██████████▓█▓▓▒░                      ·   ·          ░▒▓▓████████▓██████▓█
+███▓██████████████████████████████████▓████████████████████▓▓▒▒░          ·  ·  · ·              ░▒▒▓▓██████████▓███████
+█████▓███████████████▓███████████████▓██████▓████████▓██████▓▓▓▒▒░           诗        ·       ░▒▒▓▓███▓█████▓█▓████████
+████▓███▓███████████████▓██▓███████████████▓███████████████████▓▓▓▒▒░                       ░▒▒▓▓▓██████████████████████
+█████████████▓█████▓▓████▓█████▓█▓███████████████████████▓████▓██▓▓▓▓▒▒░░░             ░░░▒▒▓▓▓▓██████▓███████████▓█████
+▓██████████████████████████████▓██████████▓██████████████▓███▓█▓█████▓▓▓▓▓▒▒▒▒▒▒▒▒▒▒▒▒▒▓▓▓▓█▓▓██▓████████████▓██████████
+█████████████▓█████▓████████████████▓█████▓█████████████████████████████████▓▓▓▓▓▓▓▓▓█▓████████▓██▓██████▓██████████████
+=== FRAME 200ms ===
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒  ▒▒▒▒▒▒▒▒▒▒▒▒▒▒  ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒ ▒▒▒▒▒▒▒▒▒▒ ▒ ▒▒▒▒▒▒▒▒▒ ▒▒▒ ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
+░░░  ░      ░░ ░ ░     ░  ░░ ░░    ░ ░ ░  ░ ░░    ░░░░░   ░░░ ░░░░░  ░ ░   ░ ░    ░    ░░░░     ░ ░░ ░  ░   ░░░░   ░  ░░
+ 
+   ~      ~     -    ~~     - -      ·   ~    -     ~      ~~     - -      ~~       - -   ~      ·       - -     ~   ·
+    deploy    diff  fix  queue   sync   deadline     build    test   rebase  patch    fix   test     ship     metrics
+  lint  sprint   test  fix   release    pr   update   report   retry  ping   rebase    push  status    merge    review
+  release   report   ticket   status  pr  push  ping   todo   merge  standup   queue   commit  fix   ticket   deploy   r
+print  fix  patch   diff   lint   status   report  build  retry  sync  deploy  commit  patch  build   rebase   todo   st
+lease  sprint  deploy  todo  asap push  ticket  pr status report  ticket  fix  ping merge push  report  commit  review
+ch lint ping commit ship  asap diff queue metrics asap  queue build metrics  pr  asap  retry  pr retry  rebase  queue re
+se  test todo  queue asap  lint update standup  ci  rebase update  merge asap release  pr release update todo asap rebas
+status  fix  ping diff  ci  diff retry  ping ticket ping  ticket  retry pr  rebase  patch ci ship  diff fix  retry  upda
+ship  push metrics  todo  update  push  status  release update  deadline  todo  commit diff ci  rebase deploy asap lint
+eport sync  release sprint  rebase merge report release retry deadline asap  test deploy ci fix ping fix  rebase rebase
+ lint review  diff release status  ticket commit patch metrics  test  patch standup ship  retry  build sprint status pin
+mit sprint  todo retry  pr  ping  status lint  lint  ticket  merge diff  merge  ticket ci test  asap test sprint diff  b
+  standup diff  build push patch  ping  report  sprint ship  todo asap deadline  ship queue ci  sprint ping  review retr
+release report  diff test  pr  release lint pr release merge  ping sprint merge fix deploy lint  review ping  test  repo
+ deadline  deadline   pr   build  asap   deadline  retry  ship   status   fix   todo  asap   sync   test   commit   ping
+sh   todo  review  metrics  pr   retry  ping   rebase  pr  standup   rebase  update   review   asap  todo  deadline   re
+e   merge    merge  sync    merge    patch   commit    deploy    retry                     rebase  asap  pr   push    pa
+   rebase  update     deploy     test  test  standup    retry   s       queue    status         diff     pr    patch
+  ~      ~      -    ~~    ~       ·       - -      ·   - -      ync     merge   rebase  test          ·    ·      ~
+                                                                 - -                        ·   ~~
+░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░                -    -       ~~                ░░░░░░░░░░░░░░░░
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒░                                               ░▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒░                ·    ·  · ·                    ░▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+██████████████▓██▓██▓███████████████████████▓█████████▓▒░               ·   ·         ·                 ░▒▓███▓█████████
+▓██████████████████▓███▓███████▓███▓▓██████████▓██████▓▓▒░             ·        ·       ·              ░▒▓▓█████████████
+███▓██████████▓█████████████████▓███████████▓█████▓████▓▓▒░                ·       ·     ·            ░▒▓▓▓█████████▓█▓█
+█████████████████▓███████████████████████████████▓█▓████▓▒▒            ·             ·                ▒▒▓▓█████████▓████
+███████████████████████▓█▓██▓████████████████████████████▓▒▒░           ·    ·  ·        ·          ░▒▒▓█████▓██████████
+██▓████████████████████▓▓██▓██████████▓█▓████▓██████████▓█▓▓▒░                      ·   ·          ░▒▓▓████████▓██████▓█
+███▓██████████████████████████████████▓████████████████████▓▓▒▒░          ·  · ·  ·              ░▒▒▓▓██████████▓███████
+█████▓███████████████▓███████████████▓██████▓████████▓██████▓▓▓▒▒░           诗        ·       ░▒▒▓▓███▓█████▓█▓████████
+████▓███▓███████████████▓██▓███████████████▓███████████████████▓▓▓▒▒░                       ░▒▒▓▓▓██████████████████████
+█████████████▓█████▓▓████▓█████▓█▓███████████████████████▓████▓██▓▓▓▓▒▒░░░             ░░░▒▒▓▓▓▓██████▓███████████▓█████
+▓██████████████████████████████▓██████████▓██████████████▓███▓█▓█████▓▓▓▓▓▒▒▒▒▒▒▒▒▒▒▒▒▒▓▓▓▓█▓▓██▓████████████▓██████████
+█████████████▓█████▓████████████████▓█████▓█████████████████████████████████▓▓▓▓▓▓▓▓▓█▓████████▓██▓██████▓██████████████
+=== FRAME 200ms ===
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒  ▒▒▒▒▒▒▒▒▒▒▒▒▒▒  ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒ ▒▒▒▒▒▒▒▒▒▒ ▒ ▒▒▒▒▒▒▒▒▒ ▒▒▒ ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
+░░░  ░      ░░ ░ ░     ░  ░░ ░░    ░ ░ ░  ░ ░░    ░░░░░   ░░░ ░░░░░  ░ ░   ░ ░    ░    ░░░░     ░ ░░ ░  ░   ░░░░   ░  ░░
+ 
+    ~      ~     -    ~~     - -      ·   ~    -     ~      ~~     - -      ~~       - -   ~      ·       - -     ~   ·
+     deploy    diff  fix  queue   sync   deadline     build    test   rebase  patch    fix   test     ship     metrics
+   lint  sprint   test  fix   release    pr   update   report   retry  ping   rebase    push  status    merge    review
+e   release   report   ticket   status  pr  push  ping   todo   merge  standup   queue   commit  fix   ticket   deploy
+ sprint  fix  patch   diff   lint   status   report  build  retry  sync  deploy  commit  patch  build   rebase   todo
+release  sprint  deploy  todo  asap push  ticket  pr status report  ticket  fix  ping merge push  report  commit  review
+patch lint ping commit ship  asap diff queue metrics asap  queue build metrics  pr  asap  retry  pr retry  rebase  queue
+ease  test todo  queue asap  lint update standup  ci  rebase update  merge asap release  pr release update todo asap reb
+p  status  fix  ping diff  ci  diff retry  ping ticket ping  ticket  retry pr  rebase  patch ci ship  diff fix  retry  u
+t  ship  push metrics  todo  update  push  status  release update  deadline  todo  commit diff ci  rebase deploy asap li
+e report sync  release sprint  rebase merge report release retry deadline asap  test deploy ci fix ping fix  rebase reba
+se  lint review  diff release status  ticket commit patch metrics  test  patch standup ship  retry  build sprint status
+ommit sprint  todo retry  pr  ping  status lint  lint  ticket  merge diff  merge  ticket ci test  asap test sprint diff
+ pr  standup diff  build push patch  ping  report  sprint ship  todo asap deadline  ship queue ci  sprint ping  review r
+r release report  diff test  pr  release lint pr release merge  ping sprint merge fix deploy lint  review ping  test  re
+t  deadline  deadline   pr   build  asap   deadline  retry  ship   status   fix   todo  asap   sync   test   commit   pi
+push   todo  review  metrics  pr   retry  ping   rebase  pr  standup   rebase  update   review   asap  todo  deadline
+te   merge    merge  sync    merge    patch   commit    deploy    retr                      rebase  asap  pr   push    p
+    rebase  update     deploy     test  test  standup    retry        y  queue    status         diff     pr    patch
+   ~      ~      -    ~~    ~       ·       - -      ·   - -     sync     merge   rebase  test          ·    ·      ~
+                                                                  - -                        ·   ~~
+░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░                 -    -       ~~               ░░░░░░░░░░░░░░░░
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒░                ·                              ░▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒░                     ·  ·  ·                   ░▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+██████████████▓██▓██▓███████████████████████▓█████████▓▒░               ·   ·         ·                 ░▒▓███▓█████████
+▓██████████████████▓███▓███████▓███▓▓██████████▓██████▓▓▒░             ·        ·       ·              ░▒▓▓█████████████
+███▓██████████▓█████████████████▓███████████▓█████▓████▓▓▒░                ·       ·     ·            ░▒▓▓▓█████████▓█▓█
+█████████████████▓███████████████████████████████▓█▓████▓▒▒            ·             ·                ▒▒▓▓█████████▓████
+███████████████████████▓█▓██▓████████████████████████████▓▒▒░           ·    ·  ·        ·          ░▒▒▓█████▓██████████
+██▓████████████████████▓▓██▓██████████▓█▓████▓██████████▓█▓▓▒░            ·         ·   ·          ░▒▓▓████████▓██████▓█
+███▓██████████████████████████████████▓████████████████████▓▓▒▒░            ·  ·  ·              ░▒▒▓▓██████████▓███████
+█████▓███████████████▓███████████████▓██████▓████████▓██████▓▓▓▒▒░           诗        ·       ░▒▒▓▓███▓█████▓█▓████████
+████▓███▓███████████████▓██▓███████████████▓███████████████████▓▓▓▒▒░                       ░▒▒▓▓▓██████████████████████
+█████████████▓█████▓▓████▓█████▓█▓███████████████████████▓████▓██▓▓▓▓▒▒░░░             ░░░▒▒▓▓▓▓██████▓███████████▓█████
+▓██████████████████████████████▓██████████▓██████████████▓███▓█▓█████▓▓▓▓▓▒▒▒▒▒▒▒▒▒▒▒▒▒▓▓▓▓█▓▓██▓████████████▓██████████
+█████████████▓█████▓████████████████▓█████▓█████████████████████████████████▓▓▓▓▓▓▓▓▓█▓████████▓██▓██████▓██████████████
+=== FRAME 200ms ===
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒  ▒▒▒▒▒▒▒▒▒▒▒▒▒▒  ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒ ▒▒▒▒▒▒▒▒▒▒ ▒ ▒▒▒▒▒▒▒▒▒ ▒▒▒ ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
+░░░  ░      ░░ ░ ░     ░  ░░ ░░    ░ ░ ░  ░ ░░    ░░░░░   ░░░ ░░░░░  ░ ░   ░ ░    ░    ░░░░     ░ ░░ ░  ░   ░░░░   ░  ░░
+ 
+    ~      ~     -    ~~     - -      ·   ~    -     ~      ~~     - -      ~~       - -   ~      ·       - -     ~   ·
+c     deploy    diff  fix  queue   sync   deadline     build    test   rebase  patch    fix   test     ship     metrics
+nc   lint  sprint   test  fix   release    pr   update   report   retry  ping   rebase    push  status    merge    revie
+eue   release   report   ticket   status  pr  push  ping   todo   merge  standup   queue   commit  fix   ticket   deploy
+ld  sprint  fix  patch   diff   lint   status   report  build  retry  sync  deploy  commit  patch  build   rebase   todo
+s  release  sprint  deploy  todo  asap push  ticket  pr status report  ticket  fix  ping merge push  report  commit  rev
+  patch lint ping commit ship  asap diff queue metrics asap  queue build metrics  pr  asap  retry  pr retry  rebase  que
+release  test todo  queue asap  lint update standup  ci  rebase update  merge asap release  pr release update todo asap
+ndup  status  fix  ping diff  ci  diff retry  ping ticket ping  ticket  retry pr  rebase  patch ci ship  diff fix  retry
+rint  ship  push metrics  todo  update  push  status  release update  deadline  todo  commit diff ci  rebase deploy asap
+line report sync  release sprint  rebase merge report release retry deadline asap  test deploy ci fix ping fix  rebase r
+lease  lint review  diff release status  ticket commit patch metrics  test  patch standup ship  retry  build sprint stat
+x commit sprint  todo retry  pr  ping  status lint  lint  ticket  merge diff  merge  ticket ci test  asap test sprint di
+t  pr  standup diff  build push patch  ping  report  sprint ship  todo asap deadline  ship queue ci  sprint ping  review
+  pr release report  diff test  pr  release lint pr release merge  ping sprint merge fix deploy lint  review ping  test
+mmit  deadline  deadline   pr   build  asap   deadline  retry  ship   status   fix   todo  asap   sync   test   commit
+  push   todo  review  metrics  pr   retry  ping   rebase  pr  standup   rebase  update   review   asap  todo  deadline
+date   merge    merge  sync    merge    patch   commit    deploy    re                        rebase  asap  pr   push
+     rebase  update     deploy     test  test  standup    retry       try  queue    status        diff     pr    patch
+   ~      ~      -    ~~    ~       ·       - -      ·   - -      sync     merge   rebase  test         ·    ·      ~
+                                                                  - -                        ·   ~~
+░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░                 -    -       ~~               ░░░░░░░░░░░░░░░░
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒░                ·                              ░▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒░                     ·  ·  ·                   ░▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+██████████████▓██▓██▓███████████████████████▓█████████▓▒░               ·   ·         ·                 ░▒▓███▓█████████
+▓██████████████████▓███▓███████▓███▓▓██████████▓██████▓▓▒░             ·        ·       ·              ░▒▓▓█████████████
+███▓██████████▓█████████████████▓███████████▓█████▓████▓▓▒░                ·        ·                 ░▒▓▓▓█████████▓█▓█
+█████████████████▓███████████████████████████████▓█▓████▓▒▒            ·             ·   ·            ▒▒▓▓█████████▓████
+███████████████████████▓█▓██▓████████████████████████████▓▒▒░           ·   ·   ·        ·          ░▒▒▓█████▓██████████
+██▓████████████████████▓▓██▓██████████▓█▓████▓██████████▓█▓▓▒░            ·         ·              ░▒▓▓████████▓██████▓█
+███▓██████████████████████████████████▓████████████████████▓▓▒▒░            ·  ·  ·     ·        ░▒▒▓▓██████████▓███████
+█████▓███████████████▓███████████████▓██████▓████████▓██████▓▓▓▒▒░           诗        ·       ░▒▒▓▓███▓█████▓█▓████████
+████▓███▓███████████████▓██▓███████████████▓███████████████████▓▓▓▒▒░                       ░▒▒▓▓▓██████████████████████
+█████████████▓█████▓▓████▓█████▓█▓███████████████████████▓████▓██▓▓▓▓▒▒░░░             ░░░▒▒▓▓▓▓██████▓███████████▓█████
+▓██████████████████████████████▓██████████▓██████████████▓███▓█▓█████▓▓▓▓▓▒▒▒▒▒▒▒▒▒▒▒▒▒▓▓▓▓█▓▓██▓████████████▓██████████
+█████████████▓█████▓████████████████▓█████▓█████████████████████████████████▓▓▓▓▓▓▓▓▓█▓████████▓██▓██████▓██████████████
+=== FRAME 200ms ===
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒  ▒▒▒▒▒▒▒▒▒▒▒▒▒▒  ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒ ▒▒▒▒▒▒▒▒▒▒ ▒ ▒▒▒▒▒▒▒▒▒ ▒▒▒ ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
+░░░  ░      ░░ ░ ░     ░  ░░ ░░    ░ ░ ░  ░ ░░    ░░░░░   ░░░ ░░░░░  ░ ░   ░ ░    ░    ░░░░     ░ ░░ ░  ░   ░░░░   ░  ░░
+ 
+·    ~      ~     -    ~~     - -      ·   ~    -     ~      ~~     - -      ~~       - -   ~      ·       - -     ~   ·
+nc     deploy    diff  fix  queue   sync   deadline     build    test   rebase  patch    fix   test     ship     metrics
+ync   lint  sprint   test  fix   release    pr   update   report   retry  ping   rebase    push  status    merge    revi
+queue   release   report   ticket   status  pr  push  ping   todo   merge  standup   queue   commit  fix   ticket   depl
+uild  sprint  fix  patch   diff   lint   status   report  build  retry  sync  deploy  commit  patch  build   rebase   to
+tus  release  sprint  deploy  todo  asap push  ticket  pr status report  ticket  fix  ping merge push  report  commit  r
+tus  patch lint ping commit ship  asap diff queue metrics asap  queue build metrics  pr  asap  retry  pr retry  rebase
+t  release  test todo  queue asap  lint update standup  ci  rebase update  merge asap release  pr release update todo as
+standup  status  fix  ping diff  ci  diff retry  ping ticket ping  ticket  retry pr  rebase  patch ci ship  diff fix  re
+ sprint  ship  push metrics  todo  update  push  status  release update  deadline  todo  commit diff ci  rebase deploy a
+eadline report sync  release sprint  rebase merge report release retry deadline asap  test deploy ci fix ping fix  rebas
+ release  lint review  diff release status  ticket commit patch metrics  test  patch standup ship  retry  build sprint s
+ fix commit sprint  todo retry  pr  ping  status lint  lint  ticket  merge diff  merge  ticket ci test  asap test sprint
+test  pr  standup diff  build push patch  ping  report  sprint ship  todo asap deadline  ship queue ci  sprint ping  rev
+nt  pr release report  diff test  pr  release lint pr release merge  ping sprint merge fix deploy lint  review ping  tes
+commit  deadline  deadline   pr   build  asap   deadline  retry  ship   status   fix   todo  asap   sync   test   commit
+s   push   todo  review  metrics  pr   retry  ping   rebase  pr  standup   rebase  update   review   asap  todo  deadlin
+pdate   merge    merge  sync    merge    patch   commit    deploy    r                         rebase  asap  pr   push
+e     rebase  update     deploy     test  test  standup    retry      etry  queue    status        diff     pr    patch
+·   ~      ~      -    ~~    ~       ·       - -      ·   - -      sync     merg    rebase  test   ~     ·    ·      ~
+                                                                   - -          e             ·   ~
+░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░                  -    -       ~~              ░░░░░░░░░░░░░░░░
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒░                 ·                             ░▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒░                     ·  ·  ·                   ░▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+██████████████▓██▓██▓███████████████████████▓█████████▓▒░               ·   ·         ·                 ░▒▓███▓█████████
+▓██████████████████▓███▓███████▓███▓▓██████████▓██████▓▓▒░             ·        ·       ·              ░▒▓▓█████████████
+███▓██████████▓█████████████████▓███████████▓█████▓████▓▓▒░                ·        ·                 ░▒▓▓▓█████████▓█▓█
+█████████████████▓███████████████████████████████▓█▓████▓▒▒            ·    ·        ·   ·            ▒▒▓▓█████████▓████
+███████████████████████▓█▓██▓████████████████████████████▓▒▒░           ·       ·        ·          ░▒▒▓█████▓██████████
+██▓████████████████████▓▓██▓██████████▓█▓████▓██████████▓█▓▓▒░            ·         ·              ░▒▓▓████████▓██████▓█
+███▓██████████████████████████████████▓████████████████████▓▓▒▒░            ·  ·  ·     ·        ░▒▒▓▓██████████▓███████
+█████▓███████████████▓███████████████▓██████▓████████▓██████▓▓▓▒▒░           诗       ·        ░▒▒▓▓███▓█████▓█▓████████
+████▓███▓███████████████▓██▓███████████████▓███████████████████▓▓▓▒▒░                       ░▒▒▓▓▓██████████████████████
+█████████████▓█████▓▓████▓█████▓█▓███████████████████████▓████▓██▓▓▓▓▒▒░░░             ░░░▒▒▓▓▓▓██████▓███████████▓█████
+▓██████████████████████████████▓██████████▓██████████████▓███▓█▓█████▓▓▓▓▓▒▒▒▒▒▒▒▒▒▒▒▒▒▓▓▓▓█▓▓██▓████████████▓██████████
+█████████████▓█████▓████████████████▓█████▓█████████████████████████████████▓▓▓▓▓▓▓▓▓█▓████████▓██▓██████▓██████████████
