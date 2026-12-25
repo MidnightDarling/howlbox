@@ -26,7 +26,7 @@ export function createStore(initial) {
  * What the panel shows when it opens, before anyone has touched it. `refused` is what became of the last press on starting at
  * login where the system did not do it: how the switch then `stays`, and `why`.
  */
-export const initialUi = () => ({ view: 'inbox', app: 'all', openReply: null, openUsage: 'claude', openTone: null, compact: false, keys: false, pinned: true, refused: null, unsaved: null });
+export const initialUi = () => ({ view: 'inbox', tab: 'look', app: 'all', openReply: null, openUsage: 'claude', openTone: null, compact: false, keys: false, pinned: true, refused: null, unsaved: null });
 
 /** A copy of `state` with some of its `ui` fields replaced. */
 export const withUi = (state, fields) => ({ ...state, ui: { ...state.ui, ...fields } });

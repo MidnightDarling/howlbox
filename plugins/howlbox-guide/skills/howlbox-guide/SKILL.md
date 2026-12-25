@@ -87,7 +87,7 @@ Use the folder the script named, if it was another one. Ask what they see, and g
 | A notice from macOS | [When macOS stops it](references/when-macos-stops-it.md) |
 | Nothing | Run `look` again. With `running: yes`, the window may be on another screen or desktop. With `running: no`, see [It does not open](references/using-it.md#it-does-not-open) |
 
-Finish with what they need tomorrow: Howlbox is in Applications, and the rightmost of the three small lights at the top of the panel puts it away, which also ends it. If the panel does not speak the user's language but could, say so: clicks on the word after AGENT turn it to **SETUP**, and there is **Language**. Offer the rest without reading it out.
+Finish with what they need tomorrow: Howlbox is in Applications, and the rightmost of the three small lights at the top of the panel puts it away, which also ends it. If the panel does not speak the user's language but could, say so: clicks on the word after AGENT turn it to **SETUP**, and **Language** is there, from 2.1.0 on under **Look**. Offer the rest without reading it out.
 
 ## What the buttons say
 
@@ -101,6 +101,7 @@ Howlbox speaks English, Simplified and Traditional Chinese, and German. Until th
 | Connect | 连接 | 連接 | Verbinden |
 | Open conversation | 打开对话 | 打開對話 | Unterhaltung öffnen |
 | Language | 语言 | 語言 | Sprache |
+| Look | 外观 | 外觀 | Aussehen |
 | Start at login | 登录后自动启动 | 登入後自動啟動 | Bei der Anmeldung starten |
 | Apps | 应用 | App | Apps |
 

@@ -290,6 +290,15 @@ test('every kind of line that folds is one the views make', () => {
   for (const name of kinds) assert.match(written, new RegExp(`(class: |className = )['\`]([^'\`]* )?${name}[ '\`]`), name);
 });
 
+test('each of them is held as it stands by the style sheet while the panel turns', () => {
+  const sheet = readFileSync(new URL('../styles/fold-move.css', import.meta.url), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+  // What only says where a line stands is no line itself.
+  const kinds = [...LINES.matchAll(/\.([\w-]+)/g)].map(([, name]) => name).filter((name) => !['view', 'on', 'shut', 'grp', 'page'].includes(name));
+  const held = [...sheet.matchAll(/^\.shell\.turning #fold :is\(([^)]*)\)(::after)? \{$/gm)].map(([, list]) => list.split(', ').map((name) => name.slice(1)).sort());
+  // Two rules are for every kind of line: the line, and what is drawn after it. Others are for a few kinds only.
+  assert.deepEqual(held.filter((list) => list.includes('line')), [[...kinds].sort(), [...kinds].sort()]);
+});
+
 test('the styles hold open what the script moves, and hide each figure in both its places while it rides', () => {
   const sheet = (name) => readFileSync(new URL(`../styles/${name}`, import.meta.url), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s+/g, ' ');
   assert.ok(sheet('fold-move.css').includes('.shell.turning > .held { grid-template-rows: 1fr; }'));

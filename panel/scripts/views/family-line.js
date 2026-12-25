@@ -28,12 +28,12 @@ function place(id, sign, store) {
   return { node, update };
 }
 
-/** Make the line of `app` and those `within` it. `up` opens its list of sounds upward, and `sign` is what a check shows when it is on. */
-export function familyLine(app, up, sign, store) {
+/** Make the line of `app` and those `within` it. `sign` is what a check shows when it is on. */
+export function familyLine(app, sign, store) {
   const members = store.get().apps.filter((one) => (one.within ?? one.id) === app.id);
   const places = members.map((one) => place(one.id, sign, store));
   const badge = el('span', { class: 'app-mark' }, flatMark(app.id));
-  const tone = toneSelect({ ...app, name: app.family }, up, store);
+  const tone = toneSelect({ ...app, name: app.family }, store);
   const node = el('div', { class: 'line family' }, el('span', { class: 'app-id' }, badge, el('span', { text: app.family })), tone.node, el('div', { class: 'places' }, ...places.map((one) => one.node)));
   const update = (state, text) => {
     const shown = sharing(state, app.id).length > 0;

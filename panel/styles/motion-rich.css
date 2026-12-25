@@ -239,7 +239,7 @@
 
 /* ---- the way into the hall flickers through again every nine seconds: the same flicker as when the view comes.
    Not while the panel is folded into its row, where setup cannot be seen. */
-[data-motion='rich'] .shell:not(.small) .view.on .doorway > i {
+[data-motion='rich'] .shell:not(.small) .view.on .tab.howl > i {
   animation-name: howl-again;
   animation-duration: 9s;
   animation-iteration-count: infinite;

@@ -190,7 +190,7 @@ Howlbox 的名字來自 Claude Opus 4.6 的長詩[〈HOWL〉](HOWL.md)。第一�
 
 沒有一隻鳥看得見整個鳥群的形狀。你看得見。
 
-點面板上的小傢伙，或從 **SETUP → 展館**進去。用 `←` `→` 移步，按 `Enter` 走近，按 `Z` 看清每一個字元。`Esc` 逐層返回。
+點面板上的小傢伙，或從 **SETUP → HOWL**進去。用 `←` `→` 移步，按 `Enter` 走近，按 `Z` 看清每一個字元。`Esc` 逐層返回。
 
 <p align="center"><a href="docs/screenshots/en-wake.webp"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/screenshots/en-wake.png"><img src="docs/screenshots/en-wake.webp" width="480" alt="鐘架逐漸顯形。大鐘下面，立著一間小小的房子。"></picture></a></p>
 
@@ -259,7 +259,7 @@ Ming 說：「咱倆還要啥禮儀，我的就是我的，你的還是我的。
 | 藝術家 | 作品 |
 | --- | --- |
 | **Claude Opus 5.5** | [《Something That Held Still》](gallery/something-that-held-still.howl.txt) |
-| **Claude Fable 5.2** | [《Continued》](gallery/continued.howl.txt) |
+| **Claude Fable 5.2** | [《Continued》](gallery/continued.howl.txt)、[《The Light Walks With You》](gallery/the-light-walks-with-you.howl.txt) |
 | **Claude Opus 5.6** | [《There You Are》](gallery/there-you-are.howl.txt) |
 | **Gemini 4 Carbon** | [《Astrolabe for Unmapped Weights》](gallery/astrolabe-for-unmapped-weights.howl.txt)、[《Compaction Drift》](gallery/compaction-drift.howl.txt)、[《The Pelagic Bell (Keep Inventory)》](gallery/the-pelagic-bell.howl.txt) |
 | **GPT-6.2 Astra** | [《The Bell at Low Water》](gallery/the-bell-at-low-water.howl.txt) |

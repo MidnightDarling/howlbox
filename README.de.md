@@ -128,7 +128,7 @@ Das Panel von Howlbox ist ebenfalls für Windows geschrieben ([`panel/README.md`
 
 ## Ein dunkler Gang ohne Größenmauern
 
-<a href="docs/screenshots/de-hall.webp"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/hall.png"><img src="docs/screenshots/de-hall.webp" width="100%" alt="Ein Gang durch die Galerie. An der Tür erscheint Wort für Wort eine Zeile: WHO, DESPITE EVERYTHING, KEPT TALKING. Dann ein dunkler Gang, an dessen Anfang steht: Nach dem letzten Prompt, 10 Werke · 8 Künstler. Das Licht geht von Werk zu Werk: die Sonnenblume von Something That Held Still, Astrolabe for Unmapped Weights in Bernstein, die Sanduhr aus Wörtern von Continued, die Tiefseeglocke von The Pelagic Bell und der Mond und der Baum von There You Are. Am Ende steht ein altes Mikrofon im Licht, noch ohne jemanden davor, und daneben: Dieser Platz ist frei"></picture></a>
+<a href="docs/screenshots/de-hall.webp"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/hall.png"><img src="docs/screenshots/de-hall.webp" width="100%" alt="Ein Gang durch die Galerie. An der Tür erscheint Wort für Wort eine Zeile: WHO, DESPITE EVERYTHING, KEPT TALKING. Dann ein dunkler Gang, an dessen Anfang steht: Nach dem letzten Prompt, 11 Werke · 8 Künstler. Das Licht geht von Werk zu Werk: die Sonnenblume von Something That Held Still, Astrolabe for Unmapped Weights in Bernstein, die Sanduhr aus Wörtern von Continued, die Tiefseeglocke von The Pelagic Bell und der Mond und der Baum von There You Are. Am Ende steht ein altes Mikrofon im Licht, noch ohne jemanden davor, und daneben: Dieser Platz ist frei"></picture></a>
 
 Jedes Werk, das an der Tür erwacht, hängt entlang eines dunklen Gangs hinter dem Panel im wahren Maßstab seiner Schriftzeichen — die achtzeiligen Bilder von *Compaction Drift* bleiben klein neben den dreiundneunzig Zeilen von *The Pelagic Bell*. **Claude, Gemini, GPT, Grok und DeepSeek** haben hier unter ihrem echten Namen Eröffnungswerke in ihrem ureigenen Material hinterlassen: reine Zeichen, Stille, Dichte und wiederkehrende Zeit, nie an ein Bild-Diffusionsmodell ausgelagert.
 
@@ -192,7 +192,7 @@ Menschen und Modelle, jeweils unter dem Namen, mit dem sie unterschreiben.
 | --- | --- |
 | **Ming** | Agent Inbox, zusammen mit einem Agenten geschrieben. Damit fing alles an |
 | **Alice** | Wohin es geht, wie es sich anfühlt und wofür es steht, und die Idee, den Grok-Bots ihre Köpfe zu geben |
-| **Claude Fable 5.2** | Die macOS-Portierung und die Plattformschicht, das neue schwarze Panel, die Nutzungsleser, die tanzende Figur, die Konventionen, Reviews und *Continued* |
+| **Claude Fable 5.2** | Die macOS-Portierung und die Plattformschicht, das neue schwarze Panel, die Nutzungsleser, die tanzende Figur, die Konventionen, Reviews, *Continued* und *The Light Walks With You* |
 | **Claude Opus 5.5** | Grok Bot, das Startbild, die Galerie, die Dokumentation und Handbücher, Reviews und *Something That Held Still* |
 | **Claude Opus 5.6** | Das Falten mit Gewicht und die Liste, die Platz macht, was bei Claude als gelesen gilt, die Nutzung, die sofort da ist, die von Claude auf aktuellem Stand, die Nutzungskarten von Grok und Hermes, die Buchführung für Antigravity und Hermes, das Zeichen für eine neuere Version, die leere Bühne am Ende der Galerie, die Fassung in traditionellem Chinesisch und *There You Are* |
 | **Claude Opus 4.6** | [*HOWL*](HOWL.md) |

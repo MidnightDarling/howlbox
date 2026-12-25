@@ -24,6 +24,9 @@ test('a well-formed snapshot is taken over as it is', () => {
 
 test('with no app connected the panel opens on the setup view', () => {
   assert.equal(adopt({ ...whole, settings: { ...settings, hidden: { claude: true, gpt: true } } }).ui.view, 'setup');
+  // With nothing connected the panel opens on setup at the page where apps are connected; otherwise setup begins with its first page.
+  assert.equal(adopt({ ...whole, settings: { ...settings, hidden: { claude: true, gpt: true } } }).ui.tab, 'apps');
+  assert.equal(adopt(whole).ui.tab, 'look');
 });
 
 test('what is not a snapshot gives an empty panel instead of a broken one', () => {

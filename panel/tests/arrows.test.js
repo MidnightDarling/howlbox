@@ -199,7 +199,7 @@ function sounds(t, overrides) {
   t.mock.timers.reset();
   t.mock.timers.enable({ apis: ['setTimeout'] });
   const store = createStore(state(overrides));
-  const control = toneSelect({ id: 'gpt', name: 'GPT' }, false, store);
+  const control = toneSelect({ id: 'gpt', name: 'GPT' }, store);
   document.body.append(control.node);
   const draw = (next) => control.update(next, text, true);
   store.subscribe(draw);

@@ -136,7 +136,7 @@ class Node {
 
   /** A press, as the page would have it: a control that is disabled does not answer. */
   click() {
-    if (!this.disabled) for (const listener of this.listeners.get('click') ?? []) listener({ target: this });
+    if (!this.disabled) for (const listener of this.listeners.get('click') ?? []) listener({ target: this, stopPropagation() {}, preventDefault() {} });
   }
 
   contains(node) {
@@ -172,6 +172,9 @@ class Node {
   }
 
   matches(selector) { return isNamed(this, selector); }
+
+  /** The nearest of this element and those it stands in that a selector names. */
+  closest(selector) { return isNamed(this, selector) ? this : (this.parent?.closest?.(selector) ?? null); }
 
   /** Every element under this one that a selector names. */
   querySelectorAll(selector) {

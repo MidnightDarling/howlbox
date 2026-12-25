@@ -1,4 +1,4 @@
-/* Choosing an app's sound: its shape and its name, and a drawer that opens under (or over) them, where the chosen row is lit. */
+/* Choosing an app's sound: its shape and its name, and a drawer that opens under them, where the chosen row is lit. --shift is how far the drawer is moved up so that none of it is cut off. */
 .sel {
   position: relative;
   display: inline-flex;
@@ -104,13 +104,14 @@
   background: linear-gradient(180deg, #1d1d1f, #121214);
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .07), inset 0 1px 0 rgba(255, 255, 255, .2), 0 30px 60px -18px rgba(0, 0, 0, .95), 0 10px 22px -10px rgba(0, 0, 0, .7);
   opacity: 0;
-  transform: translateY(-10px) scale(.96);
+  transform: translateY(calc(var(--shift, 0px) - 10px)) scale(.96);
   transform-origin: 100% 0;
   filter: blur(8px);
   pointer-events: none;
   transition: opacity .18s ease, transform .22s ease, filter .22s ease;
 }
 
+/* Where it rests until it is first opened. */
 .drawer.up {
   top: auto;
   bottom: calc(100% + 9px);
@@ -120,7 +121,7 @@
 
 .drawer.open {
   opacity: 1;
-  transform: translateY(0) scale(1);
+  transform: translateY(var(--shift, 0px)) scale(1);
   filter: blur(0);
   pointer-events: auto;
   transition: opacity .28s ease, transform .46s var(--out), filter .4s ease;

@@ -10,7 +10,7 @@ import { FRAME, bellows, midway, sprung, swinging } from './physics.js';
 /** The row's height, in px (fold.css). */
 const ROW = 44;
 /** What folds as one line, in each of the views, and what of it lies on the panel's bare ground. */
-export const LINES = '.view.on :is(.grp:not(.shut) :is(.rule, .hd, .item), .uitem, .sect-head, .line, .sfoot)';
+export const LINES = '.view.on :is(.grp:not(.shut) :is(.rule, .hd, .item), .uitem, .tabs, .page:not([hidden]) :is(.line, .door, .sect-foot), .sfoot)';
 const BARE = '.hd, .item';
 /** How the panel's width, and the header and the app bar, are held. */
 const WIDE = { fold: { pull: 150, drag: 22.5 }, open: { pull: 190, drag: 25 } };

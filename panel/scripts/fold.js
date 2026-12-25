@@ -6,7 +6,7 @@ import { begin, carryOut, rest } from './fold-move.js';
 import { shownApps } from './model/inbox.js';
 
 /** What a press on the panel changes in what it shows. */
-const SHOWN = ['view', 'app', 'keys', 'openReply', 'openUsage', 'openTone'];
+const SHOWN = ['view', 'tab', 'app', 'keys', 'openReply', 'openUsage', 'openTone'];
 
 /** The last time each panel was folded or opened. */
 const latest = new WeakMap();
