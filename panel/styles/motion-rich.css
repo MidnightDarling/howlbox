@@ -237,8 +237,9 @@
   30% { transform: rotate(2deg); }
 }
 
-/* ---- the way into the hall flickers through again every nine seconds: the same flicker as when the view comes */
-[data-motion='rich'] .view.on .doorway > i {
+/* ---- the way into the hall flickers through again every nine seconds: the same flicker as when the view comes.
+   Not while the panel is folded into its row, where setup cannot be seen. */
+[data-motion='rich'] .shell:not(.small) .view.on .doorway > i {
   animation-name: howl-again;
   animation-duration: 9s;
   animation-iteration-count: infinite;
