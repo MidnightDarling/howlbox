@@ -12,6 +12,8 @@ const CHECK = '<svg width="13" height="13" viewBox="0 0 14 14"><path d="M3 7.4l2
 const LINGER = 620;
 /** The room, in px, between a trigger and its list, as in tone-select.css, and between the list and the foot of what scrolls. */
 const [GAP, EDGE] = [9, 8];
+/** How high a row of the list is, in px, and the room above the first and below the last, as in tone-select.css. */
+const [ROW, PAD] = [36, 6];
 /** How far, in px, the pointer may be from where it pressed and still be on that spot. */
 const NEAR = 4;
 
@@ -23,6 +25,15 @@ const NEAR = 4;
 export function lifted(port, trigger, tall) {
   const under = trigger.bottom + GAP;
   return Math.min(0, Math.max(port.bottom - EDGE - tall, port.top) - under);
+}
+
+/**
+ * How tall, in px, a list of so many `rows` is in the `port` that scrolls: all of them where they fit. Where they do not, it
+ * ends in the middle of a row, so that it is seen to go on, and scrolls by itself: the page behind it stays where it is.
+ */
+export function tallest(port, rows) {
+  const [all, free] = [rows * ROW + 2 * PAD, port.bottom - port.top - 2 * EDGE];
+  return all <= free ? all : PAD + (Math.max(1, Math.floor((free - PAD) / ROW - .5)) + .5) * ROW;
 }
 const WAYS = { back: ['ArrowUp'], on: ['ArrowDown'] };
 
@@ -103,6 +114,12 @@ export function toneSelect(app, store) {
   // The row of a sound, or the first where it is not offered.
   const chosenRow = (tone) => Math.max(0, tones.indexOf(tone));
   list.append(...options.map((entry) => entry.node));
+  // An edge fades only while more of the list lies beyond it.
+  const edges = () => {
+    roll.classList.toggle('past', roll.scrollTop > 1);
+    roll.classList.toggle('more', roll.scrollHeight - roll.scrollTop - roll.clientHeight > 1);
+  };
+  const roll = el('div', { class: 'oroll', on: { scroll: edges } }, list);
   // Until it has been opened it rests over its trigger: what leaves a scrolling page at its top adds nothing to scroll to.
   const drawer = el('div', { class: 'drawer up', role: 'listbox', on: {
     click: (event) => event.stopPropagation(),
@@ -119,13 +136,18 @@ export function toneSelect(app, store) {
       event.preventDefault();
       options[next].node.focus();
     },
-  } }, list);
+  } }, roll);
   // The room under a trigger differs from line to line and with how far the page is scrolled, so it looks each time it opens.
   let lies = null;
-  const settle = () => {
-    const port = trigger.closest('.scroll');
+  const settle = (row) => {
+    const port = trigger.closest('.scroll')?.getBoundingClientRect();
     if (!port) return;
-    const shift = `${lifted(port.getBoundingClientRect(), trigger.getBoundingClientRect(), drawer.offsetHeight)}px`;
+    const tall = tallest(port, options.length);
+    roll.style.maxHeight = `${tall}px`;
+    // The chosen sound is in sight, and the one after it.
+    roll.scrollTop = Math.max(0, Math.min(row + 2, options.length) * ROW + PAD - tall);
+    edges();
+    const shift = `${lifted(port, trigger.getBoundingClientRect(), drawer.offsetHeight)}px`;
     // One that is opened again while it shuts turns round where it is.
     if (shift === lies) return;
     lies = shift;
@@ -152,13 +174,13 @@ export function toneSelect(app, store) {
     trigger.classList.toggle('muted', !enabled);
     flag(trigger, 'aria-expanded', open);
     mark(trigger, 'aria-label', label);
-    if (open && !drawer.classList.contains('open')) settle();
+    const row = chosenRow(tone);
+    if (open && !drawer.classList.contains('open')) settle(row);
     drawer.classList.toggle('open', open);
     // Focus must not be left on a row of a list that has shut.
     if (!open && drawer.contains(document.activeElement)) trigger.focus();
     drawer.inert = !open;
     mark(drawer, 'aria-label', label);
-    const row = chosenRow(tone);
     list.style.setProperty('--at', row);
     options.forEach((entry, at) => {
       entry.node.classList.toggle('on', entry.tone === tone);

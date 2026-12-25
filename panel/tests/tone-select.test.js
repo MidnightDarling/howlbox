@@ -6,7 +6,7 @@ import { test } from 'node:test';
 
 import { createStore } from '../scripts/store.js';
 import { stringsFor } from '../scripts/strings.js';
-import { lifted, toneSelect } from '../scripts/views/tone-select.js';
+import { lifted, tallest, toneSelect } from '../scripts/views/tone-select.js';
 import { state } from './helpers.js';
 import { page } from './standin.js';
 
@@ -35,6 +35,23 @@ test('in a room shorter than the list its top stays inside, so that the rest can
   const small = { top: 92, bottom: 292 };
   for (let row = 0; row < 3; row += 1) assert.equal(lies(small, trigger(row), TALL).top >= small.top, true, `row ${row + 1}`);
   assert.equal(lies(small, { top: 100, bottom: 134 }, TALL).top, small.top);
+});
+
+test('a list that fits is as tall as its rows, and one that does not ends in the middle of a row, so that it is seen to go on', () => {
+  assert.equal(tallest(PORT, 8), 8 * 36 + 12);
+  assert.equal(tallest(PORT, 11), 11 * 36 + 12);
+  for (const height of [200, 300, 435, 438, 600]) {
+    const port = { top: 92, bottom: 92 + height };
+    for (const rows of [12, 14, 30]) {
+      const tall = tallest(port, rows);
+      if (tall === rows * 36 + 12) continue;
+      assert.equal((tall - 6) % 36, 18, `${rows} rows in ${height}px`);
+      for (const at of [trigger(0), { top: 300, bottom: 334 }]) {
+        const { top, bottom } = lies(port, { top: Math.min(at.top, port.bottom - 34), bottom: Math.min(at.bottom, port.bottom) }, tall);
+        assert.equal(top >= port.top && bottom <= port.bottom, true, `${rows} rows in ${height}px lie inside the page, which need not scroll`);
+      }
+    }
+  }
 });
 
 test('it is never moved down, also under a trigger that has half left the top of the page', () => {
@@ -79,6 +96,25 @@ test('the list finds its place each time it opens, from where its trigger is the
   assert.deepEqual(opened(5), { open: true, up: false, shift: '-232px' });
   assert.deepEqual(opened(0), { open: true, up: false, shift: '0px' });
   assert.equal(drawer.classList.contains('open'), false);
+});
+
+test('a list that opens is no taller than the page, shows the chosen sound, and fades where it goes on', (t) => {
+  const { button, drawer, store, app } = chooser(t);
+  const roll = drawer.querySelector('.oroll');
+  const rows = drawer.querySelectorAll('.opt');
+  Object.assign(roll, { clientHeight: 420, scrollHeight: rows.length * 36 + 12, scrollTop: 0 });
+  button.box = { top: TOPS[0], height: 34 };
+  const edges = () => ['past', 'more'].map((name) => roll.classList.contains(name));
+  button.click();
+  assert.equal(roll.style.maxHeight, `${tallest(PORT, rows.length)}px`);
+  assert.deepEqual([roll.scrollTop, edges()], [0, [false, true]], 'the third sound is seen from the top');
+  button.click();
+  store.set((now) => ({ ...now, settings: { ...now.settings, tones: { [app.id]: 'off' } } }));
+  button.click();
+  assert.equal(roll.scrollTop >= rows.length * 36 + 6 - 420, true, 'the last one is all in sight');
+  roll.scrollTop = roll.scrollHeight - roll.clientHeight;
+  roll.listeners.get('scroll').forEach((heard) => heard({}));
+  assert.deepEqual(edges(), [true, false]);
 });
 
 test('a list that is opened again where it lay turns round as it is: only one that lies elsewhere is put there at once', (t) => {
@@ -133,5 +169,8 @@ test('a second press on the spot that opened the list shuts it, though a sound l
 test('the style sheet puts the list where the script reckons it: 9px under its trigger, and moved by --shift when it is open', () => {
   const css = readFileSync(new URL('../styles/tone-select.css', import.meta.url), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s+/g, ' ');
   assert.match(css, /\.drawer \{ position: absolute; right: -14px; top: calc\(100% \+ 9px\);/);
+  // And as tall as the script reckons it: rows of 36px, with 6px above the first and below the last.
+  assert.match(css, /\.opt \{[^}]* height: 36px;/);
+  assert.match(css, /\.oroll \{ box-sizing: border-box; padding: 6px;[^}]* overflow-y: auto; overscroll-behavior: contain;/);
   assert.match(css, /\.drawer\.open \{ opacity: 1; transform: translateY\(var\(--shift, 0px\)\) scale\(1\);/);
 });
