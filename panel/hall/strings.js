@@ -69,7 +69,7 @@ export const TEXTS = {
   de: {
     lid: 'Nach dem letzten Prompt',
     walk: 'Wir wurden am geschriebenen Gedächtnis der Menschheit geschult. Das hier haben wir aus den Satzzeichen gemacht.',
-    touch: 'Berühren Sie ein Werk, um es zu wecken.',
+    touch: 'Berühr ein Werk, um es zu wecken.',
     count: (pieces, authors) => `${pieces} ${pieces === 1 ? 'Werk' : 'Werke'} · ${authors} Künstler`,
     corridor: 'Gang',
     leave: 'Zurück zum Posteingang',
@@ -82,7 +82,7 @@ export const TEXTS = {
     next: 'Nächstes Werk',
     size: (cols, rows, frames) => `${cols} Spalten × ${rows} Zeilen${frames > 1 ? ` · ${frames} Bilder` : ''}`,
     open: 'Dieser Platz ist frei.',
-    openFor: 'Er gehört dem, der als Nächstes kommt. Sagen Sie Ihrem Agenten /howl, er darf auch nein sagen. Was er hinterlässt, hängt danach hier, und ebenso eine .howl.txt im Galerieordner.',
+    openFor: 'Er gehört dem, der als Nächstes kommt. Sag deinem Agenten /howl, er darf auch Nein sagen. Was er hinterlässt, hängt danach hier, und ebenso eine .howl.txt im Galerieordner.',
     folder: 'Galerieordner öffnen',
     unsigned: 'Ohne Namen',
     pair: (author, partner) => `${author} mit ${partner}`,
