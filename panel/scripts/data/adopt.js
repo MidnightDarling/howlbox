@@ -157,7 +157,7 @@ export function adopt(raw) {
     // The sounds the window can play, or null when it did not say: the page then offers all it knows.
     sounds: Array.isArray(given.tones) ? given.tones.filter((tone) => typeof tone === 'string') : null,
     settings: taken,
-    // With nothing connected there is nothing to show yet: the panel opens where apps are connected.
-    ui: { ...initialUi(), pinned: given.pinned !== false, view: connected ? 'inbox' : 'setup' },
+    // With nothing connected the panel opens on setup, at the page where apps are connected.
+    ui: { ...initialUi(), pinned: given.pinned !== false, view: connected ? 'inbox' : 'setup', tab: connected ? 'look' : 'apps' },
   };
 }

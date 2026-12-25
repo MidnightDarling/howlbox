@@ -9,6 +9,20 @@ const CHEVRON = '<svg aria-hidden="true" class="chev" width="12" height="12" vie
 const CHECK = '<svg width="13" height="13" viewBox="0 0 14 14"><path d="M3 7.4l2.7 2.7L11 4.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 /** How long, in ms, the drawer stays open after a choice, so the card can be seen landing. */
 const LINGER = 620;
+/** The room, in px, between a trigger and its list, as in tone-select.css, and between the list and the foot of what scrolls. */
+const [GAP, EDGE] = [9, 8];
+/** How far, in px, the pointer may be from where it pressed and still be on that spot. */
+const NEAR = 4;
+
+/**
+ * How far, in px, a list `tall` px high is moved from under its trigger so that none of it is cut off, from the
+ * boxes of the trigger and of the `port` that scrolls. It is moved up and never down, and its top stays in the port:
+ * what leaves a scrolling page at its foot can be scrolled to, and what leaves it at its top cannot.
+ */
+export function lifted(port, trigger, tall) {
+  const under = trigger.bottom + GAP;
+  return Math.min(0, Math.max(port.bottom - EDGE - tall, port.top) - under);
+}
 
 function signal(tone) {
   const node = el('span', { class: 'sig', 'aria-hidden': 'true' });
@@ -25,7 +39,7 @@ function signal(tone) {
 function option(tone, at, list, pick) {
   const name = el('span');
   const node = el('button', { type: 'button', class: 'opt', role: 'option', on: {
-    click: () => pick(tone),
+    click: (event) => pick(tone, event),
     mouseenter: () => {
       list.style.setProperty('--over', at);
       list.classList.toggle('hovering', !node.classList.contains('on'));
@@ -35,35 +49,57 @@ function option(tone, at, list, pick) {
   return { node, name, tone };
 }
 
-/**
- * Make the sound chooser for one app. `up` opens the drawer over the trigger instead of
- * under it. Returns the node and the function that redraws it for a state.
- */
-export function toneSelect(app, up, store) {
+/** Make the sound chooser for one app. Returns the node and the function that redraws it for a state. */
+export function toneSelect(app, store) {
   const shape = signal('off');
   const name = el('span', { class: 'trig-name' });
   const shut = () => store.set((state) => (state.ui.openTone === app.id ? withUi(state, { openTone: null }) : state));
   let lingering = 0;
+  // Where the pointer pressed the trigger, for as long as it has not left that spot. The list can come to lie over
+  // its trigger, and a second press on the spot, as the second half of a double click is, is still meant for the trigger.
+  let pressed = null;
+  const onSpot = (event) => pressed !== null && Math.abs(event.clientX - pressed.x) + Math.abs(event.clientY - pressed.y) <= NEAR;
   const trigger = el('button', { type: 'button', class: 'trig', 'aria-haspopup': 'listbox', on: { click: (event) => {
     event.stopPropagation();
     clearTimeout(lingering);
+    // A press from the keyboard has no count of presses, and no spot.
+    pressed = event.detail > 0 ? { x: event.clientX, y: event.clientY } : null;
     store.set((state) => withUi(state, { openTone: state.ui.openTone === app.id ? null : app.id }));
   } } }, shape.node, name, picture(CHEVRON));
   const tick = el('span', { class: 'tick' }, picture(CHECK));
   const list = el('div', { class: 'olist' }, el('span', { class: 'ohov', 'aria-hidden': 'true' }), el('span', { class: 'ocard', 'aria-hidden': 'true' }, tick));
-  const pick = (tone) => {
-    store.set((state) => withSettings(state, { tones: { ...state.settings.tones, [app.id]: tone } }));
+  const pick = (tone, event) => {
     clearTimeout(lingering);
+    if (event.detail > 0 && onSpot(event)) return shut();
+    store.set((state) => withSettings(state, { tones: { ...state.settings.tones, [app.id]: tone } }));
     lingering = setTimeout(shut, LINGER);
   };
   // Which sounds exist does not change while the panel runs.
   const tones = offered(store.get());
   const options = tones.map((tone, at) => option(tone, at, list, pick));
   list.append(...options.map((entry) => entry.node));
-  const drawer = el('div', { class: up ? 'drawer up' : 'drawer', role: 'listbox', on: {
+  // Until it has been opened it rests over its trigger: what leaves a scrolling page at its top adds nothing to scroll to.
+  const drawer = el('div', { class: 'drawer up', role: 'listbox', on: {
     click: (event) => event.stopPropagation(),
     mouseleave: () => list.classList.remove('hovering'),
+    pointermove: (event) => { if (!onSpot(event)) pressed = null; },
   } }, list);
+  // The room under a trigger differs from line to line and with how far the page is scrolled, so it looks each time it opens.
+  let lies = null;
+  const settle = () => {
+    const port = trigger.closest('.scroll');
+    if (!port) return;
+    const shift = `${lifted(port.getBoundingClientRect(), trigger.getBoundingClientRect(), drawer.offsetHeight)}px`;
+    // One that is opened again while it shuts turns round where it is.
+    if (shift === lies) return;
+    lies = shift;
+    // It opens from where it will lie, not on its way there from where it lay.
+    drawer.style.transition = 'none';
+    drawer.classList.remove('up');
+    drawer.style.setProperty('--shift', shift);
+    void drawer.offsetHeight;
+    drawer.style.transition = '';
+  };
   let shown = null;
   const update = (state, text, enabled) => {
     const tone = toneOf(state, app.id);
@@ -80,6 +116,7 @@ export function toneSelect(app, up, store) {
     trigger.classList.toggle('muted', !enabled);
     flag(trigger, 'aria-expanded', open);
     mark(trigger, 'aria-label', label);
+    if (open && !drawer.classList.contains('open')) settle();
     drawer.classList.toggle('open', open);
     // Focus must not be left on a row of a list that has shut.
     if (!open && drawer.contains(document.activeElement)) trigger.focus();

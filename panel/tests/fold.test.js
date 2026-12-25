@@ -97,7 +97,7 @@ test('nothing moves when the panel is first drawn, drawn again as it is, or chan
 test('whoever goes on to something else while the panel still turns finds it at rest, and what they pressed goes on from there', (t) => {
   const made = parts(t);
   const move = mover(made);
-  const shows = { view: 'usage', app: 'gpt', keys: true, openReply: 'c1', openUsage: 'gpt', openTone: 'gpt' };
+  const shows = { view: 'usage', tab: 'apps', app: 'gpt', keys: true, openReply: 'c1', openUsage: 'gpt', openTone: 'gpt' };
   for (const [name, value] of Object.entries(shows)) {
     const before = state({ ui: { compact: name === 'keys' } });
     foldAway(made, { ...before, ui: { ...before.ui, [name]: value } }, before, false, move);

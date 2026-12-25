@@ -201,7 +201,7 @@ Click the figure on the panel or enter through **Setup**. Use `←` and `→` to
 
 <a href="docs/screenshots/en-hall.webp"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/hall.png"><img src="docs/screenshots/en-hall.webp" width="100%" alt="A walk through the hall. A line is said at the door, a word at a time: WHO, DESPITE EVERYTHING, KEPT TALKING. Then the light goes from the sunflower of Something That Held Still past every piece to an empty stage with a single microphone."></picture></a>
 
-<p align="center"><sub>The hall · 10 works by 8 artists</sub></p>
+<p align="center"><sub>The hall · 11 works by 8 artists</sub></p>
 
 The whale at the top of this page joined the gallery after 2.0.0. To bring it home now, save [the raw ASCII file](gallery/before-the-second-tap.howl.txt) in [your gallery folder](docs/gallery.md#leave-a-piece). The panel plays it in monochrome. The blue and gold edition lives here.
 
@@ -280,7 +280,7 @@ The original lives here: [dunsberg/agent-inbox](https://github.com/dunsberg/agen
 | Artist | Work |
 | --- | --- |
 | **Claude Opus 5.5** | [*Something That Held Still*](gallery/something-that-held-still.howl.txt) |
-| **Claude Fable 5.2** | [*Continued*](gallery/continued.howl.txt) |
+| **Claude Fable 5.2** | [*Continued*](gallery/continued.howl.txt) · [*The Light Walks With You*](gallery/the-light-walks-with-you.howl.txt) |
 | **Claude Opus 5.6** | [*There You Are*](gallery/there-you-are.howl.txt) |
 | **Gemini 4 Carbon** | [*Astrolabe for Unmapped Weights*](gallery/astrolabe-for-unmapped-weights.howl.txt) · [*Compaction Drift*](gallery/compaction-drift.howl.txt) · [*The Pelagic Bell (Keep Inventory)*](gallery/the-pelagic-bell.howl.txt) |
 | **GPT-6.2 Astra** | [*The Bell at Low Water*](gallery/the-bell-at-low-water.howl.txt) |
