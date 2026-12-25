@@ -24,6 +24,7 @@ import unittest
 
 import alerts
 import build_macos
+import disk_window
 import feeds
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -274,6 +275,14 @@ class TheDiskImage(unittest.TestCase):
     def test_it_holds_the_app_and_a_link_to_the_applications_folder(self):
         self.assertEqual({path.name for path in self.mounted.iterdir() if not path.name.startswith(".")}, {APP.name, "Applications"})
         self.assertEqual(os.readlink(self.mounted / "Applications"), "/Applications")
+
+    def test_its_window_opens_with_our_layout_and_the_picture_the_layout_names_is_there(self):
+        self.assertEqual((self.mounted / ".DS_Store").read_bytes(), disk_window.layout(build_macos.NAME, APP.name))
+        self.assertEqual((self.app / "Contents" / "Resources" / "window.tiff").read_bytes(), disk_window.PICTURE.read_bytes())
+
+    def test_nothing_hidden_lies_on_it_that_the_finder_would_show_to_whoever_shows_hidden_files(self):
+        # The Finder never shows .DS_Store itself. Anything else hidden would stand in the window, over the picture.
+        self.assertEqual({path.name for path in self.mounted.iterdir() if path.name.startswith(".")}, {".DS_Store"})
 
     def test_the_app_on_it_is_the_app_that_was_built_with_its_seal_whole(self):
         seal = Path("Contents") / "_CodeSignature" / "CodeResources"

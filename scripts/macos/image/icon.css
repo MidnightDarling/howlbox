@@ -1,0 +1,27 @@
+/* The Dock picture on a dark tile in the shape macOS gives its icons: 824 of 1024 points, with round corners. A picture
+   of any other shape is made small by macOS 26 and set on a grey tile of its own. */
+html,
+body {
+  margin: 0;
+  background: transparent;
+}
+
+.tile {
+  position: absolute;
+  left: 100px;
+  top: 100px;
+  width: 824px;
+  height: 824px;
+  border-radius: 186px;
+  corner-shape: superellipse(1.35);
+  overflow: hidden;
+  background: radial-gradient(90% 70% at 38% 20%, #3a3a3f 0, #1d1d20 46%, #0c0c0e 100%);
+  box-shadow: inset 0 3px 1px rgb(255 255 255 / .3), inset 0 0 0 2.5px rgb(255 255 255 / .1);
+}
+
+.tile img {
+  position: absolute;
+  left: -44px;
+  top: -46px;
+  width: 914px;
+}
