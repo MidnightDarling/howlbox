@@ -9,7 +9,7 @@ when moving, resizing or showing it.
 
 On Windows, see-through windows are therefore handed to `pywebview` with `transparent=False` and given
 per-pixel DWM composition and non-activating Win32 placement through a `BrowserForm` subclass. Other
-systems go straight to `pywebview` unchanged; on macOS their keys are then seen to (`panel_keys.py`).
+systems go straight to `pywebview` unchanged; on macOS Tab is then let reach every control (`panel_keys.py`).
 """
 import ctypes
 import sys
@@ -66,18 +66,15 @@ def _wants_see_through(window):
     return False
 
 
-def create_window(*args, platform=sys.platform, listens=False, **options):
-    """Create a `pywebview` window, avoiding its Windows `transparent=True` activation path.
-
-    On macOS one that `listens`, made with `focus=False`, takes the keyboard once it was pressed.
-    """
+def create_window(*args, platform=sys.platform, **options):
+    """Create a `pywebview` window, avoiding its Windows `transparent=True` activation path."""
     global _PENDING
     import webview
 
     if platform != "win32" or not options.get("transparent"):
         window = webview.create_window(*args, **options)
         if platform == "darwin":
-            panel_keys.watch(window, listens)
+            panel_keys.watch(window)
         return window
     adjusted = {**options, "transparent": False, "background_color": "#000000"}
     with _LOCK:
