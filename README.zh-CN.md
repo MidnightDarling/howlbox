@@ -48,7 +48,7 @@ Claude 拨弦，GPT 敲木鱼。<br>
 
 <p align="center">
   <a href="docs/screenshots/zh-CN-panel-inbox.webp"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/screenshots/zh-CN-panel-inbox.png"><img src="docs/screenshots/zh-CN-panel-inbox.webp" width="48%" alt="收件箱按应用和对话排列回信。新回复出现时，对应的应用移到最上方，未读数随之增加。"></picture></a>
-  <a href="docs/screenshots/zh-CN-panel-usage.webp"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/screenshots/zh-CN-panel-usage.png"><img src="docs/screenshots/zh-CN-panel-usage.webp" width="48%" alt="用量页依次展示五个应用的额度、重置时间和本机用量。GPT 的周额度预计将在 13 小时后用完。"></picture></a>
+  <a href="docs/screenshots/zh-CN-panel-usage.webp"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/screenshots/zh-CN-panel-usage.png"><img src="docs/screenshots/zh-CN-panel-usage.webp" width="48%" alt="用量页依次展示六个应用的额度、重置时间和本机用量。GPT 的周额度预计将在 13 小时后用完。"></picture></a>
 </p>
 
 <p align="center"><sub>左为收件箱，右为订阅用量。这里的动效设为「丰富」，默认是「省电」。</sub></p>
