@@ -165,12 +165,21 @@ class BridgeTest(unittest.TestCase):
     def test_only_these_requests_can_be_made_from_the_page(self):
         public = sorted(name for name in dir(app.Bridge) if not name.startswith("_"))
         self.assertEqual(public, ["allow", "download", "fit", "hall", "look", "open", "pin", "put_away", "quit", "read", "reading", "refresh", "save", "skip",
-                                  "snapshot", "steps"])
+                                  "snapshot", "steps", "take_back"])
 
     def test_without_real_records_the_page_is_told_to_use_made_up_data(self):
         bridge = app.Bridge()
         self.assertEqual((bridge.snapshot(), bridge.read("c:x"), bridge.reading("c:x"), bridge.open("c:x"), bridge.refresh("ag"), bridge.save({})),
                          (None, None, None, None, None, None))
+        self.assertEqual((bridge.allow("ag"), bridge.take_back("ag")), (None, None))
+
+    def test_the_switch_for_asking_a_vendor_is_passed_on_both_ways(self):
+        live = Mock()
+        live.allow.return_value = live.take_back.return_value = True
+        bridge = app.Bridge(live)
+        self.assertEqual((bridge.allow("ag"), bridge.take_back("ag")), (True, True))
+        live.allow.assert_called_once_with("ag")
+        live.take_back.assert_called_once_with("ag")
 
     def test_a_pin_that_cannot_be_kept_leaves_the_window_as_it_was(self):
         kept = Mock()

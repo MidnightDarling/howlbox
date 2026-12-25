@@ -196,7 +196,7 @@ test('the card without an allowance has a skyline for a ruler, and the switch on
   const line = () => { const node = root.querySelector('.uask-live'); return [node.hidden, node.children[0].textContent, node.children[1].hidden]; };
   assert.deepEqual(line(), [false, '通过 agy 联网查询用量', false]);
   update(local({ ...entry, askable: false, onRequest: true }, zh, 'zh-CN'));
-  assert.deepEqual(line(), [false, zh.noLimit, true], 'allowed: the line says so until the answer comes');
+  assert.deepEqual([line(), root.querySelector('.uask-live .usw').getAttribute('aria-checked')], [[false, zh.noLimit, false], 'true'], 'allowed: the line says so until the answer comes, and its switch stays, on');
   update(local({ ...entry, askable: false }, zh, 'zh-CN'));
   assert.equal(line()[0], true, 'nobody to ask');
 });
