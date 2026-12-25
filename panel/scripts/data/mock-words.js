@@ -1,5 +1,5 @@
 // The words of the made-up data, once for each language the panel speaks. `mock.js` holds what
-// the three have in common: who spoke, when, and whether it was read.
+// they have in common: who spoke, when, and whether it was read.
 //
 // replies: by reply id, [title, first words, the whole reply]
 // arrivals: in the order they arrive, [title, first words]; a bot's reply is titled with its name
@@ -40,6 +40,43 @@ const zh = {
   bots: { reader: '读书搭子', planner: '行程管家' },
   folders: { garden: '生活', trips: '生活' },
   routes: { scout: 'Codex · 订阅', muse: 'OpenRouter · API' },
+};
+
+const tw = {
+  replies: {
+    c1: ['平台層重構', '兩個分支已經接到最新的提交上，63 個測試通過。',
+      '兩個分支已經接到最新的提交上，63 個測試通過。Windows 上還沒有跑過，等對方確認。'],
+    c1b: ['平台層重構', '系統匣圖示換成了選單列圖示，深色和淺色下都看得清楚。'],
+    c1c: ['平台層重構', '先把和視窗無關的部分拆出來了，一共七個模組。'],
+    c2: ['引導介面設計稿', '標誌改成由字元組成，點亮時逐行印成實心。',
+      '標誌改成由字元組成，點亮時逐行印成實心。連接時字元會向外盪開一圈，App 的名字在按鈕上一格一格解碼出來。'],
+    c3: ['額度調查', 'Claude 的額度在本機就能讀到，另外兩家還在確認。'],
+    d1: ['garden-diary', '番茄可以搬到戶外了，今晚不會變冷。'],
+    d2: ['Atlas', ''],
+    d3: ['weekend-trips', '兩條路線都查好了，第二條少走一段回頭路。'],
+    d4: ['reading-notes', '這一章的重點整理成五點了。'],
+    g1: ['審查合併請求', '沒有發現會卡住的問題，有兩個建議。',
+      '沒有發現會卡住的問題，有兩個建議：一個測試在 Windows 上會因為路徑分隔符號失敗，一處註解和程式碼對不上。'],
+    g2: ['建置腳本', '打包步驟整理成一個指令了。'],
+    a1: ['資料表結構檢查', '六張表都對得上，沒有缺欄位。'],
+    a2: ['介面草圖', '畫了三種方案，推薦第二種。'],
+    h1: ['每日摘要', '今天有三則值得看的更新。'],
+    h2: ['文案初稿', '寫了兩個版本，第二個比較短。'],
+    x1: [null, '第三章讀完了，摘了五句想留著的話。'],
+    x2: [null, '週六上午的車還有票，要不要先訂？'],
+    m1: ['小餅乾', '牙醫改到週四下午三點了，行事曆也一起改好了。'],
+  },
+  arrivals: [
+    ['API 文件', '補齊了三個缺少的範例。'],
+    ['備選標題', '給了五個標題，標出最順口的一個。'],
+    ['主面板設計稿', '摺疊有了過場，按下去也有反應了。'],
+    ['遷移腳本', '先在副本上跑了一遍，沒有錯誤。'],
+    ['晚間摘要', '兩則新聞，一則提醒。'],
+    [null, '訂好了，週六 9:12 發車，靠窗。'],
+  ],
+  bots: { reader: '讀書夥伴', planner: '行程管家' },
+  folders: { garden: '生活', trips: '生活' },
+  routes: { scout: 'Codex · 訂閱', muse: 'OpenRouter · API' },
 };
 
 const en = {
@@ -119,4 +156,4 @@ const de = {
 /** The made-up data was written in Chinese first, and that is what it speaks when no language is asked for. */
 export const FIRST = 'zh-CN';
 
-export const WORDS = { 'zh-CN': zh, en, de };
+export const WORDS = { 'zh-CN': zh, 'zh-TW': tw, en, de };

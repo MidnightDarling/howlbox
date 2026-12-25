@@ -17,7 +17,7 @@ vX.Y.Z
 - [ ] `CHANGELOG.md` has this version's section with its date, and an empty `Unreleased` on top
 - [ ] The four suites pass on macOS: <!-- where, and what you saw -->
 - [ ] The four suites pass on Windows: <!-- where, and what you saw -->
-- [ ] The version and the download links in the three READMEs point at this release
+- [ ] The version and the download links in the four READMEs point at this release
 - [ ] `THIRD_PARTY.md` covers everything that is bundled
 - [ ] Each installer is built from the tag and has its SHA-256 file beside it
 

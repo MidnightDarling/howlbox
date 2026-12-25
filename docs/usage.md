@@ -1,6 +1,6 @@
 # Subscription usage
 
-**[English](usage.md)** · [简体中文](usage.zh-CN.md) · [Deutsch](usage.de.md) · [Back to the README](../README.md)
+**[English](usage.md)** · [简体中文](usage.zh-CN.md) · [繁體中文](usage.zh-TW.md) · [Deutsch](usage.de.md) · [Back to the README](../README.md)
 
 Howlbox can also read how much of your subscription you have used. The figures appear in the **USAGE** view of [the panel](../README.md#macos).
 
