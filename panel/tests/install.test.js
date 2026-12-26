@@ -22,11 +22,11 @@ test('the installer speaks every language of the panel, with the same words in e
 });
 
 test('every reason panel_place.py can give has a line in every language', () => {
-  const [, given] = /^NEWER, OTHER, RUNNING, KEPT = (.+)$/m.exec(readFileSync(new URL('panel_place.py', root), 'utf8'));
+  const [, given] = /^NEWER, OTHER, RUNNING, KEPT, STUCK = (.+)$/m.exec(readFileSync(new URL('panel_place.py', root), 'utf8'));
   const reasons = given.split(', ').map((word) => JSON.parse(word));
   for (const text of Object.values(TEXTS)) {
     const lines = reasons.map((why) => reason(text, { why, version: '9.8.7' }));
-    assert.equal(new Set(lines).size, 4);
+    assert.equal(new Set(lines).size, 5);
     assert.ok(lines[reasons.indexOf('newer')].includes('9.8.7'));
   }
 });
