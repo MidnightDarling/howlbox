@@ -4,6 +4,7 @@ It goes by the same rules as the agents' way of installing (plugins/howlbox-guid
 and looked at there, the one before steps aside and then goes to the Trash, and whatever goes wrong, what was there before
 is still there. No password is asked for, and the mark a browser puts on what it saves stays on the copy.
 """
+import contextlib
 import logging
 import os
 from pathlib import Path
@@ -22,10 +23,14 @@ from first_place import first_place, same  # noqa: E402
 NAME, IDENTIFIER = "Howlbox.app", "io.github.midnightdarling.howlbox"
 # Another folder than Applications to install to, for trying it out. The agents' way of installing knows the same name.
 ELSEWHERE = "HOWLBOX_APPLICATIONS"
-# Why it could not be: a newer one is there; another app has the name; the one there does not end; it could not be written.
-NEWER, OTHER, RUNNING, KEPT = "newer", "other", "running", "kept"
+# Why it could not be: a newer one is there; another app has the name; the one there does not end; it could not be written;
+# copying it did not come to an end.
+NEWER, OTHER, RUNNING, KEPT, STUCK = "newer", "other", "running", "kept", "stuck"
 # How long the one that is open is given to end, and how often it is looked at, in seconds.
 PATIENCE, AGAIN = 6, .1
+# How long a tool of the system may take, and then to be gone once it is stopped, in seconds. It is done in a moment, but on
+# a disk that no longer answers it would never end, and the installer's window, as large as the screen, cannot be closed meanwhile.
+LIMIT, STOPPED = 30, 1
 # What the folder a copy is made in begins with, and after how many seconds one that is still there was left by a try that broke off.
 WORK, STALE = ".Howlbox-", 3600
 VERSION = re.compile(r"[0-9]{1,6}(\.[0-9]{1,6}){0,3}")
@@ -72,14 +77,28 @@ def destination(where):
     return next((folder for folder in where if folder.is_dir() and os.access(folder, os.W_OK)), where[-1]), None
 
 
+def _tool(*command):
+    """Run a tool of the system and answer the number it ends with. One that takes too long is stopped, and left behind if even that does not end it."""
+    tool = subprocess.Popen(command, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    try:
+        return tool.wait(LIMIT)
+    except subprocess.TimeoutExpired:
+        tool.kill()
+        with contextlib.suppress(subprocess.TimeoutExpired):
+            tool.wait(STOPPED)
+        raise
+
+
 def copy(app, new):
     """ditto keeps the app's links, its seal and its marks."""
-    subprocess.run(["/usr/bin/ditto", str(app), str(new)], check=True, capture_output=True)
+    ended_with = _tool("/usr/bin/ditto", str(app), str(new))
+    if ended_with:
+        raise subprocess.CalledProcessError(ended_with, "ditto")
 
 
 def sealed(app):
     """Whether nothing in the app was changed since it was sealed. Anybody can make such a seal: it says that the copy is whole."""
-    return subprocess.run(["/usr/bin/codesign", "--verify", "--deep", "--strict", str(app)], capture_output=True).returncode == 0
+    return _tool("/usr/bin/codesign", "--verify", "--deep", "--strict", str(app)) == 0
 
 
 def discard(app):
@@ -197,7 +216,7 @@ def put(app, folder, old):
         aside = _exchange_open(new, place, old)
     except (OSError, subprocess.SubprocessError) as error:
         logging.warning("Howlbox could not be put into its place: %s", type(error).__name__)
-        raise Refused(KEPT) from error
+        raise Refused(STUCK if isinstance(error, subprocess.TimeoutExpired) else KEPT) from error
     finally:
         if work:
             shutil.rmtree(work, ignore_errors=True)

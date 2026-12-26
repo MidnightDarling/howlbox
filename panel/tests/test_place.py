@@ -306,5 +306,59 @@ class Sealed(unittest.TestCase):
         self.assertIn("11111111-2222-3333-4444-555555555555", told.stdout)
 
 
+@unittest.skipUnless(sys.platform == "darwin", "only a Mac has these tools")
+class Stuck(unittest.TestCase):
+    """A tool of the system that does not end, as on a disk that no longer answers. The installer's window waits for it."""
+
+    def setUp(self):
+        self.root = Path(self.enterContext(tempfile.TemporaryDirectory())).resolve()
+        for name in ("image", "Applications"):
+            (self.root / name).mkdir()
+        self.app = made_up(self.root / "image")
+        self.old = made_up(self.root / "Applications", "2.0.0", words="old")
+        self.enterContext(patch.object(place, "LIMIT", .2))
+        self.enterContext(patch.object(place, "running", lambda app: self.fail("nothing is asked to quit before the copy is good")))
+
+    def put_with_stuck(self, name):
+        """Install while the tool of that name only sleeps, and answer how it was refused and how long that took."""
+        real, self.started = subprocess.Popen, []
+
+        def start(command, *more, **options):
+            stuck = Path(command[0]).name == name
+            tool = real(["/bin/sleep", "5"] if stuck else command, *more, **options)
+            if stuck:
+                self.started.append(tool)
+            return tool
+        since = time.monotonic()
+        with patch.object(subprocess, "Popen", start), self.assertLogs(level="WARNING"), self.assertRaises(place.Refused) as told:
+            place.put(self.app, self.root / "Applications", self.old)
+        return told.exception.why, time.monotonic() - since
+
+    def test_neither_the_copying_nor_the_seal_is_waited_for_for_ever(self):
+        for name in ("ditto", "codesign"):
+            with self.subTest(tool=name):
+                why, took = self.put_with_stuck(name)
+                self.assertEqual(why, "stuck")
+                self.assertLess(took, 3)
+                self.assertEqual([tool.poll() is not None for tool in self.started], [True], "it was stopped")
+                self.assertEqual([path.name for path in (self.root / "Applications").iterdir()], ["Howlbox.app"])
+                self.assertEqual(words(self.old), "old")
+
+    def test_one_that_cannot_even_be_stopped_is_left_behind(self):
+        class Never:
+            def __init__(self, *command, **options):
+                self.killed = False
+
+            def wait(self, timeout=None):
+                if timeout is None:
+                    raise AssertionError("waited for without a limit")
+                raise subprocess.TimeoutExpired("ditto", timeout)
+
+            def kill(self):
+                self.killed = True
+        with patch.object(subprocess, "Popen", Never), self.assertRaises(subprocess.TimeoutExpired):
+            place.copy(self.app, self.root / "copy.app")
+
+
 if __name__ == "__main__":
     unittest.main()
