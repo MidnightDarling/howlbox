@@ -55,7 +55,7 @@ class Case(unittest.TestCase):
         app.rename(self.bin / f"{len(list(self.bin.iterdir()))} {app.name}")
 
     def put(self):
-        return place.put(self.app, *place.destination([self.applications, self.home]))
+        return place.put(self.app, place.destination([self.applications, self.home]))
 
     def refused(self, why):
         with self.assertRaises(place.Refused) as told:
@@ -69,23 +69,23 @@ class Case(unittest.TestCase):
 
 class Where(Case):
     def test_it_goes_into_the_first_folder_that_can_be_written(self):
-        self.assertEqual(place.destination([self.applications, self.home]), (self.applications, None))
+        self.assertEqual(place.destination([self.applications, self.home]), self.applications)
 
     @unittest.skipIf(sys.platform == "win32", "a folder is not closed this way there")
     def test_who_may_not_write_applications_has_it_in_their_own(self):
         self.applications.chmod(0o500)
         self.addCleanup(self.applications.chmod, 0o700)
         with patch.object(place.os, "access", lambda path, mode: path != self.applications):
-            self.assertEqual(place.destination([self.applications, self.home]), (self.home, None))
+            self.assertEqual(place.destination([self.applications, self.home]), self.home)
 
     def test_one_that_is_there_already_says_where(self):
         self.home.mkdir()
-        old = made_up(self.home, "2.0.0")
-        self.assertEqual(place.destination([self.applications, self.home]), (self.home, old))
+        made_up(self.home, "2.0.0")
+        self.assertEqual(place.destination([self.applications, self.home]), self.home)
 
     def test_an_app_of_somebody_elses_is_not_ours(self):
         made_up(self.applications, identifier="org.example.other")
-        self.assertEqual(place.destination([self.applications, self.home]), (self.applications, None))
+        self.assertEqual(place.destination([self.applications, self.home]), self.applications)
 
 
 class Putting(Case):
@@ -94,7 +94,7 @@ class Putting(Case):
         self.assertEqual((self.names(), words(self.applications / "Howlbox.app"), list(self.bin.iterdir())), (["Howlbox.app"], "new", []))
 
     def test_a_folder_that_is_not_there_yet_is_made(self):
-        self.assertEqual(place.put(self.app, self.home, None), self.home / "Howlbox.app")
+        self.assertEqual(place.put(self.app, self.home), self.home / "Howlbox.app")
 
     def test_the_one_before_is_ended_and_goes_to_the_trash(self):
         old, self.open = made_up(self.applications, "2.0.0", words="old"), True
@@ -150,17 +150,46 @@ class Putting(Case):
             self.put()
         self.assertEqual((len({new.parent for new in copies}), self.names(), words(self.applications / "Howlbox.app")), (2, ["Howlbox.app"], "new"))
 
-    @unittest.skipIf(sys.platform == "win32", "nothing is installed there")
-    def test_what_a_try_left_behind_that_was_cut_off_is_cleared_away_and_nothing_else(self):
-        long_ago = time.time() - 2 * place.STALE
-        for name in (".Howlbox-left", ".Howlbox-going-on", ".another"):
-            (self.applications / name / "Howlbox.app").mkdir(parents=True)
-        (self.root / "elsewhere").mkdir()
-        (self.applications / ".Howlbox-link").symlink_to(self.root / "elsewhere")
-        for name in (".Howlbox-left", ".another"):
+    def test_nothing_is_cleared_away_that_this_install_did_not_make_itself(self):
+        # Whoever keeps a copy under such a name keeps it, however old it is and whatever is in it.
+        long_ago = time.time() - 30 * 24 * 3600
+        for name in (".Howlbox-backup", ".Howlbox-ab12cd34"):
+            made_up(self.applications / name, "2.0.0", words="kept")
             os.utime(self.applications / name, (long_ago, long_ago))
         self.put()
-        self.assertEqual(self.names(), [".Howlbox-going-on", ".Howlbox-link", ".another", "Howlbox.app"])
+        self.assertEqual(self.names(), [".Howlbox-ab12cd34", ".Howlbox-backup", "Howlbox.app"])
+        self.assertEqual(words(self.applications / ".Howlbox-backup" / "Howlbox.app"), "kept")
+
+    def meanwhile(self, happens):
+        """Install while something `happens` between the first look at what is there and the exchange."""
+        def slow(app, new):
+            self.copy(app, new)
+            happens()
+        return patch.object(place, "copy", slow)
+
+    def test_a_newer_one_that_came_while_this_one_was_copied_stays(self):
+        old = made_up(self.applications, "2.0.0", words="old")
+
+        def another():
+            old.rename(self.bin / "0 old.app")
+            made_up(self.applications, "3.0.0", words="newer")
+        with self.meanwhile(another):
+            self.assertEqual(self.refused(place.NEWER).version, "3.0.0")
+        self.assertEqual((self.names(), words(self.applications / "Howlbox.app"), self.quit), (["Howlbox.app"], "newer", []))
+
+    def test_somebody_elses_app_that_came_while_this_one_was_copied_stays(self):
+        with self.meanwhile(lambda: made_up(self.applications, identifier="org.example.other", words="theirs")):
+            self.refused(place.OTHER)
+        self.assertEqual((self.names(), words(self.applications / "Howlbox.app")), (["Howlbox.app"], "theirs"))
+
+    @unittest.skipIf(sys.platform == "win32", "nothing is installed there")
+    def test_while_another_install_exchanges_the_app_this_one_waits_and_then_gives_up(self):
+        made_up(self.applications, "2.0.0", words="old")
+        with patch.object(place, "TURN", .05), patch.object(place, "AGAIN", .01), place.alone(self.applications):
+            self.refused(place.STUCK)
+        self.assertEqual((self.names(), words(self.applications / "Howlbox.app"), self.quit), (["Howlbox.app"], "old", []))
+        self.put()
+        self.assertEqual((self.names(), words(self.applications / "Howlbox.app")), (["Howlbox.app"], "new"))
 
     def test_a_version_that_is_none_is_never_part_of_a_name(self):
         for told in ("", "../../2.0", "1" * 300, "2.0\n", "two"):
@@ -331,7 +360,7 @@ class Stuck(unittest.TestCase):
             return tool
         since = time.monotonic()
         with patch.object(subprocess, "Popen", start), self.assertLogs(level="WARNING"), self.assertRaises(place.Refused) as told:
-            place.put(self.app, self.root / "Applications", self.old)
+            place.put(self.app, self.root / "Applications")
         return told.exception.why, time.monotonic() - since
 
     def test_neither_the_copying_nor_the_seal_is_waited_for_for_ever(self):
