@@ -40,6 +40,9 @@ class Case(unittest.TestCase):
         # Copying and the seal are the system's own tools; `Sealed` below tries them for real.
         self.enterContext(patch.object(place, "copy", self.copy))
         self.enterContext(patch.object(place, "sealed", lambda app: True))
+        self.enterContext(patch.object(place, "seal", lambda app: "one and the same"))
+        self.freed = []
+        self.enterContext(patch.object(place, "free", self.freed.append))
         self.enterContext(patch.object(place, "discard", self.discard))
         self.enterContext(patch.object(place, "running", lambda app: [app] if self.open else []))
         self.enterContext(patch.object(place, "ended", lambda programs: self.quit.extend(programs) or True))
@@ -261,6 +264,28 @@ class GoingWrong(Case):
         self.assertEqual(len(self.names()), 2)
 
 
+class Marked(Case):
+    """The mark of a download. Whoever sees the installer has allowed the app, and is not asked again about the same one."""
+
+    def test_the_copy_is_freed_of_it_before_it_takes_its_place(self):
+        there = []
+        with patch.object(place, "free", lambda app: there.append((app.parent.name.startswith(place.WORK), self.names()))):
+            self.put()
+        self.assertEqual([aside for aside, _ in there], [True])
+        self.assertNotIn("Howlbox.app", there[0][1])
+
+    def test_another_app_than_the_one_that_was_allowed_is_neither_freed_nor_installed(self):
+        made_up(self.applications, "2.0.0", words="old")
+        with patch.object(place, "seal", lambda app: str(app)):
+            self.refused(place.KEPT)
+        self.assertEqual((self.freed, self.names(), words(self.applications / "Howlbox.app")), ([], ["Howlbox.app"], "old"))
+
+    def test_an_app_without_a_whole_seal_is_not_freed(self):
+        with patch.object(place, "sealed", lambda app: False):
+            self.refused(place.KEPT)
+        self.assertEqual(self.freed, [])
+
+
 class Program:
     """A program as macOS tells of it. It ends `after` looks at whether it is still there, or never."""
 
@@ -320,7 +345,7 @@ class Ending(unittest.TestCase):
 
 @unittest.skipUnless(sys.platform == "darwin", "only a Mac has these tools")
 class Sealed(unittest.TestCase):
-    """The system's own tools for copying and for the seal."""
+    """The system's own tools for copying, for the seal and for the mark of a download."""
 
     def setUp(self):
         self.root = Path(self.enterContext(tempfile.TemporaryDirectory())).resolve()
@@ -334,13 +359,35 @@ class Sealed(unittest.TestCase):
         (new / "Contents" / "Info.plist").write_bytes((new / "Contents" / "Info.plist").read_bytes() + b"\n")
         self.assertFalse(place.sealed(new))
 
-    def test_the_mark_a_browser_puts_on_what_it_saves_stays_on_the_copy(self):
-        mark = "0083;00000000;Made-up;11111111-2222-3333-4444-555555555555"
-        subprocess.run(["/usr/bin/xattr", "-w", "com.apple.quarantine", mark, str(self.app)], check=True)
-        new = self.root / "copy.app"
+    def test_a_copy_has_the_seal_of_its_app_and_another_app_has_not(self):
+        new, other = self.root / "copy.app", made_up(self.root / "elsewhere", "2.2.0")
         place.copy(self.app, new)
-        told = subprocess.run(["/usr/bin/xattr", "-p", "com.apple.quarantine", str(new)], capture_output=True, text=True)
-        self.assertIn("11111111-2222-3333-4444-555555555555", told.stdout)
+        subprocess.run(["/usr/bin/codesign", "--sign", "-", str(other)], check=True, capture_output=True)
+        self.assertRegex(place.seal(self.app), r"^[0-9a-f]{40}$")
+        self.assertEqual(place.seal(new), place.seal(self.app))
+        self.assertNotEqual(place.seal(other), place.seal(self.app))
+        self.assertIsNone(place.seal(made_up(self.root / "without")))
+
+    def marked(self, path):
+        return subprocess.run(["/usr/bin/xattr", "-p", "com.apple.quarantine", str(path)], capture_output=True).returncode == 0
+
+    def test_the_installed_app_is_free_of_the_mark_throughout_and_the_one_it_came_from_keeps_it(self):
+        inside = Path("Contents/MacOS/Howlbox")
+        for path in (self.app, self.app / inside):
+            subprocess.run(["/usr/bin/xattr", "-w", "com.apple.quarantine", "0083;00000000;Made-up;11111111-2222-3333-4444-555555555555", str(path)], check=True)
+        (self.root / "Applications").mkdir()
+        new = place.put(self.app, self.root / "Applications")
+        self.assertEqual([self.marked(path) for path in (new, new / inside, self.app, self.app / inside)], [False, False, True, True])
+        self.assertTrue(place.sealed(new))
+
+    def test_a_mark_that_does_not_come_off_does_not_stop_the_install(self):
+        real = place._tool
+
+        def tool(*command, **more):
+            return 1 if command[0].endswith("xattr") else real(*command, **more)
+        (self.root / "Applications").mkdir()
+        with patch.object(place, "_tool", tool), self.assertLogs(level="WARNING"):
+            self.assertTrue(place.put(self.app, self.root / "Applications").is_dir())
 
 
 @unittest.skipUnless(sys.platform == "darwin", "only a Mac has these tools")
@@ -352,8 +399,9 @@ class Stuck(unittest.TestCase):
         for name in ("image", "Applications"):
             (self.root / name).mkdir()
         self.app = made_up(self.root / "image")
+        subprocess.run(["/usr/bin/codesign", "--sign", "-", str(self.app)], check=True, capture_output=True)
         self.old = made_up(self.root / "Applications", "2.0.0", words="old")
-        self.enterContext(patch.object(place, "LIMIT", .2))
+        self.enterContext(patch.object(place, "LIMIT", 1))
         self.enterContext(patch.object(place, "running", lambda app: self.fail("nothing is asked to quit before the copy is good")))
 
     def put_with_stuck(self, name):
@@ -371,12 +419,12 @@ class Stuck(unittest.TestCase):
             place.put(self.app, self.root / "Applications")
         return told.exception.why, time.monotonic() - since
 
-    def test_neither_the_copying_nor_the_seal_is_waited_for_for_ever(self):
-        for name in ("ditto", "codesign"):
+    def test_no_tool_is_waited_for_for_ever(self):
+        for name in ("ditto", "codesign", "xattr"):
             with self.subTest(tool=name):
                 why, took = self.put_with_stuck(name)
                 self.assertEqual(why, "stuck")
-                self.assertLess(took, 3)
+                self.assertLess(took, 4)
                 self.assertEqual([tool.poll() is not None for tool in self.started], [True], "it was stopped")
                 self.assertEqual([path.name for path in (self.root / "Applications").iterdir()], ["Howlbox.app"])
                 self.assertEqual(words(self.old), "old")

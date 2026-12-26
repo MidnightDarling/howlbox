@@ -1,8 +1,9 @@
 """Where the app really lies when macOS runs it from somewhere else.
 
 An app that a browser saved, and that nobody has moved in the Finder since, is run from a passing place that cannot be
-written (App Translocation). That holds for the copy our own installer makes, too: it keeps the browser's mark. The app then
-looks to itself as if it lay on a disk image. The system knows the first place, and is asked for it here; the mark is left alone.
+written (App Translocation). That can hold for an app in Applications, too, if it still bears the browser's mark: our installer
+takes it off, but may fail to. The app then looks to itself as if it lay on a disk image. The system knows the first place, and
+is asked for it here.
 """
 import ctypes
 import os

@@ -125,7 +125,7 @@ class Folders(unittest.TestCase):
         self.addCleanup(asked.stop)
 
     def test_an_app_in_applications_that_macos_runs_from_a_passing_place_starts_at_sign_in_from_applications(self):
-        # Our installer keeps the browser's mark on the copy, so this is how it runs from then on.
+        # This is how one runs that still bears the browser's mark, as when our installer could not take it off.
         self.run_aside(self.home / "Applications/Howlbox.app")
         mac.set_startup(True)
         entry = plistlib.loads((self.home / "Library/LaunchAgents" / (mac.LABEL + ".plist")).read_bytes())
