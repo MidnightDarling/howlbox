@@ -120,11 +120,11 @@ def main():
 
     if getattr(sys, "frozen", False):
         app = Path(sys.executable).resolve().parent.parent.parent
-        folder, _ = panel_place.destination(panel_place.folders())
+        folder = panel_place.destination(panel_place.folders())
         picture, opened = shown(app), panel_place.open_app
 
         def put():
-            return panel_place.put(app, *panel_place.destination(panel_place.folders()))
+            return panel_place.put(app, panel_place.destination(panel_place.folders()))
     else:
         folder, picture, opened = Path("/Applications"), address(ICON.read_bytes()), lambda app: None
 

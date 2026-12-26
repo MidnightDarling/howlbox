@@ -11,7 +11,6 @@ from pathlib import Path
 import plistlib
 import re
 import shutil
-import stat
 import subprocess
 import sys
 import tempfile
@@ -31,8 +30,10 @@ PATIENCE, AGAIN = 6, .1
 # How long a tool of the system may take, and then to be gone once it is stopped, in seconds. It is done in a moment, but on
 # a disk that no longer answers it would never end, and the installer's window, as large as the screen, cannot be closed meanwhile.
 LIMIT, STOPPED = 30, 1
-# What the folder a copy is made in begins with, and after how many seconds one that is still there was left by a try that broke off.
-WORK, STALE = ".Howlbox-", 3600
+# How long an install waits for its turn while another one exchanges the app, in seconds: a little longer than that one waits for the app to quit.
+TURN = PATIENCE + 4
+# What the folder a copy is made in begins with. Only the install that made it clears it away: a name alone does not say whose it is.
+WORK = ".Howlbox-"
 VERSION = re.compile(r"[0-9]{1,6}(\.[0-9]{1,6}){0,3}")
 
 
@@ -70,11 +71,11 @@ def version(app):
 
 
 def destination(where):
-    """The folder the app goes into, and the one that is installed already, or None. That one keeps its folder."""
+    """The folder the app goes into. A Howlbox that is installed already keeps its folder."""
     for folder in where:
         if ours(folder / NAME):
-            return folder, folder / NAME
-    return next((folder for folder in where if folder.is_dir() and os.access(folder, os.W_OK)), where[-1]), None
+            return folder
+    return next((folder for folder in where if folder.is_dir() and os.access(folder, os.W_OK)), where[-1])
 
 
 def _tool(*command):
@@ -185,35 +186,57 @@ def _exchange_open(new, place, old):
         raise
 
 
-def _tidy(folder):
-    """Clear away what a try left behind that was cut off, as by a power cut. One that may still be going on is let be."""
-    for left in folder.glob(f"{WORK}*"):
-        try:
-            told = left.lstat()
-            if stat.S_ISDIR(told.st_mode) and told.st_uid == os.getuid() and time.time() - told.st_mtime > STALE:
-                shutil.rmtree(left)
-        except OSError as error:
-            logging.warning("A copy that was cut off could not be cleared away: %s", type(error).__name__)
+@contextlib.contextmanager
+def alone(folder):
+    """Only one install at a time exchanges the app in `folder`. The system lets go of the folder when the program ends, however it ends."""
+    try:
+        import fcntl
+    except ImportError:  # Windows, where nothing is installed this way.
+        yield
+        return
+    held = os.open(folder, os.O_RDONLY)
+    try:
+        until = time.monotonic() + TURN
+        while True:
+            try:
+                fcntl.flock(held, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                break
+            except BlockingIOError:
+                if time.monotonic() > until:
+                    raise Refused(STUCK) from None
+                time.sleep(AGAIN)
+        yield
+    finally:
+        os.close(held)
 
 
-def put(app, folder, old):
-    """Install `app` into `folder`, in the place of `old` if there is one, and answer where it is. `Refused` says why not."""
+def _replaceable(app, place):
+    """The Howlbox that is at `place` and may make way for `app`, or None if nothing is there. `Refused` if what is there has to stay."""
+    if not ours(place):
+        if os.path.lexists(place):
+            raise Refused(OTHER)
+        return None
+    if version(place)[1] > version(app)[1]:
+        raise Refused(NEWER, version(place)[0])
+    return place
+
+
+def put(app, folder):
+    """Install `app` into `folder`, in the place of the Howlbox there if there is one, and answer where it is. `Refused` says why not."""
     place = folder / NAME
-    if old and version(old)[1] > version(app)[1]:
-        raise Refused(NEWER, version(old)[0])
-    if not old and os.path.lexists(place):
-        raise Refused(OTHER)
+    _replaceable(app, place)
     work = None
     try:
         folder.mkdir(parents=True, exist_ok=True)
-        _tidy(folder)
         # A folder only this user can look into, under a name nobody can know before: no other install gets in the way of this one.
         work = Path(tempfile.mkdtemp(prefix=WORK, dir=folder))
         new = work / NAME
         copy(app, new)
         if not (ours(new) and sealed(new)):
             raise OSError("The copy is not the app")
-        aside = _exchange_open(new, place, old)
+        with alone(folder):
+            # Looked at again: another install may have been here while this one copied.
+            aside = _exchange_open(new, place, _replaceable(app, place))
     except (OSError, subprocess.SubprocessError) as error:
         logging.warning("Howlbox could not be put into its place: %s", type(error).__name__)
         raise Refused(STUCK if isinstance(error, subprocess.TimeoutExpired) else KEPT) from error
