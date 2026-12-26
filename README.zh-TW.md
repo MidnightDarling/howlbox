@@ -121,7 +121,7 @@ https://github.com/MidnightDarling/howlbox/tree/main/plugins/howlbox-guide
 
 1. 從本專案的下載頁取得磁碟映像檔和檢查碼檔案。若兩個檔案都放在「下載項目」裡，就在終端機執行下方的指令。
 2. 看到 `OK`，表示檔案與檢查碼相符。下載來源請另外確認。打開磁碟映像檔，按兩下 Howlbox，把圖示拖進資料夾，它就裝進「應用程式」並從那裡打開。也可以在 Finder 視窗裡直接拖進去，再從「應用程式」打開。
-3. 這一版還沒有用 Apple 開發者憑證簽署。若系統不讓它打開，請先確認來源可信、檔案完好，再參考 [Apple 的安全提醒和打開步驟](https://support.apple.com/zh-tw/guide/mac-help/mh40616/mac)。
+3. 這一版還沒有用 Apple 開發者憑證簽署。若系統不讓它打開，請先確認來源可信、檔案完好，再參考 [Apple 的安全提醒和打開步驟](https://support.apple.com/zh-tw/guide/mac-help/mh40616/mac)。你在磁碟映像檔裡放行後，安裝程式會核對裝好的是同一個 App，並去掉那一份的下載標記，macOS 不會再問第二次。用 Finder 拖進去的，會在第一次從「應用程式」打開時詢問。
 
 ```bash
 cd ~/Downloads

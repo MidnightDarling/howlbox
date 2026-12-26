@@ -2,7 +2,11 @@
 
 It goes by the same rules as the agents' way of installing (plugins/howlbox-guide): the new app is copied beside its place
 and looked at there, the one before steps aside and then goes to the Trash, and whatever goes wrong, what was there before
-is still there. No password is asked for, and the mark a browser puts on what it saves stays on the copy.
+is still there. No password is asked for.
+
+A browser marks what it saves, and macOS stops a marked app until its user allows it. Whoever sees the installer has allowed
+this app. Its copy would bear the mark as well and be stopped once more, with the advice to throw it away. So the mark is taken
+off the copy, once the copy's seal has shown that it is the very app that was allowed. Nothing else is freed of its mark.
 """
 import contextlib
 import logging
@@ -34,6 +38,8 @@ LIMIT, STOPPED = 30, 1
 TURN = PATIENCE + 4
 # What the folder a copy is made in begins with. Only the install that made it clears it away: a name alone does not say whose it is.
 WORK = ".Howlbox-"
+# The mark a browser puts on what it saves, and the line in which codesign tells an app's seal.
+MARK, SEAL = "com.apple.quarantine", re.compile(rb"^CDHash=([0-9a-f]{40})$", re.MULTILINE)
 VERSION = re.compile(r"[0-9]{1,6}(\.[0-9]{1,6}){0,3}")
 
 
@@ -78,9 +84,12 @@ def destination(where):
     return next((folder for folder in where if folder.is_dir() and os.access(folder, os.W_OK)), where[-1])
 
 
-def _tool(*command):
-    """Run a tool of the system and answer the number it ends with. One that takes too long is stopped, and left behind if even that does not end it."""
-    tool = subprocess.Popen(command, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+def _tool(*command, told=subprocess.DEVNULL):
+    """Run a tool of the system and answer the number it ends with. One that takes too long is stopped, and left behind if even that does not end it.
+
+    `told` is a file for what it says on its second channel, where codesign says everything.
+    """
+    tool = subprocess.Popen(command, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=told)
     try:
         return tool.wait(LIMIT)
     except subprocess.TimeoutExpired:
@@ -100,6 +109,21 @@ def copy(app, new):
 def sealed(app):
     """Whether nothing in the app was changed since it was sealed. Anybody can make such a seal: it says that the copy is whole."""
     return _tool("/usr/bin/codesign", "--verify", "--deep", "--strict", str(app)) == 0
+
+
+def seal(app):
+    """What an app's seal comes down to: one number for all that was sealed, the same for a copy and for no other app. None without a seal."""
+    with tempfile.TemporaryFile() as told:
+        _tool("/usr/bin/codesign", "--display", "-vvv", str(app), told=told)
+        told.seek(0)
+        found = SEAL.search(told.read())
+    return found[1].decode("ascii") if found else None
+
+
+def free(app):
+    """Take the mark of a download off an app. Where that fails macOS asks about it once more, and nothing is lost."""
+    if _tool("/usr/bin/xattr", "-d", "-r", MARK, str(app)):
+        logging.warning("The mark of a download could not be taken off")
 
 
 def discard(app):
@@ -232,8 +256,9 @@ def put(app, folder):
         work = Path(tempfile.mkdtemp(prefix=WORK, dir=folder))
         new = work / NAME
         copy(app, new)
-        if not (ours(new) and sealed(new)):
+        if not (ours(new) and sealed(new) and seal(new) == seal(app)):
             raise OSError("The copy is not the app")
+        free(new)
         with alone(folder):
             # Looked at again: another install may have been here while this one copied.
             aside = _exchange_open(new, place, _replaceable(app, place))

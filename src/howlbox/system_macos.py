@@ -262,7 +262,7 @@ def _switched_off(agent):
 def not_installed():
     """Whether the app lies on a disk image, or is a download that was never moved. Neither can be written, and neither is there later.
 
-    macOS runs a download from a passing place that cannot be written, also when our installer has put it into Applications.
+    macOS runs a download from a passing place that cannot be written, also one in Applications that still bears the mark of a download.
     """
     if not getattr(sys, "frozen", False):
         return False

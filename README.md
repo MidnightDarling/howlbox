@@ -137,7 +137,7 @@ cd ~/Downloads
 shasum -a 256 -c Howlbox-2.1.0-arm64.dmg.sha256
 ```
 
-**Before you open it.** This build has no Apple Developer ID signature. If macOS blocks it, confirm that you trust the source and review [Apple’s guidance](https://support.apple.com/guide/mac-help/open-a-mac-app-from-an-unknown-developer-mh40616/mac) before proceeding.
+**Before you open it.** This build has no Apple Developer ID signature. If macOS blocks it, confirm that you trust the source and review [Apple’s guidance](https://support.apple.com/guide/mac-help/open-a-mac-app-from-an-unknown-developer-mh40616/mac) before proceeding. Once you have allowed it on the disk image, the installer checks that its copy is the same app and takes the download mark off that copy, so macOS does not ask a second time. After dragging it over in the Finder, macOS asks when you first open it from Applications.
 
 **Upgrading from Agent Inbox or Howlbox 1.0.0?** On the first start with an empty Howlbox data folder, Howlbox copies your settings and history and keeps existing app connections. Replies from Kimi desktop and ZCode, which Howlbox no longer reads since 2.0.0, are left out of the new copy. The original `AgentInbox` folder stays intact. [What carries over →](PRIVACY.md#upgrading)
 
