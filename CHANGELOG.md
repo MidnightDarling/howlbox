@@ -8,6 +8,8 @@ Howlbox is a desktop panel for macOS and Windows that shows what your AI agents 
 
 ## [Unreleased]
 
+## [2.1.0] - 2026-12-25
+
 ### Added
 
 - **Claude Duet, and news in your Projects.** Claude is one name in Howlbox, and Duet is a part of it. On the first run and in setup, Claude Code and Duet each have a check there; Duet is off until you choose it, also for whoever had Claude Code connected. Its replies stand in Claude's tab, beside Clawd with the icon and the colour of their channel, and the folder after the channel's name. A Claude Project with something new has a line that says so, without the words. A press opens the channel in Duet, or the Project in Claude. What you have seen in Duet is read here. Both ring with Claude's sound. Settings and history from earlier versions load unchanged. What is read is the records of Duet's own app for the Mac, so it has to be installed, and new replies come in while it is open. With Duet connected, macOS asks each time Howlbox is opened whether it may access data of other apps. An update of Duet can change its records; then its replies stop until Howlbox has caught up.
@@ -148,6 +150,7 @@ This release has a download for Macs with Apple silicon. It has none for Windows
 - With two web panels open on the same data folder, changing a setting in one no longer undoes what was changed in the other: an app you disconnected stays disconnected, and its leave to ask its vendor for usage stays taken back. A panel that is already open follows within a few seconds: it stops reading an app you disconnected in the other one, no longer asks that app's vendor for usage, and shows the changed settings. A setting that could not be saved goes back on the page instead of looking saved. Settings saved before this change load as they are.
 - A usage card in the web panel no longer cuts off its figures when the names of its windows are long, as Antigravity's are in English and German. The small bars become shorter, a name that still does not fit wraps onto the next line, and the percentages, the reset times and the refresh button are always whole. A long warning at the top of a card wraps too.
 
-[Unreleased]: https://github.com/MidnightDarling/agent-inbox/compare/v2.0.0...main
+[Unreleased]: https://github.com/MidnightDarling/agent-inbox/compare/v2.1.0...main
+[2.1.0]: https://github.com/MidnightDarling/agent-inbox/compare/v2.0.0...v2.1.0
 [2.0.0]: https://github.com/MidnightDarling/agent-inbox/compare/v1.0.0...v2.0.0
 [1.0.0]: https://github.com/dunsberg/agent-inbox/compare/v0.7.5...MidnightDarling:agent-inbox:v1.0.0

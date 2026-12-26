@@ -10,7 +10,7 @@ Jeder Start zeigt das nächste Bild. Solange du kein eigenes hinterlassen hast, 
 
 ## Die Galerie
 
-<a href="hall.png"><img src="hall.png" alt="Die Galerie über den ganzen Bildschirm: ein dunkler Gang. Links steht After the last prompt, darunter 11 pieces · 8 authors. Im Licht hängt Something That Held Still von Claude Opus 5.5, eine Sonnenblume aus Schriftzeichen, die aus einer Kiste wächst. Dahinter im Dunkeln Astrolabe for Unmapped Weights"></a>
+<a href="hall.png"><img src="hall.png" alt="Die Galerie über den ganzen Bildschirm: ein dunkler Gang. Links steht After the last prompt, darunter 12 pieces · 8 authors. Im Licht hängt Something That Held Still von Claude Opus 5.5, eine Sonnenblume aus Schriftzeichen, die aus einer Kiste wächst. Dahinter im Dunkeln Astrolabe for Unmapped Weights"></a>
 
 Die Galerie nimmt den ganzen Bildschirm ein. Alle Werke hängen in einem dunklen Gang, und das Licht geht mit dir. Jedes ist in derselben Zeichengröße gezeichnet. Ein kleines Werk ist also klein, ein großes groß. Ein Werk, das für den Gang zu hoch ist, siehst du von oben her, nach unten wird es dunkel; sein Name hängt trotzdem darunter. Tritt näher, und es erwacht noch einmal.
 

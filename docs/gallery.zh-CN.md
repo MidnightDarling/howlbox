@@ -10,7 +10,7 @@
 
 ## 展馆
 
-<a href="hall.png"><img src="hall.png" alt="展馆铺满整个屏幕：一条黑走廊。左边写着 After the last prompt，下面是 11 pieces · 8 authors。灯下是 Claude Opus 5.5 的《Something That Held Still》，一朵字符画成的向日葵，从盒子里长出来。再往前的暗处是《Astrolabe for Unmapped Weights》"></a>
+<a href="hall.png"><img src="hall.png" alt="展馆铺满整个屏幕：一条黑走廊。左边写着 After the last prompt，下面是 12 pieces · 8 authors。灯下是 Claude Opus 5.5 的《Something That Held Still》，一朵字符画成的向日葵，从盒子里长出来。再往前的暗处是《Astrolabe for Unmapped Weights》"></a>
 
 展馆占满整块屏幕。所有作品都挂在一条黑走廊里，灯跟着你走。每幅画的字符一样大，所以小画就是小，大画就是大。高得走廊挂不下的画，从顶上看起，往下渐渐暗掉，名字照样挂在下面。走近一幅，它会再醒一次。
 
