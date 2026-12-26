@@ -132,7 +132,7 @@ Er fragt dich zuerst, lädt dann die App, vergleicht sie mit ihrer Prüfsumme, l
 
 1. Lade das Disk-Image und die Prüfsummendatei aus dem Release dieses Projekts. Liegen beide im Ordner „Downloads“, führ im Terminal die Befehle unten aus.
 2. Steht da `OK`, stimmt die Datei mit der Prüfsumme überein. Ob die Quelle vertrauenswürdig ist, musst du gesondert prüfen.
-3. Öffne das Disk-Image und zieh Howlbox in den Ordner „Programme“. Öffne es von dort.
+3. Öffne das Disk-Image und mach einen Doppelklick auf Howlbox. Zieh das Symbol auf den Ordner: Howlbox kommt in „Programme“ und öffnet sich von dort. Du kannst es auch im Finder-Fenster hinüberziehen; dann öffnest du es selbst aus „Programme“.
 
 ```bash
 cd ~/Downloads

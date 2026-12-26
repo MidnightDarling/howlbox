@@ -120,8 +120,8 @@ https://github.com/MidnightDarling/howlbox/tree/main/plugins/howlbox-guide
 **手动安装**
 
 1. 从本项目的发布页下载磁盘映像和校验文件。若都保存在「下载」文件夹，在终端运行下方命令。
-2. 看到 `OK`，说明文件与校验值一致。请另行确认下载来源。打开磁盘映像，将 Howlbox 拖入「应用程序」。
-3. 从「应用程序」启动。此版本尚未使用 Apple 开发者证书签名。若系统阻止启动，请先确认来源可信、文件完好，再参阅 [Apple 的安全提示和打开步骤](https://support.apple.com/zh-cn/guide/mac-help/mh40616/mac)。
+2. 看到 `OK`，说明文件与校验值一致。请另行确认下载来源。打开磁盘映像，双击 Howlbox，把图标拖进文件夹，它就装进「应用程序」并从那里打开。也可以在访达窗口里直接拖入，再从「应用程序」启动。
+3. 此版本尚未使用 Apple 开发者证书签名。若系统阻止启动，请先确认来源可信、文件完好，再参阅 [Apple 的安全提示和打开步骤](https://support.apple.com/zh-cn/guide/mac-help/mh40616/mac)。
 
 ```bash
 cd ~/Downloads

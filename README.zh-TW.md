@@ -120,8 +120,8 @@ https://github.com/MidnightDarling/howlbox/tree/main/plugins/howlbox-guide
 **手動安裝**
 
 1. 從本專案的下載頁取得磁碟映像檔和檢查碼檔案。若兩個檔案都放在「下載項目」裡，就在終端機執行下方的指令。
-2. 看到 `OK`，表示檔案與檢查碼相符。下載來源請另外確認。打開磁碟映像檔，把 Howlbox 拖進「應用程式」。
-3. 從「應用程式」打開。這一版還沒有用 Apple 開發者憑證簽署。若系統不讓它打開，請先確認來源可信、檔案完好，再參考 [Apple 的安全提醒和打開步驟](https://support.apple.com/zh-tw/guide/mac-help/mh40616/mac)。
+2. 看到 `OK`，表示檔案與檢查碼相符。下載來源請另外確認。打開磁碟映像檔，按兩下 Howlbox，把圖示拖進資料夾，它就裝進「應用程式」並從那裡打開。也可以在 Finder 視窗裡直接拖進去，再從「應用程式」打開。
+3. 這一版還沒有用 Apple 開發者憑證簽署。若系統不讓它打開，請先確認來源可信、檔案完好，再參考 [Apple 的安全提醒和打開步驟](https://support.apple.com/zh-tw/guide/mac-help/mh40616/mac)。
 
 ```bash
 cd ~/Downloads

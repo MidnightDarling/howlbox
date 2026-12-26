@@ -130,7 +130,7 @@ It asks you first, then fetches the app, compares it with its checksum, puts it 
 
 1. Download the disk image and checksum file from this project’s release. If both are in Downloads, run the commands below in Terminal.
 2. Look for `OK`. This confirms that the file matches the checksum. Verify the source separately.
-3. Open the disk image and drag Howlbox into Applications. Open it from there.
+3. Open the disk image and double-click Howlbox. Pull its icon onto the folder: Howlbox goes into Applications and opens from there. Dragging it over in the Finder window works too; then open it from Applications.
 
 ```bash
 cd ~/Downloads
