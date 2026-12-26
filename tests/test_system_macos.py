@@ -15,6 +15,7 @@ from unittest.mock import patch
 
 import desktop_feeds
 import feeds
+import first_place
 import languages
 from sign_in import NotInstalled, OPTION, SwitchedOff
 import system
@@ -115,6 +116,34 @@ class Folders(unittest.TestCase):
         mac.set_startup(False)
         self.assertEqual(sorted(p.name for p in agents.iterdir()), [other.name])
         self.assertEqual(mac.current_startup(), "")
+
+    def run_aside(self, first):
+        """The packaged app at work from the passing place macOS gives a download, with its `first` place as the system tells it."""
+        self.app_in(self.home / "AppTranslocation/11111111/d", writable=False)
+        asked = patch.object(first_place, "_asked", lambda app: first)
+        asked.start()
+        self.addCleanup(asked.stop)
+
+    def test_an_app_in_applications_that_macos_runs_from_a_passing_place_starts_at_sign_in_from_applications(self):
+        # Our installer keeps the browser's mark on the copy, so this is how it runs from then on.
+        self.run_aside(self.home / "Applications/Howlbox.app")
+        mac.set_startup(True)
+        entry = plistlib.loads((self.home / "Library/LaunchAgents" / (mac.LABEL + ".plist")).read_bytes())
+        self.assertEqual(entry["ProgramArguments"], [str(self.home / "Applications/Howlbox.app/Contents/MacOS/Howlbox"), OPTION])
+
+    @unittest.skipIf(sys.platform == "win32", "this account may not make links there")
+    def test_applications_is_known_however_the_system_writes_it(self):
+        (self.home / "Applications/Howlbox.app").mkdir(parents=True)
+        (self.home / "another way").symlink_to(self.home / "Applications")
+        self.run_aside(self.home / "another way/Howlbox.app")
+        self.assertFalse(mac.not_installed())
+
+    def test_a_download_that_was_never_moved_is_still_refused(self):
+        for first in (self.home / "Downloads/Howlbox.app", Path("/Volumes/Howlbox/Howlbox.app"), None):
+            with self.subTest(first=first):
+                self.run_aside(first)
+                with self.assertRaises(NotInstalled):
+                    mac.set_startup(True)
 
     def test_from_source_the_entry_names_no_app_it_belongs_to(self):
         mac.set_startup(True)

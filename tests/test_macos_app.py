@@ -92,6 +92,9 @@ class InsideTheApp(unittest.TestCase):
     def test_what_draws_the_window_can_be_loaded(self):
         self.assertEqual(self.report["window"], {"webview": True, "webview.platforms.cocoa": True})
 
+    def test_in_a_folder_that_can_be_written_it_starts_the_panel_and_not_its_installer(self):
+        self.assertEqual((self.report["installer"], self.source["installer"]), (False, False))
+
     def test_every_piece_of_the_gallery_hangs(self):
         self.assertTrue(self.report["pieces"])
         self.assertEqual(self.report["pieces"], self.source["pieces"])
@@ -296,6 +299,9 @@ class TheDiskImage(unittest.TestCase):
         self.assertEqual({name for name, place in report["places"].items() if not place["there"]}, set())
         self.assertTrue(all(inside(place["path"], self.mounted.resolve()) for place in report["places"].values()))
         self.assertEqual(report["window"], {"webview": True, "webview.platforms.cocoa": True})
+
+    def test_opened_from_the_image_it_starts_its_installer(self):
+        self.assertTrue(ask([program(self.app)])["installer"])
 
     def test_the_checksum_beside_it_is_its_own_and_can_be_checked_with_shasum(self):
         beside = DMG.with_name(DMG.name + ".sha256")

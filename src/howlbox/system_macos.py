@@ -16,6 +16,7 @@ import tempfile
 import threading
 import time
 
+from first_place import first_place, same
 from landing import PATIENCE, SAID
 from sign_in import NotInstalled, OPTION, SwitchedOff
 
@@ -221,7 +222,7 @@ def _startup_arguments():
     # An entry made with other arguments goes on starting the panel while the switch shows off. Whoever changes these has to know the old ones too.
     # Use the persistent executable, never a bundle's temporary folder.
     if getattr(sys, "frozen", False):
-        return [sys.executable, OPTION]
+        return [str(first_place(sys.executable)), OPTION]
     return [sys.executable, "-B", str(Path(__file__).resolve().parent.parent.parent / "panel" / "app.py"), OPTION]
 
 
@@ -258,9 +259,17 @@ def _switched_off(agent):
         return service.statusForLegacyURL_(Foundation.NSURL.fileURLWithPath_(str(agent))) == SWITCHED_OFF
 
 
-def _not_installed():
-    """Whether the app runs from a disk image, or from the place where macOS opens a download that was never moved. Neither can be written, and neither is there later."""
-    return bool(getattr(sys, "frozen", False) and os.statvfs(sys.executable).f_flag & os.ST_RDONLY)
+def not_installed():
+    """Whether the app lies on a disk image, or is a download that was never moved. Neither can be written, and neither is there later.
+
+    macOS runs a download from a passing place that cannot be written, also when our installer has put it into Applications.
+    """
+    if not getattr(sys, "frozen", False):
+        return False
+    program = first_place(sys.executable)
+    if program != Path(sys.executable):
+        return not any(same(parent, folder) for parent in program.parents for folder in _app_folders())
+    return bool(os.statvfs(program).f_flag & os.ST_RDONLY)
 
 
 def _entry():
@@ -277,7 +286,7 @@ def set_startup(enabled):
     if not enabled:
         agent.unlink(missing_ok=True)
         return
-    if _not_installed():
+    if not_installed():
         raise NotInstalled("The app will not be there at the next sign-in")
     agent.parent.mkdir(parents=True, exist_ok=True)
     draft = agent.with_suffix(".tmp")

@@ -18,10 +18,10 @@ import tempfile
 
 CHECK = "--self-check"
 # Every place the panel works out from where one of its own files lies: the module, and its name for the place.
-PLACES = (("app", "PAGE"), ("panel_first", "PAGE"), ("panel_first", "POEM"), ("panel_wake", "PAGE"), ("panel_hall", "PAGE"), ("panel_muse_web", "SCRIPT"),
+PLACES = (("app", "PAGE"), ("panel_first", "PAGE"), ("panel_first", "POEM"), ("panel_install", "PAGE"), ("panel_wake", "PAGE"), ("panel_hall", "PAGE"), ("panel_muse_web", "SCRIPT"),
           ("panel_dock", "ICON"), ("panel_gallery", "OWN"))
 # The modules that put the folder of the shared readers on the search path, again from where they lie.
-SHARED = ("app", "service")
+SHARED = ("app", "service", "panel_place")
 # What draws the window, on every system and on a Mac.
 WINDOW = {"": ("webview",), "darwin": ("webview.platforms.cocoa",)}
 
@@ -94,10 +94,11 @@ def report(folder=None):
             importlib.import_module(path.stem)
     import alerts
     import panel_gallery
+    import panel_install
 
     found = {name: {"path": str(path), "there": path.exists()} for name, path in places().items()}
     return {"version": alerts.VERSION, "packaged": bool(getattr(sys, "frozen", False)), "home": str(root),
-            "places": found, "modules": loaded(root), "window": window(),
+            "places": found, "modules": loaded(root), "window": window(), "installer": panel_install.wanted([]),
             "pieces": [piece["id"] for piece in panel_gallery.gallery(panel_gallery.OWN)],
             "shown": shown(folder) if folder else None}
 
@@ -131,8 +132,10 @@ def main(arguments):
     if CHECK in arguments:
         return check(arguments)
     import app
+    import panel_install
 
-    return app.main(arguments)
+    # Opened from its disk image, the app first has to get to where it can stay.
+    return panel_install.main() if panel_install.wanted(arguments) else app.main(arguments)
 
 
 if __name__ == "__main__":

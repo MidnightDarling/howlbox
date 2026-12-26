@@ -1,0 +1,206 @@
+"""Putting the app into Applications, as the installer does (panel_install.py).
+
+It goes by the same rules as the agents' way of installing (plugins/howlbox-guide): the new app is copied beside its place
+and looked at there, the one before steps aside and then goes to the Trash, and whatever goes wrong, what was there before
+is still there. No password is asked for, and the mark a browser puts on what it saves stays on the copy.
+"""
+import logging
+import os
+from pathlib import Path
+import plistlib
+import re
+import shutil
+import stat
+import subprocess
+import sys
+import tempfile
+import time
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src" / "howlbox"))
+from first_place import first_place, same  # noqa: E402
+
+NAME, IDENTIFIER = "Howlbox.app", "io.github.midnightdarling.howlbox"
+# Another folder than Applications to install to, for trying it out. The agents' way of installing knows the same name.
+ELSEWHERE = "HOWLBOX_APPLICATIONS"
+# Why it could not be: a newer one is there; another app has the name; the one there does not end; it could not be written.
+NEWER, OTHER, RUNNING, KEPT = "newer", "other", "running", "kept"
+# How long the one that is open is given to end, and how often it is looked at, in seconds.
+PATIENCE, AGAIN = 6, .1
+# What the folder a copy is made in begins with, and after how many seconds one that is still there was left by a try that broke off.
+WORK, STALE = ".Howlbox-", 3600
+VERSION = re.compile(r"[0-9]{1,6}(\.[0-9]{1,6}){0,3}")
+
+
+class Refused(Exception):
+    """The app was not installed, and what was there before is as it was. `version` is that of a newer one."""
+
+    def __init__(self, why, version=None):
+        super().__init__(why)
+        self.why, self.version = why, version
+
+
+def folders():
+    """Where apps lie: everybody's folder, then the user's own."""
+    named = os.environ.get(ELSEWHERE, "")
+    return [Path(named)] if os.path.isabs(named) else [Path("/Applications"), Path.home() / "Applications"]
+
+
+def about(app):
+    """What an app says of itself, or nothing where it cannot be read."""
+    try:
+        told = plistlib.loads((app / "Contents" / "Info.plist").read_bytes())
+    except Exception:  # plistlib raises unrelated types for damaged files.
+        return {}
+    return told if isinstance(told, dict) else {}
+
+
+def ours(app):
+    return about(app).get("CFBundleIdentifier") == IDENTIFIER
+
+
+def version(app):
+    """The version an app gives itself, for the eye and for comparing. One that is no version is "unknown" and comes before every other."""
+    told = str(about(app).get("CFBundleShortVersionString", ""))
+    return (told, tuple(map(int, told.split(".")))) if VERSION.fullmatch(told) else ("unknown", ())
+
+
+def destination(where):
+    """The folder the app goes into, and the one that is installed already, or None. That one keeps its folder."""
+    for folder in where:
+        if ours(folder / NAME):
+            return folder, folder / NAME
+    return next((folder for folder in where if folder.is_dir() and os.access(folder, os.W_OK)), where[-1]), None
+
+
+def copy(app, new):
+    """ditto keeps the app's links, its seal and its marks."""
+    subprocess.run(["/usr/bin/ditto", str(app), str(new)], check=True, capture_output=True)
+
+
+def sealed(app):
+    """Whether nothing in the app was changed since it was sealed. Anybody can make such a seal: it says that the copy is whole."""
+    return subprocess.run(["/usr/bin/codesign", "--verify", "--deep", "--strict", str(app)], capture_output=True).returncode == 0
+
+
+def discard(app):
+    """Move an app to the Trash."""
+    import Foundation
+
+    done, _, error = Foundation.NSFileManager.defaultManager().trashItemAtURL_resultingItemURL_error_(
+        Foundation.NSURL.fileURLWithPath_(str(app)), None, None)
+    if not done:
+        raise OSError(f"The Trash did not take it: {error.code() if error else 'no reason given'}")
+
+
+def _alive(process):
+    try:
+        os.kill(process, 0)
+    except ProcessLookupError:
+        return False
+    except PermissionError:
+        return True
+    return True
+
+
+def running(app):
+    """The programs that are open from where the app lies, but for this one."""
+    import AppKit
+
+    known = AppKit.NSRunningApplication.runningApplicationsWithBundleIdentifier_(IDENTIFIER)
+    return [one for one in known if one.bundleURL() and one.processIdentifier() not in (-1, os.getpid())
+            and same(first_place(one.bundleURL().path()), app)]
+
+
+def ended(programs):
+    """Ask programs to quit, as their own menu would, and answer whether all of them have."""
+    # Read once: a program that has ended may have no number any more.
+    numbers = [one.processIdentifier() for one in programs]
+    for one in programs:
+        one.terminate()
+    until = time.monotonic() + PATIENCE
+    while any(map(_alive, numbers)):
+        if time.monotonic() > until:
+            return False
+        time.sleep(AGAIN)
+    return True
+
+
+def open_app(app):
+    """Open an app as a program of its own: the installer bears the same name and is open. Nobody waits for it, as macOS may ask first."""
+    subprocess.Popen(["/usr/bin/open", "-n", str(app)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
+
+
+def _exchange(new, place, old):
+    """The new app takes its place. The one before steps aside for it, and comes back if that does not come to pass."""
+    if not old:
+        new.rename(place)
+        return None
+    aside = place.with_name(f"Howlbox {version(old)[0]} {time.strftime('%H.%M.%S')}.app")
+    old.rename(aside)
+    try:
+        new.rename(place)
+    except OSError:
+        aside.rename(old)
+        raise
+    return aside
+
+
+def _away(app):
+    """To the Trash, if it takes it. The new app is in its place by then, and does not hang on this."""
+    try:
+        discard(app)
+    except Exception as error:
+        logging.warning("The Howlbox before could not be moved to the Trash: %s", type(error).__name__)
+
+
+def _exchange_open(new, place, old):
+    """The exchange, for an app that may be open: it is asked to quit first, and opened again if it is to stay after all."""
+    programs = running(old) if old else []
+    if programs and not ended(programs):
+        raise Refused(RUNNING)
+    try:
+        return _exchange(new, place, old)
+    except OSError:
+        if programs:
+            open_app(old)
+        raise
+
+
+def _tidy(folder):
+    """Clear away what a try left behind that was cut off, as by a power cut. One that may still be going on is let be."""
+    for left in folder.glob(f"{WORK}*"):
+        try:
+            told = left.lstat()
+            if stat.S_ISDIR(told.st_mode) and told.st_uid == os.getuid() and time.time() - told.st_mtime > STALE:
+                shutil.rmtree(left)
+        except OSError as error:
+            logging.warning("A copy that was cut off could not be cleared away: %s", type(error).__name__)
+
+
+def put(app, folder, old):
+    """Install `app` into `folder`, in the place of `old` if there is one, and answer where it is. `Refused` says why not."""
+    place = folder / NAME
+    if old and version(old)[1] > version(app)[1]:
+        raise Refused(NEWER, version(old)[0])
+    if not old and os.path.lexists(place):
+        raise Refused(OTHER)
+    work = None
+    try:
+        folder.mkdir(parents=True, exist_ok=True)
+        _tidy(folder)
+        # A folder only this user can look into, under a name nobody can know before: no other install gets in the way of this one.
+        work = Path(tempfile.mkdtemp(prefix=WORK, dir=folder))
+        new = work / NAME
+        copy(app, new)
+        if not (ours(new) and sealed(new)):
+            raise OSError("The copy is not the app")
+        aside = _exchange_open(new, place, old)
+    except (OSError, subprocess.SubprocessError) as error:
+        logging.warning("Howlbox could not be put into its place: %s", type(error).__name__)
+        raise Refused(KEPT) from error
+    finally:
+        if work:
+            shutil.rmtree(work, ignore_errors=True)
+    if aside:
+        _away(aside)
+    return place
