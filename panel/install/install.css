@@ -1,0 +1,99 @@
+/* The installer has no window to be seen: characters, two things and a figure float over whatever lies on the screen. */
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: transparent;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: default;
+}
+
+#air {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.thing {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: var(--side);
+  margin: calc(var(--side) / -2) 0 0 calc(var(--side) / -2);
+  padding: 0;
+  border: 0;
+  background: none;
+  opacity: 0;
+  will-change: transform, opacity;
+  text-align: center;
+}
+
+.thing img {
+  display: block;
+  width: 100%;
+  height: var(--side);
+  pointer-events: none;
+  filter: drop-shadow(0 3px 5px rgb(0 0 0 / .28)) drop-shadow(0 26px 30px rgb(0 0 0 / .38));
+}
+
+.thing span {
+  display: inline-block;
+  margin-top: 8px;
+  font: 500 14px/1.3 -apple-system, 'Inter', sans-serif;
+  color: #fff;
+  text-shadow: 0 0 2px rgb(0 0 0 / .6), 0 1px 6px rgb(0 0 0 / .75), 0 0 18px rgb(0 0 0 / .5);
+}
+
+#why {
+  position: fixed;
+  left: 0;
+  right: 0;
+  margin: 0;
+  font: 500 17px/1.4 -apple-system, 'Inter', sans-serif;
+  color: #fff;
+  text-align: center;
+  text-shadow: 0 0 2px rgb(0 0 0 / .6), 0 1px 6px rgb(0 0 0 / .75), 0 0 18px rgb(0 0 0 / .5);
+  pointer-events: none;
+}
+
+#app {
+  cursor: grab;
+  touch-action: none;
+}
+
+#app.held {
+  cursor: grabbing;
+  z-index: 2;
+}
+
+#app.held span,
+#app:disabled span {
+  opacity: 0;
+}
+
+#app span {
+  transition: opacity .2s ease;
+}
+
+#figure {
+  position: fixed;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.thing:focus,
+#figure:focus {
+  outline: none;
+}
+
+.keys .thing:focus img,
+.keys #figure:focus {
+  outline: 2px solid #fff;
+  outline-offset: 6px;
+  border-radius: 32px;
+}
