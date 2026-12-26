@@ -160,6 +160,14 @@ class Putting(Case):
         self.assertEqual(self.names(), [".Howlbox-ab12cd34", ".Howlbox-backup", "Howlbox.app"])
         self.assertEqual(words(self.applications / ".Howlbox-backup" / "Howlbox.app"), "kept")
 
+    def test_what_somebody_keeps_there_stays_when_the_install_fails_as_well(self):
+        kept = made_up(self.applications / ".Howlbox-backup", "2.0.0", words="kept")
+        os.utime(kept.parent, (time.time() - 7200,) * 2)
+        for why, error in ((place.KEPT, OSError("made up")), (place.STUCK, subprocess.TimeoutExpired("ditto", 30))):
+            with self.subTest(why=why), patch.object(place, "copy", side_effect=error):
+                self.refused(why)
+                self.assertEqual((self.names(), words(kept)), ([".Howlbox-backup"], "kept"))
+
     def meanwhile(self, happens):
         """Install while something `happens` between the first look at what is there and the exchange."""
         def slow(app, new):
