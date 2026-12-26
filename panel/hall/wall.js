@@ -10,7 +10,7 @@ import { heights, neighbour, settled, shown, signed, signers } from './model.js'
 const LABEL = 75;
 /** How long the corridor's size has to stay as it is before the pieces are hung again, in ms. */
 const STAYS = 150;
-const inkOf = (node) => getComputedStyle(node).getPropertyValue('--ink').trim();
+const inkOf = (node) => getComputedStyle(node).getPropertyValue('--piece-rgb').trim();
 
 function hang(piece, text, stepUp) {
   const canvas = el('canvas', { 'aria-hidden': 'true' });
@@ -84,7 +84,7 @@ function keepFitted(corridor, pieces, hanging, place, standing) {
   }).observe(corridor);
 }
 
-/** Fills the corridor and its ruler. `stepUp(index)` is called for the piece the visitor goes up to. */
+/** Fills the corridor and its ruler. `stepUp(index)` is called for the piece the visitor goes up to; `still()` says whether nothing is to move. */
 export function mountWall(corridor, ruler, { pieces, text, still, stepUp, openFolder }) {
   const hanging = pieces.map((piece, index) => hang(piece, text, () => stepUp(index)));
   const nodes = hanging.map((piece) => piece.node);
@@ -98,7 +98,7 @@ export function mountWall(corridor, ruler, { pieces, text, still, stepUp, openFo
     nodes.forEach((node, place) => node.classList.toggle('lit', place === index));
     marks.forEach((key, place) => mark(key, 'aria-current', place === index ? 'true' : null));
   };
-  const goTo = (index, behavior = still ? 'instant' : 'smooth') => {
+  const goTo = (index, behavior = still() ? 'instant' : 'smooth') => {
     bound = index;
     nodes[index]?.scrollIntoView({ behavior, inline: 'center', block: 'nearest' });
     light(index);
@@ -109,7 +109,7 @@ export function mountWall(corridor, ruler, { pieces, text, still, stepUp, openFo
     return key;
   });
 
-  corridor.append(el('div', { class: 'entry' }, el('p', { class: 'lid', text: text.lid }), el('p', { class: 'walk', text: text.walk }),
+  corridor.append(el('div', { class: 'entry' }, el('p', { class: 'lid', text: text.lid }), el('p', { class: 'walk', text: text.walk }), el('p', { class: 'walk', text: text.touch }),
     pieces.length > 0 && el('p', { class: 'count', text: text.count(pieces.length, signers(pieces)) })), ...nodes, place.node);
   ruler.append(...marks);
   keepFitted(corridor, pieces, hanging, place, () => nodes[at]);

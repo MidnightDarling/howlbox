@@ -18,7 +18,7 @@ import packaged
 import panel_aside
 import service
 
-SHARED_READERS = {"alerts", "claude_steps", "claude_views", "claude_way", "desktop_feeds", "feeds", "grok", "languages", "questions", "receipts", "system",
+SHARED_READERS = {"alerts", "claude_steps", "claude_views", "claude_way", "desktop_feeds", "feeds", "grok", "languages", "questions", "receipts", "system", "tones",
                   "usage", "usage_antigravity", "usage_claude", "usage_codex", "usage_grok", "usage_hermes", "vendor_tool"}
 
 
@@ -122,6 +122,22 @@ class Shown(unittest.TestCase):
             shown = packaged.shown(self.folder)
         self.assertEqual(asked, [])
         self.assertEqual(shown["replies"], {"hermes": 1})
+
+    def test_nor_on_the_picture_the_user_gave_their_muse(self):
+        self.connect("Muse")
+        self.note(service.MUSE, "m:a1", True)
+        asked = []
+        with unittest.mock.patch.object(service, "Portrait", lambda: lambda: asked.append(1) or {"picture": "data:"}):
+            shown = packaged.shown(self.folder)
+        self.assertEqual((asked, shown["replies"]), ([], {"muse": 1}))
+
+    def test_nor_on_the_channels_of_the_users_duet(self):
+        self.connect("Claude Duet")
+        self.note(service.DUET, "duet:a1", True)
+        asked = []
+        with unittest.mock.patch.object(service.duet, "looks", lambda: asked.append(1) or {"target": {"icon": "globe"}}):
+            shown = packaged.shown(self.folder)
+        self.assertEqual((asked, shown["replies"]), ([], {"duet": 1}))
 
     def test_an_app_that_is_not_connected_is_not_counted(self):
         self.connect("Claude Code")

@@ -4,6 +4,7 @@ from contextlib import ExitStack
 from pathlib import Path
 import re
 import sys
+import threading
 import unittest
 from unittest.mock import MagicMock, Mock, patch
 
@@ -122,7 +123,7 @@ class WindowHeightTest(unittest.TestCase):
 
     def test_the_lowest_window_is_as_high_as_the_compact_row_the_page_draws(self):
         sheet = (app.PAGE.parent / "styles" / "fold.css").read_text("utf8")
-        row = re.search(r"\.shell\.small \.rail \{[^}]*?\bheight: (\d+)px;[^}]*?border-bottom-width: 0;", sheet)
+        row = re.search(r"\.shell\.small \.rail \{[^}]*?\bheight: (\d+)px;", sheet)
         self.assertIsNotNone(row, "the compact row's height is no longer written where it was")
         above = re.search(r"\.stage:has\(\.shell\.small\) \{[^}]*?\bpadding-top: (\d+)px;", sheet)
         self.assertIsNotNone(above, "the room above the folded panel is no longer written where it was")
@@ -164,12 +165,21 @@ class BridgeTest(unittest.TestCase):
     def test_only_these_requests_can_be_made_from_the_page(self):
         public = sorted(name for name in dir(app.Bridge) if not name.startswith("_"))
         self.assertEqual(public, ["allow", "download", "fit", "hall", "look", "open", "pin", "put_away", "quit", "read", "reading", "refresh", "save", "skip",
-                                  "snapshot", "steps"])
+                                  "snapshot", "steps", "take_back"])
 
     def test_without_real_records_the_page_is_told_to_use_made_up_data(self):
         bridge = app.Bridge()
         self.assertEqual((bridge.snapshot(), bridge.read("c:x"), bridge.reading("c:x"), bridge.open("c:x"), bridge.refresh("ag"), bridge.save({})),
                          (None, None, None, None, None, None))
+        self.assertEqual((bridge.allow("ag"), bridge.take_back("ag")), (None, None))
+
+    def test_the_switch_for_asking_a_vendor_is_passed_on_both_ways(self):
+        live = Mock()
+        live.allow.return_value = live.take_back.return_value = True
+        bridge = app.Bridge(live)
+        self.assertEqual((bridge.allow("ag"), bridge.take_back("ag")), (True, True))
+        live.allow.assert_called_once_with("ag")
+        live.take_back.assert_called_once_with("ag")
 
     def test_a_pin_that_cannot_be_kept_leaves_the_window_as_it_was(self):
         kept = Mock()
@@ -327,6 +337,16 @@ class BridgeTest(unittest.TestCase):
             self.assertIs(bridge.fit(700, app.WIDTH), True)
             self.assertEqual(len(window.sized), 2, "the size it had before is given anew")
             self.assertIs(bridge.fit(124, 357), True, "asked again, it is given")
+
+    def test_the_cross_ends_the_program_which_is_what_its_words_say(self):
+        # Nothing could bring back a panel that was put away, so the key quits; strings.test.js holds its words to that.
+        live, gone = Mock(stopped=threading.Event()), threading.Event()
+        bridge, window = app.Bridge(live), Mock(destroy=Mock(side_effect=gone.set))
+        bridge._attach(window, 900)
+        with patch.object(panel_closing, "ANSWERED", .05):
+            self.assertTrue(bridge.put_away())
+            self.assertTrue(gone.wait(2))
+        self.assertTrue(live.stopped.is_set())
 
 
 class OnScreenTest(unittest.TestCase):

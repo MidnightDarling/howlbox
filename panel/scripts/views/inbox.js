@@ -91,9 +91,12 @@ function groupPart(group, env) {
   return { node, update };
 }
 
-/** Fade the bottom edge of a list only while more of it lies below. Answers what looks whether there is. */
+/** Fade an edge of a list only while more of it lies beyond that edge. Answers what looks whether there is. */
 function watchOverflow(scroll, content) {
-  const check = () => scroll.classList.toggle('more', scroll.scrollHeight - scroll.scrollTop - scroll.clientHeight > 1);
+  const check = () => {
+    scroll.classList.toggle('past', scroll.scrollTop > 1);
+    scroll.classList.toggle('more', scroll.scrollHeight - scroll.scrollTop - scroll.clientHeight > 1);
+  };
   scroll.addEventListener('scroll', check, { passive: true });
   new ResizeObserver(check).observe(content);
   new ResizeObserver(check).observe(scroll);

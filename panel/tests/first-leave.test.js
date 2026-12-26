@@ -2,6 +2,7 @@
 // what its vendor line shows, and what its key sends, when the window answers late.
 
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
 import { mountLeave } from '../first/leave.js';
@@ -32,9 +33,11 @@ function sheetOf(t, app, language = 'en') {
     refused: open,
   });
   const leave = mountLeave(root, within, { text: TEXTS[language], connect: acts.connect, disconnect: acts.disconnect, allow: acts.allow });
-  const line = () => root.querySelector('.ck[role=switch]');
+  // The vendor's line is the last one that can be switched; on a connected app the first is what disconnects it.
+  const switches = () => root.querySelectorAll('.ck[role=switch]');
+  const line = () => switches().at(-1);
   const shows = () => [line().getAttribute('aria-checked'), line().disabled];
-  return { root, asked, acts, leave, open, line, shows, key: () => root.querySelector('.leave-foot button') };
+  return { root, asked, acts, leave, open, line, shows, first: () => switches()[0], key: () => root.querySelector('.leave-foot button') };
 }
 
 test('a vendor line switched on shows it at once, and stays on when the window kept it', async (t) => {
@@ -64,9 +67,11 @@ test('leave given to a connection that was ended since is not shown on the sheet
   const sheet = sheetOf(t, { connected: true, asking: false });
   sheet.open();
   sheet.line().click();
-  sheet.key().click();
+  assert.equal(sheet.key().hidden, true, 'a connected app has no key');
+  sheet.first().click();
+  assert.equal(sheet.root.hidden, true, 'its first check taken away, it is disconnected');
   sheet.open();
-  assert.equal(sheet.key().textContent, TEXTS.en.connect);
+  assert.deepEqual([sheet.key().hidden, sheet.key().textContent], [false, TEXTS.en.connect]);
   sheet.asked[0].answer(kept(true, true));
   await settled();
   sheet.asked[1].answer(kept(false, false));
@@ -106,13 +111,22 @@ test('a sheet that is put away gives the focus it held back to the name it was o
   const [name, elsewhere] = [document.createElement('button'), document.createElement('button')];
   document.body.append(name, elsewhere);
   sheet.leave.show({ id: 'ag', label: 'Antigravity', usage: 'asks', connected: true, asking: false }, 0, name);
-  assert.equal(document.activeElement, sheet.key(), 'opened, its key has the focus');
+  assert.equal(document.activeElement, sheet.first(), 'opened, its first check has the focus');
   sheet.leave.hide();
   assert.equal(document.activeElement, name);
   sheet.leave.show({ id: 'ag', label: 'Antigravity', usage: 'asks', connected: true, asking: false }, 0, name);
   elsewhere.focus();
   sheet.leave.hide();
   assert.equal(document.activeElement, elsewhere, 'a press somewhere else keeps the focus where it went');
+});
+
+test('the sheet is named after the app it is about, for a reader of the screen', (t) => {
+  const { root, leave } = sheetOf(t, {});
+  assert.equal(root.querySelectorAll(`[id=${root.getAttribute('aria-labelledby')}]`).length, 1, 'its name is on it');
+  for (const label of ['Antigravity', 'ChatGPT']) {
+    leave.show({ id: 'ag', label, usage: 'asks', connected: false, asking: false }, 0, null);
+    assert.equal(root.querySelector(`[id=${root.getAttribute('aria-labelledby')}]`).textContent, label);
+  }
 });
 
 test('an app with both local records and a vendor tool shows both lines and lets the vendor line be switched', async (t) => {
@@ -124,17 +138,14 @@ test('an app with both local records and a vendor tool shows both lines and lets
   assert.deepEqual(sheet.shows(), ['true', false]);
 });
 
-test('the leave for Claude says that the steps on the way to a reply are read, and that of no other app does', (t) => {
-  const STEPS = { 'zh-CN': '步骤', en: 'steps', de: 'Schritte' };
-  for (const [language, word] of Object.entries(STEPS)) {
-    for (const [id, says] of [['claude', true], ['gpt', false], ['ag', false], ['grok', false], ['hermes', false]]) {
-      const sheet = sheetOf(t, { id, label: id, usage: 'here', connected: false, asking: false }, language);
-      sheet.open();
-      const [replies, usage] = sheet.root.querySelectorAll('.leave-what').map((line) => line.children[1].textContent);
-      assert.equal(replies.includes(word), says, `${language}, ${id}: ${replies}`);
-      assert.ok(usage, 'its usage has a line as well');
-    }
+test('a leave says in a few words that replies are read and usage is shown; that the steps of Claude are read as well stands on the privacy page', (t) => {
+  for (const [language, text] of Object.entries(TEXTS)) {
+    const sheet = sheetOf(t, { id: 'claude', label: 'claude', usage: 'here', connected: false, asking: false }, language);
+    sheet.open();
+    assert.deepEqual(sheet.root.querySelectorAll('.leave-what').map((line) => line.children[1].textContent), [text.replies, text.usageHere]);
   }
+  const privacy = readFileSync(new URL('../../PRIVACY.md', import.meta.url), 'utf8');
+  assert.match(privacy, /Of Claude Code, the web panel also reads the steps between what you wrote and the answer\./);
 });
 
 test('the leave for Grok names Grok Bot, whose records are read, and does not promise what was said in a terminal', (t) => {
@@ -152,18 +163,28 @@ test('the leave for Grok names Grok Bot, whose records are read, and does not pr
     const [replies, here, asks] = says('grok');
     assert.deepEqual([replies, here].map((what) => what.includes('Grok Bot')), [true, true]);
     assert.equal(asks, text.usageAsks);
+    assert.equal(says('muse')[0], text.read.muse.replies);
+    assert.equal(says('muse').at(-1), text.usagePlans.muse.line);
+    assert.ok(text.usagePlans.muse.tip.includes('muse.ai'), 'it says where the sign-in is');
+    assert.notEqual(text.read.muse.replies, text.replies, 'of Muse it is the main chat alone, with its name and picture');
   }
 });
 
-test('the line on the sheet of Hermes names the plan that is asked for, and says that others may share it', (t) => {
+test('the line on the sheet of Hermes names the plan that is asked for, and every line that goes online says so', (t) => {
   const { root, leave } = sheetOf(t, { id: 'hermes', label: 'Hermes' });
   leave.show({ id: 'hermes', label: 'Hermes', usage: 'asks', connected: false, asking: false }, 0, null);
   // A stand-in tells its own text only, so the words of all its parts are put together.
   const words = (node) => [node.textContent, ...node.children.map(words)].join(' ');
   const said = () => words(root.querySelector('.leave-lines'));
-  assert.match(said(), /Have hermes ask for the usage of a Kimi plan/);
-  assert.doesNotMatch(said(), /vendor's own tool/);
+  assert.match(said(), /Show Kimi usage, online/);
+  assert.doesNotMatch(said(), /live usage/);
   leave.show({ id: 'ag', label: 'Antigravity', usage: 'asks', connected: false, asking: false }, 0, null);
-  assert.match(said(), /Ask its vendor's own tool for the usage/);
-  for (const text of Object.values(TEXTS)) assert.match(text.usagePlans.hermes.tip, /Kimi/);
+  assert.match(said(), /Show live usage, online/);
+  for (const text of Object.values(TEXTS)) {
+    assert.match(text.usagePlans.hermes.line, /Kimi/);
+    for (const line of [text.usageAsks, text.usagePlans.hermes.line, text.usagePlans.muse.tip]) assert.match(line, /联网|連網|online/i);
+  }
+  assert.equal(root.querySelectorAll('.tt').length, 0, 'a line that says it all has nothing under the pointer');
+  leave.show({ id: 'muse', label: 'Muse', usage: 'asks', connected: false, asking: false }, 0, null);
+  assert.deepEqual(root.querySelectorAll('.tt').map((tip) => tip.textContent), [TEXTS.en.usagePlans.muse.tip], 'and that of Muse says there that it goes online');
 });

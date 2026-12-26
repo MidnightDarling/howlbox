@@ -154,6 +154,17 @@ class LeaveTakenBack(Case):
         panel.allow("ag")
         self.assertEqual(self.shown(panel), [], "connected and allowed again, it starts from nothing")
 
+    def test_switching_the_asking_off_drops_it_as_well_and_leaves_the_app_connected(self):
+        self.settings(**LEAVE)
+        self.told(window(27.0))
+        panel = self.panel(Tool())
+        self.assertEqual(self.shown(panel), [27.0])
+        panel.take_back("ag")
+        self.assertFalse(self.file.exists(), "at once, not with the next look")
+        self.assertEqual(panel.on_file()["visible"], [NAME])
+        self.assertEqual(self.shown(panel), [])
+        self.assertEqual(self.shown(self.panel(Tool())), [], "and the start after that has nothing of it")
+
     def test_disconnecting_it_on_the_first_run_does_the_same(self):
         self.settings(**LEAVE)
         self.told(window(27.0))
@@ -277,6 +288,29 @@ class Asking(unittest.TestCase):
         clock[0] = 100.0
         asked.get()
         self.assertEqual(len(calls), 2, "and from then on as seldom as before")
+
+    def test_an_answer_had_in_another_way_counts_as_one_and_outdoes_a_question_under_way(self):
+        clock, calls, go = [0.0], [], threading.Event()
+
+        def reader():
+            calls.append(1)
+            go.wait(5)
+            raise OSError
+        asked = panel_asking.Asked(reader, every=300, soonest=15, clock=lambda: clock[0])
+        asked.get()
+        clock[0] = 5.0
+        asked.take((7,), asked.turn)
+        go.set()
+        end = time.time() + 5
+        while asked._asking:
+            self.assertLess(time.time(), end)
+            time.sleep(.01)
+        self.assertFalse(asked.failed_with(OSError), "that question was put before the answer was had")
+        clock[0] = 304.0
+        self.assertEqual((asked.get(), len(calls)), ((7,), 1), "the next one is due as if this had been asked for")
+        asked.forget()
+        asked.take((8,), asked.turn - 1)
+        self.assertEqual(asked._answer, (), "the leave went in between")
 
 
 class File(Case):

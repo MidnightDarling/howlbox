@@ -11,6 +11,7 @@ import app
 import panel_closing
 import panel_gallery
 import panel_hall as hall
+import panel_keys
 
 SCREEN = Mock(x=0, y=0, width=1440, height=900)
 
@@ -34,7 +35,9 @@ class Visit(unittest.TestCase):
         self.closed = []
         self.room.events.closed.__iadd__ = lambda event, handler: self.closed.append(handler) or event
         self.webview = Mock(screens=[SCREEN], create_window=Mock(return_value=self.room))
-        for patched in (patch.dict(sys.modules, webview=self.webview), patch.object(panel_closing, "ANSWERED", 0)):
+        # What Tab reaches is asked of the system's web engine, and there is none here.
+        for patched in (patch.dict(sys.modules, webview=self.webview), patch.object(panel_closing, "ANSWERED", 0),
+                        patch.object(panel_keys, "watch")):
             patched.start()
             self.addCleanup(patched.stop)
         self.gone = []
@@ -147,6 +150,20 @@ class Pieces(unittest.TestCase):
             with patch.object(panel_gallery, "search", return_value=[]) as search:
                 hall.HallBridge("en", theirs, None, None).hall()
             search.assert_called_once_with(theirs)
+
+    def test_two_of_ours_hang_first_and_the_others_follow_as_they_came(self):
+        ours = [{"id": name, "theirs": False} for name in ("a", *reversed(hall.FIRST), "b")]
+        # A piece of the user's own that bears one of those names does not lead.
+        pieces = [*ours, {"id": hall.FIRST[0] + "+", "theirs": True}, {"id": hall.FIRST[1], "theirs": True}]
+        hanging = hall.hung(pieces)
+        self.assertEqual([(piece["id"], piece["theirs"]) for piece in hanging],
+                         [(hall.FIRST[0], False), (hall.FIRST[1], False), ("a", False), ("b", False), (hall.FIRST[0] + "+", True), (hall.FIRST[1], True)])
+        self.assertEqual([piece["id"] for piece in pieces[:4]], ["a", *reversed(hall.FIRST), "b"], "the list that was given is left as it was")
+
+    def test_the_pieces_that_hang_first_are_in_our_gallery(self):
+        with patch.object(panel_gallery, "search", side_effect=lambda theirs: panel_gallery.gallery(panel_gallery.OWN)):
+            hanging = hall.HallBridge("en", False, None, None).hall()["pieces"]
+        self.assertEqual(tuple(piece["id"] for piece in hanging[:len(hall.FIRST)]), hall.FIRST)
 
 
 class Folder(unittest.TestCase):

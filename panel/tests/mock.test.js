@@ -31,11 +31,11 @@ function arrivals(code) {
 const shape = (state) => state.replies.map((reply) => [reply.id, reply.app, reply.thread, reply.at, reply.unread, reply.full !== null]);
 
 test('the made-up data speaks every language the panel speaks', () => {
-  assert.deepEqual(CODES, ['zh-CN', 'en', 'de']);
+  assert.deepEqual(CODES, ['zh-CN', 'zh-TW', 'en', 'de']);
   for (const code of CODES) {
     const state = snapshot(NOW, code);
     assert.equal(state.settings.language, code);
-    for (const reply of state.replies) assert.ok(reply.title && reply.body, `${code}: ${reply.id} has a title and first words`);
+    for (const reply of state.replies) assert.ok(reply.title && (reply.body || reply.news), `${code}: ${reply.id} has a title and first words`);
   }
 });
 
@@ -51,15 +51,14 @@ test('the English and the German made-up data hold no Chinese', () => {
   assert.ok(words(snapshot(NOW, 'zh-CN')).some((text) => HAN.test(text)), 'the Chinese one is in Chinese');
 });
 
-test('the three languages tell the same story', () => {
+test('every language tells the same story', () => {
   const [first, ...rest] = CODES.map((code) => snapshot(NOW, code));
   for (const other of rest) {
     assert.deepEqual(shape(other), shape(first));
     assert.deepEqual(Object.keys(other.usage), Object.keys(first.usage));
   }
   const counts = CODES.map((code) => arrivals(code).map((reply) => reply.app));
-  assert.deepEqual(counts[1], counts[0]);
-  assert.deepEqual(counts[2], counts[0]);
+  for (const other of counts) assert.deepEqual(other, counts[0]);
 });
 
 test('without a language, or with one the panel does not speak, the made-up data is in Chinese as before', () => {
@@ -70,9 +69,9 @@ test('without a language, or with one the panel does not speak, the made-up data
   assert.equal(arrival(0, NOW).title, arrival(0, NOW, 'zh-CN').title);
 });
 
-test('the made-up data shows only the five apps we use ourselves', () => {
+test('the made-up data shows only the seven apps we use ourselves', () => {
   // In the order the panel shows them in (panel_prefs.py).
-  const ours = ['claude', 'gpt', 'ag', 'grok', 'hermes'];
+  const ours = ['claude', 'duet', 'gpt', 'ag', 'grok', 'hermes', 'muse'];
   for (const code of CODES) {
     const state = snapshot(NOW, code);
     assert.deepEqual(state.apps.map((app) => app.id), ours);
@@ -83,15 +82,15 @@ test('the made-up data shows only the five apps we use ourselves', () => {
 
 test('the made-up data shows the usage of every app that has any, and only where a switch was needed is one pressed already', () => {
   const { usage, usageAllowed } = snapshot(NOW, 'en');
-  assert.deepEqual(Object.keys(usage).sort(), ['ag', 'claude', 'gpt', 'grok', 'hermes']);
+  assert.deepEqual(Object.keys(usage).sort(), ['ag', 'claude', 'gpt', 'grok', 'hermes', 'muse']);
   assert.deepEqual(usage.grok.windows.map((window) => window.kind), ['seven_day'], 'Grok Bot writes down its week and nothing else');
   assert.deepEqual([usage.grok.days, usage.grok.onRequest, usageAllowed.grok], [null, false, true]);
   // The week of a single model, Antigravity's limits and those of the plan behind Hermes are known to the vendor's tool alone.
-  assert.deepEqual(Object.keys(usage).filter((app) => usage[app].onRequest).sort(), ['ag', 'claude', 'hermes']);
+  assert.deepEqual(Object.keys(usage).filter((app) => usage[app].onRequest).sort(), ['ag', 'claude', 'hermes', 'muse']);
 });
 
 test('Claude has the week of a single model under its own', () => {
-  for (const [code, week] of [['en', 'Fable, this week'], ['de', 'Fable, diese Woche'], ['zh-CN', 'Fable 本周']]) {
+  for (const [code, week] of [['en', 'Fable, this week'], ['de', 'Fable, diese Woche'], ['zh-CN', 'Fable 本周'], ['zh-TW', 'Fable 本週']]) {
     const claude = cards(snapshot(NOW, code), NOW, stringsFor(code)).find((card) => card.app.id === 'claude');
     assert.equal(claude.more.at(-1).label, week);
   }

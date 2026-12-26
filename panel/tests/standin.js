@@ -111,6 +111,9 @@ class Node {
   /** Put `node` in front of this one. */
   before(node) { this.parent.insertBefore(node, this); }
 
+  /** Put `node` behind this one. */
+  after(node) { this.parent.insertBefore(node, this.parent.children[this.parent.children.indexOf(this) + 1] ?? null); }
+
   prepend(...nodes) {
     const kept = this.children.filter((child) => !nodes.includes(child));
     this.children = [];
@@ -133,7 +136,7 @@ class Node {
 
   /** A press, as the page would have it: a control that is disabled does not answer. */
   click() {
-    if (!this.disabled) for (const listener of this.listeners.get('click') ?? []) listener({ target: this });
+    if (!this.disabled) for (const listener of this.listeners.get('click') ?? []) listener({ target: this, stopPropagation() {}, preventDefault() {} });
   }
 
   contains(node) {
@@ -170,6 +173,9 @@ class Node {
 
   matches(selector) { return isNamed(this, selector); }
 
+  /** The nearest of this element and those it stands in that a selector names. */
+  closest(selector) { return isNamed(this, selector) ? this : (this.parent?.closest?.(selector) ?? null); }
+
   /** Every element under this one that a selector names. */
   querySelectorAll(selector) {
     const under = (node) => node.children.flatMap((child) => [child, ...under(child)]);
@@ -194,5 +200,6 @@ export function page() {
   made.documentElement = new Node('html', made);
   made.body = new Node('body', made);
   made.documentElement.append(made.body);
+  made.querySelector = (selector) => made.documentElement.querySelector(selector);
   return made;
 }

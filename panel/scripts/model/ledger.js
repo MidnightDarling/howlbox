@@ -42,14 +42,14 @@ export const hasLedger = (entry) => isRecord(entry?.ledger) && took(entry.ledger
  */
 function lines(all, given, compacting, words, short) {
   const line = (sum) => ({
-    name: sum.name, in: short.format(sum.given), out: short.format(sum.out), cached: sum.given ? `${fromCache(sum)}%` : '—', ...(sum.tip ? { tip: sum.tip } : {}),
+    name: sum.name, in: short.format(sum.given), out: short.format(sum.out), cached: sum.given ? `${fromCache(sum)}%` : '—',
   });
   const models = (Array.isArray(given) ? given : [])
     .map((raw) => ({ ...took(raw), name: typeof raw?.name === 'string' && raw.name ? raw.name : words.unnamedModel }))
     .filter((model) => model.steps);
   const fit = models.length > LINES ? models.slice(0, LINES - 1) : models;
   const rest = models.slice(fit.length);
-  const itself = { ...took(compacting), name: words.compacting, tip: words.compactingTip };
+  const itself = { ...took(compacting), name: words.compacting };
   const shown = [...fit, ...(rest.length ? [{ ...together(rest), name: words.moreModels(rest.length) }] : []), ...(itself.steps ? [itself] : [])];
   const percents = shares(shown);
   return [

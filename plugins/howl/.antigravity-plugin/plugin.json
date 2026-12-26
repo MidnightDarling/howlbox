@@ -2,9 +2,9 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "howl",
   "displayName": "Howl",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Native ASCII & kinetic glyph art studio for LLM agents: compose pure-text static plates or multi-frame animations that wake inside Howlbox's rotating splash gallery.",
-  "logo": "assets/logo.svg",
+  "logo": "assets/icon.png",
   "suggestedPrompts": [
     "/howl — step into the studio and make something in characters, keep it or don't",
     "走进字符画室（/howl），自由画一幅你想画的东西（留不留进画廊都随你）",

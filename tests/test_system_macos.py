@@ -15,6 +15,7 @@ from unittest.mock import patch
 
 import desktop_feeds
 import feeds
+import first_place
 import languages
 from sign_in import NotInstalled, OPTION, SwitchedOff
 import system
@@ -57,13 +58,15 @@ class Folders(unittest.TestCase):
                 contents.mkdir(parents=True)
                 (contents / "Info.plist").write_bytes(damaged)
                 with patch.object(mac, "_app_folders", return_value=[contents.parent.parent, shared, own]):
-                    self.assertEqual(mac.app_files(), [codex, None, claude, None, None])
+                    self.assertEqual(mac.app_files(), [codex, None, claude, None, None, None, None])
             antigravity = self.bundle(own, "Antigravity", "com.google.antigravity")
             hermes = self.bundle(own, "Hermes", "any.identifier")
             # Grok is recognised by the identifier of its desktop app, not the browser or terminal version.
             self.bundle(shared, "Grok Bot", "ai.example.other")
             grok = self.bundle(own, "Grok Bot", "com.anysphere.sand")
-            self.assertEqual(mac.app_files(), [codex, antigravity, claude, hermes, grok])
+            muse = self.bundle(shared, "Muse", "com.meta.endo")
+            duet = self.bundle(own, "Claude Duet", "com.anthropic.aibo.macOS")
+            self.assertEqual(mac.app_files(), [codex, antigravity, claude, hermes, grok, muse, duet])
             self.assertEqual(len(mac.app_files()), len(feeds.NAMES))
 
     def test_hermes_records_are_found_where_each_system_keeps_them(self):
@@ -113,6 +116,34 @@ class Folders(unittest.TestCase):
         mac.set_startup(False)
         self.assertEqual(sorted(p.name for p in agents.iterdir()), [other.name])
         self.assertEqual(mac.current_startup(), "")
+
+    def run_aside(self, first):
+        """The packaged app at work from the passing place macOS gives a download, with its `first` place as the system tells it."""
+        self.app_in(self.home / "AppTranslocation/11111111/d", writable=False)
+        asked = patch.object(first_place, "_asked", lambda app: first)
+        asked.start()
+        self.addCleanup(asked.stop)
+
+    def test_an_app_in_applications_that_macos_runs_from_a_passing_place_starts_at_sign_in_from_applications(self):
+        # This is how one runs that still bears the browser's mark, as when our installer could not take it off.
+        self.run_aside(self.home / "Applications/Howlbox.app")
+        mac.set_startup(True)
+        entry = plistlib.loads((self.home / "Library/LaunchAgents" / (mac.LABEL + ".plist")).read_bytes())
+        self.assertEqual(entry["ProgramArguments"], [str(self.home / "Applications/Howlbox.app/Contents/MacOS/Howlbox"), OPTION])
+
+    @unittest.skipIf(sys.platform == "win32", "this account may not make links there")
+    def test_applications_is_known_however_the_system_writes_it(self):
+        (self.home / "Applications/Howlbox.app").mkdir(parents=True)
+        (self.home / "another way").symlink_to(self.home / "Applications")
+        self.run_aside(self.home / "another way/Howlbox.app")
+        self.assertFalse(mac.not_installed())
+
+    def test_a_download_that_was_never_moved_is_still_refused(self):
+        for first in (self.home / "Downloads/Howlbox.app", Path("/Volumes/Howlbox/Howlbox.app"), None):
+            with self.subTest(first=first):
+                self.run_aside(first)
+                with self.assertRaises(NotInstalled):
+                    mac.set_startup(True)
 
     def test_from_source_the_entry_names_no_app_it_belongs_to(self):
         mac.set_startup(True)
@@ -218,10 +249,21 @@ class Commands(unittest.TestCase):
         self.assertEqual([command for command, _ in seen], [
             ["/usr/bin/open", "-b", "com.openai.codex"], ["/usr/bin/open", "-b", "com.google.antigravity"],
             ["/usr/bin/open", "-b", "com.anthropic.claudefordesktop"], ["/usr/bin/open", "-a", "Hermes"],
-            ["/usr/bin/open", "-b", "com.anysphere.sand"]])
+            ["/usr/bin/open", "-b", "com.anysphere.sand"],
+            ["/usr/bin/open", "-b", "com.meta.endo"],
+            ["/usr/bin/open", "-b", "com.anthropic.aibo.macOS"]])
         seen, runner = self.run_with(returncode=1)
         with runner, self.assertRaises(FileNotFoundError):
             mac.foreground(2)
+
+    def test_a_link_can_be_handed_to_one_app(self):
+        seen, runner = self.run_with()
+        with runner:
+            mac.open_in(feeds.NAMES.index("Claude Duet"), "https://claude.ai/duet/chan_1")
+        self.assertEqual(seen[0][0], ["/usr/bin/open", "-b", "com.anthropic.aibo.macOS", "https://claude.ai/duet/chan_1"])
+        seen, runner = self.run_with(returncode=1)
+        with runner, self.assertRaises(OSError):
+            mac.open_in(feeds.NAMES.index("Claude Duet"), "https://claude.ai/duet/chan_1")
 
     def test_links_open_or_report_a_missing_handler(self):
         seen, runner = self.run_with()

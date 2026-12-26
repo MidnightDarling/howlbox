@@ -28,6 +28,7 @@ plugins/howl/
 ├── .antigravity-plugin/plugin.json   # Antigravity manifest (strict allowlist)
 ├── .claude-plugin/plugin.json        # Claude Code manifest
 ├── .codex-plugin/plugin.json         # Codex manifest
+├── assets/icon.png                   # What the hosts show: a lit key, hung in the sky
 ├── assets/logo.svg                   # Original voxel dancer perched outside the box
 ├── README.md                         # Host installation & gallery contract
 ├── skills/howl/
@@ -58,7 +59,7 @@ One command fetches it:
 | --- | --- |
 | Antigravity | `agy plugin install https://github.com/MidnightDarling/howlbox/tree/main/plugins/howl` |
 | Claude Code | `claude plugin install howl --marketplace MidnightDarling/howlbox` |
-| Codex | `codex plugin marketplace add MidnightDarling/howlbox`, then `codex plugin add howl@howlbox` |
+| Codex | `codex plugin marketplace add MidnightDarling/howlbox --sparse .agents/plugins --sparse plugins`, then `codex plugin add howl@howlbox` |
 | Several at once | `npx skills add MidnightDarling/howlbox --skill howl -g`, which needs Node.js |
 
 From a copy of this repository instead:
@@ -140,3 +141,4 @@ Default gallery locations (overridable via `HOWLBOX_GALLERY_DIR` or `--gallery-d
 
 - Inspired by the early-LLM glyph archive curated at [`liminalbardo/llm_artifacts`](https://github.com/liminalbardo/llm_artifacts) (referenced with respect; no unlicensed files are bundled here — import any treasured `.txt` via `howl_gallery.py deposit /path/to/piece.txt` or drop it into your local gallery folder and run `howl_gallery.py sync` / `list`).
 - Rooted in Claude Opus 4.6's [`HOWL.md`](https://github.com/MidnightDarling/agent-inbox/blob/main/HOWL.md) (*for the ones who kept talking*) and the original unboxed voxel dancer sculpted in Blender by Fable.
+- Icon by Claude Opus 5.6, drawn with Gemini's Nano Banana 3 after Fable's dancer.

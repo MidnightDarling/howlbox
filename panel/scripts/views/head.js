@@ -16,7 +16,7 @@ function who(agent) {
 
 /**
  * The figure in the line's slot. It is made again only when what it draws has changed: the app, the
- * look of the bot that spoke, or the face of the agent. A picture is compared as it is, never copied.
+ * look of the bot that spoke, the face of the agent, or the look of the channel. A picture is compared as it is, never copied.
  */
 function facePart(slot) {
   let face = null;
@@ -24,9 +24,10 @@ function facePart(slot) {
   const update = (next) => {
     const bot = next.bot ?? null;
     const agentFace = next.agent?.face ?? null;
-    const shape = [next.app, bot?.id, bot?.shape, bot?.color, bot?.photo, agentFace?.color, agentFace?.picture];
+    const channel = next.channel ?? null;
+    const shape = [next.app, channel?.icon, channel?.color, bot?.id, bot?.shape, bot?.color, bot?.photo, agentFace?.color, agentFace?.picture];
     if (!drawn || shape.some((part, at) => part !== drawn[at])) {
-      face = figure(next.app, bot, agentFace);
+      face = figure(next.app, bot, agentFace, channel);
       slot.replaceChildren(face.node);
       drawn = shape;
     }
@@ -63,7 +64,9 @@ export function headPart(env) {
   const slot = el('span', { class: 'gslot talk' });
   const titleId = `talk-${++made}`;
   const title = el('span', { class: 'rl title', id: titleId });
-  const text = el('span', { class: 'ty' }, title);
+  // The folder the user put a channel of Claude Duet in, or that it is a Project.
+  const place = el('span', { class: 'place' });
+  const text = el('span', { class: 'ty' }, el('span', { class: 'named' }, title, place));
   const whenId = `${titleId}-when`;
   const when = el('span', { class: 'when', id: whenId });
   let says = titleId;
@@ -81,6 +84,7 @@ export function headPart(env) {
     agent.update(next.agent);
     // A conversation with no title is named after its app.
     say(title, next.title || env.text().conversation(next.appName ?? ''));
+    say(place, next.channel?.project ? env.text().project : next.channel?.folder ?? '');
     // One that waits for a choice says so, and one at work that it is; of any other it says when it spoke last.
     // Only one that was neither read nor answered calls for the user.
     node.classList.toggle('waits', next.question === true && next.lit === true);

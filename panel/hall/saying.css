@@ -1,0 +1,63 @@
+/* What is said as the hall is entered (saying.js). Each word comes out of a hum: the bars of its letters have run
+   together, as the typeface draws a signal that bleeds, and part into letters. The last two words go on a little after
+   they have come, as the line says of them. Leaving, the line runs together again. */
+.saying {
+  grid-row: 2;
+  align-self: center;
+  justify-self: center;
+  z-index: 1;
+  margin: 0;
+  padding: 0 48px 52px;
+  font: 400 40px/1.5 var(--font-name);
+  font-variation-settings: 'BLED' 0, 'SCAN' -24;
+  letter-spacing: .04em;
+  /* Said in capitals; a reader of the screen is given the words as they are written. */
+  text-transform: uppercase;
+  text-align: center;
+  text-wrap: balance;
+  color: rgb(var(--piece-rgb));
+  pointer-events: none;
+  transition: opacity .64s ease;
+}
+
+.saying > span {
+  display: inline-block;
+  animation: saying-comes .9s var(--glide) calc(.4s + var(--at, 0ms)) both;
+}
+
+.saying > span:nth-last-child(-n + 2) {
+  animation-name: saying-goes-on;
+  animation-duration: 1.4s;
+}
+
+.saying.gone { opacity: 0; }
+
+.saying.gone > span {
+  animation: saying-leaves .64s ease-in both;
+}
+
+/* The pieces wait in the dark while the line is said: they are dark at once, and come slowly. A press that hurries the
+   line must not also open the piece that hangs unseen under the pointer, so they cannot be pressed meanwhile. */
+.corridor, .ruler { transition: opacity .7s ease; }
+.room[data-saying] .corridor, .room[data-saying] .ruler { opacity: 0; pointer-events: none; transition: none; }
+
+@keyframes saying-comes {
+  from { opacity: 0; font-variation-settings: 'BLED' 100, 'SCAN' -24; }
+  30% { opacity: 1; }
+  to { opacity: 1; font-variation-settings: 'BLED' 0, 'SCAN' -24; }
+}
+
+@keyframes saying-goes-on {
+  0% { opacity: 0; font-variation-settings: 'BLED' 100, 'SCAN' -24; }
+  16% { opacity: 1; }
+  46% { opacity: 1; font-variation-settings: 'BLED' 0, 'SCAN' -24; }
+  62% { font-variation-settings: 'BLED' 30, 'SCAN' -24; }
+  76% { font-variation-settings: 'BLED' 0, 'SCAN' -24; }
+  88% { font-variation-settings: 'BLED' 14, 'SCAN' -24; }
+  100% { opacity: 1; font-variation-settings: 'BLED' 0, 'SCAN' -24; }
+}
+
+@keyframes saying-leaves {
+  from { font-variation-settings: 'BLED' 0, 'SCAN' -24; }
+  to { font-variation-settings: 'BLED' 100, 'SCAN' -24; }
+}

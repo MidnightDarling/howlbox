@@ -2,7 +2,7 @@
 
 These run only when HOWLBOX_APP names a built app; build_macos.py sets it, and HOWLBOX_DMG for the disk image:
 
-    HOWLBOX_APP=dist/Howlbox.app HOWLBOX_DMG=dist/Howlbox-2.0.0-arm64.dmg panel/.venv/bin/python -B -m unittest -v tests.test_macos_app
+    HOWLBOX_APP=dist/Howlbox.app HOWLBOX_DMG=dist/Howlbox-2.1.0-arm64.dmg panel/.venv/bin/python -B -m unittest -v tests.test_macos_app
 
 HOWLBOX_KIND, if set, is the kind of Mac the app was built for (arm64, x86_64 or universal2).
 
@@ -24,6 +24,7 @@ import unittest
 
 import alerts
 import build_macos
+import disk_window
 import feeds
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -32,7 +33,7 @@ DMG = Path(os.environ["HOWLBOX_DMG"]).resolve() if os.environ.get("HOWLBOX_DMG")
 KIND = os.environ.get("HOWLBOX_KIND")
 # The processors an app for each kind of Mac runs on, as `lipo` names them.
 PROCESSORS = {"arm64": {"arm64"}, "x86_64": {"x86_64"}, "universal2": {"arm64", "x86_64"}}
-SHARED = {"alerts", "claude_steps", "claude_views", "claude_way", "desktop_feeds", "feeds", "grok", "languages", "questions", "receipts", "system",
+SHARED = {"alerts", "claude_steps", "claude_views", "claude_way", "desktop_feeds", "feeds", "grok", "languages", "questions", "receipts", "system", "tones",
           "system_macos", "usage", "usage_antigravity", "usage_claude", "usage_codex", "usage_grok", "usage_hermes", "vendor_tool"}
 # The first bytes of a program or library for a Mac, of one kind of processor or of several.
 MACH_O = {bytes.fromhex(magic) for magic in ("cffaedfe", "cefaedfe", "cafebabe", "cafebabf")}
@@ -91,6 +92,9 @@ class InsideTheApp(unittest.TestCase):
     def test_what_draws_the_window_can_be_loaded(self):
         self.assertEqual(self.report["window"], {"webview": True, "webview.platforms.cocoa": True})
 
+    def test_in_a_folder_that_can_be_written_it_starts_the_panel_and_not_its_installer(self):
+        self.assertEqual((self.report["installer"], self.source["installer"]), (False, False))
+
     def test_every_piece_of_the_gallery_hangs(self):
         self.assertTrue(self.report["pieces"])
         self.assertEqual(self.report["pieces"], self.source["pieces"])
@@ -119,7 +123,7 @@ class InsideTheApp(unittest.TestCase):
     def test_the_marks_the_style_sheet_names_are_in_the_app(self):
         sheet = (self.resources / "panel" / "styles" / "marks.css").read_text("utf8")
         named = set(re.findall(r"url\(\.\./app-marks/([\w-]+\.png)\)", sheet))
-        self.assertEqual(len(named), 5)
+        self.assertIn("claude.png", named)
         self.assertEqual({path.name for path in (self.resources / "panel" / "app-marks").iterdir()}, named)
 
     def test_the_folder_for_a_users_own_marks_is_not_in_the_app(self):
@@ -202,7 +206,7 @@ class WhatWasThereBefore(unittest.TestCase):
     def test_history_and_settings_of_an_earlier_install_load_as_they_do_from_source(self):
         self.keep("settings.json", {"pos": [40, 60], "compact": False, "pinned": False, "rows": 5, "sound": True, "volume": 30,
                                     "tones": ["off", "water", "glass", "drum", "glass", "flute", "pulse"],
-                                    "visible": [*feeds.NAMES, "ZCode", "Kimi"], "sync_reads": False, "language": "zh-CN"})
+                                    "visible": [*feeds.NAMES[:5], "ZCode", "Kimi"], "sync_reads": False, "language": "zh-CN"})
         source, app = self.both()
         self.assertEqual(app, source)
         self.assertEqual(app["connected"], ["gpt", "ag", "claude", "hermes", "grok"])
@@ -275,6 +279,14 @@ class TheDiskImage(unittest.TestCase):
         self.assertEqual({path.name for path in self.mounted.iterdir() if not path.name.startswith(".")}, {APP.name, "Applications"})
         self.assertEqual(os.readlink(self.mounted / "Applications"), "/Applications")
 
+    def test_its_window_opens_with_our_layout_and_the_picture_the_layout_names_is_there(self):
+        self.assertEqual((self.mounted / ".DS_Store").read_bytes(), disk_window.layout(build_macos.NAME, APP.name))
+        self.assertEqual((self.app / "Contents" / "Resources" / "window.png").read_bytes(), disk_window.PICTURE.read_bytes())
+
+    def test_nothing_hidden_lies_on_it_that_the_finder_would_show_to_whoever_shows_hidden_files(self):
+        # The Finder never shows .DS_Store itself. Anything else hidden would stand in the window, over the picture.
+        self.assertEqual({path.name for path in self.mounted.iterdir() if path.name.startswith(".")}, {".DS_Store"})
+
     def test_the_app_on_it_is_the_app_that_was_built_with_its_seal_whole(self):
         seal = Path("Contents") / "_CodeSignature" / "CodeResources"
         self.assertEqual((self.app / seal).read_bytes(), (APP / seal).read_bytes())
@@ -287,6 +299,9 @@ class TheDiskImage(unittest.TestCase):
         self.assertEqual({name for name, place in report["places"].items() if not place["there"]}, set())
         self.assertTrue(all(inside(place["path"], self.mounted.resolve()) for place in report["places"].values()))
         self.assertEqual(report["window"], {"webview": True, "webview.platforms.cocoa": True})
+
+    def test_opened_from_the_image_it_starts_its_installer(self):
+        self.assertTrue(ask([program(self.app)])["installer"])
 
     def test_the_checksum_beside_it_is_its_own_and_can_be_checked_with_shasum(self):
         beside = DMG.with_name(DMG.name + ".sha256")

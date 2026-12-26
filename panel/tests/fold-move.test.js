@@ -268,13 +268,18 @@ test('the page hands the fold every part it moves', async (t) => {
   const { parts } = panel(t);
   const named = { shell: parts.shell, 'nav-wrap': parts.bar, fold: parts.fold, tally: parts.tally };
   const found = { '.dock': parts.dock, '.rail': parts.rail, '.name': made('div', 'name', null), '.perch': made('button', 'perch', null) };
-  const doc = { documentElement: { dataset: {} }, defaultView: { matchMedia: () => ({ matches: false }) }, getElementById: (id) => named[id] ?? made('section', 'view', null), querySelector: (selector) => found[selector] };
+  const doc = { documentElement: made('html', '', null), defaultView: { matchMedia: () => ({ matches: false }) }, getElementById: (id) => named[id] ?? made('section', 'view', null), querySelector: (selector) => found[selector] };
   const [update, text] = [mountFrame(doc), stringsFor('en')];
   const [open, small] = [state(), state({ ui: { compact: true } })];
   update(open, text, null);
   update(small, text, open);
   await settled();
   for (const name of ['shell', 'rail', 'bar', 'fold', 'tally', 'dock']) assert.equal(parts[name].played.length, 1, name);
+  // How far the panel is seen through reaches the page as two numbers: how solid it is, and how much of its ground is left.
+  const drawn = () => ['--solid', '--ground'].map((name) => doc.documentElement.style.properties.get(name));
+  assert.deepEqual(drawn(), [1, 1], 'solid until it is set');
+  update({ ...small, settings: { ...small.settings, clear: 10 } }, text, small);
+  assert.deepEqual(drawn(), [0.9, 0], 'as far as it goes: its ground is pure black');
 });
 
 test('every kind of line that folds is one the views make', () => {
@@ -283,6 +288,15 @@ test('every kind of line that folds is one the views make', () => {
   const kinds = [...LINES.matchAll(/\.([\w-]+)/g)].map(([, name]) => name).filter((name) => !['view', 'on', 'shut'].includes(name));
   assert.ok(kinds.length >= 8);
   for (const name of kinds) assert.match(written, new RegExp(`(class: |className = )['\`]([^'\`]* )?${name}[ '\`]`), name);
+});
+
+test('each of them is held as it stands by the style sheet while the panel turns', () => {
+  const sheet = readFileSync(new URL('../styles/fold-move.css', import.meta.url), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+  // What only says where a line stands is no line itself.
+  const kinds = [...LINES.matchAll(/\.([\w-]+)/g)].map(([, name]) => name).filter((name) => !['view', 'on', 'shut', 'grp', 'page'].includes(name));
+  const held = [...sheet.matchAll(/^\.shell\.turning #fold :is\(([^)]*)\)(::after)? \{$/gm)].map(([, list]) => list.split(', ').map((name) => name.slice(1)).sort());
+  // Two rules are for every kind of line: the line, and what is drawn after it. Others are for a few kinds only.
+  assert.deepEqual(held.filter((list) => list.includes('line')), [[...kinds].sort(), [...kinds].sort()]);
 });
 
 test('the styles hold open what the script moves, and hide each figure in both its places while it rides', () => {

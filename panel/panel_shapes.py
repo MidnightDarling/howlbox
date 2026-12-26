@@ -3,12 +3,16 @@ from dataclasses import replace
 
 from desktop_feeds import hermes_profile
 import usage
+from panel_duet import beside
+from panel_muse import OWN
 from panel_photos import BOT_FACE, photo_name
 from panel_prefs import IDS
 from questions import PREFIX as QUESTION
 
 GROK = IDS.index("grok")
 HERMES = IDS.index("hermes")
+MUSE = IDS.index("muse")
+DUET = IDS.index("duet")
 
 
 def hermes_agent(note):
@@ -37,17 +41,22 @@ def bot_looks(rows):
     return looks
 
 
-def reply(note, bots=None):
-    """A stored reply in the shape the page draws. A reply from one of Grok's bots carries that bot, for its head.
+def reply(note, bots=None, portrait=None, channels=None):
+    """A stored reply in the shape the page draws. A reply from one of Grok's bots carries that bot, for its head, and
+    one of Muse, where the user's own has a face (`portrait`), names that face. One of Duet carries its channel, by what
+    the user gave each (`channels`).
 
     `thread` names the conversation the reply belongs to, so the page can keep a conversation's replies together.
     """
     bot = (bots or {}).get(note.target, {"id": note.target}) if note.app == GROK else None
+    if note.app == MUSE and portrait:
+        bot = {"id": IDS[MUSE], "face": OWN}
     return {"id": note.key, "app": IDS[note.app], "thread": note.target or None,
             "title": note.title, "body": note.body, "full": note.body,
             "at": note.at, "unread": bool(note.unread), "agent": hermes_agent(note), "bot": bot,
             # A question is not a finished reply: the agent is waiting for the user to choose.
-            "question": note.key.startswith(QUESTION)}
+            "question": note.key.startswith(QUESTION),
+            **(beside(note, channels or {}) if note.app == DUET else {})}
 
 
 def _length(window):
@@ -101,7 +110,7 @@ def usage_entry(windows, on_request=False, askable=False, days=(), ledger=None, 
     model, for an app that records it on this computer; that is shown where no allowance is known, too. An app that has
     neither has the switch for asking its vendor and nothing else, or, once that is on (`on_request`), the word that an
     answer is awaited. `helpless` names why there will be none until the user does something about the tool that asks:
-    sign in to it (`signedOut`), or bring it up to date (`tooOld`).
+    sign in to it (`signedOut`), go on with that in the window that is open for it (`signingIn`), or bring it up to date (`tooOld`).
     """
     beside = {**({"askable": True} if askable else {}), **({helpless: True} if helpless else {})}
     if not windows and not ledger:

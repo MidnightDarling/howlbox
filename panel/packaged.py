@@ -18,10 +18,10 @@ import tempfile
 
 CHECK = "--self-check"
 # Every place the panel works out from where one of its own files lies: the module, and its name for the place.
-PLACES = (("app", "PAGE"), ("panel_first", "PAGE"), ("panel_first", "POEM"), ("panel_wake", "PAGE"), ("panel_hall", "PAGE"),
+PLACES = (("app", "PAGE"), ("panel_first", "PAGE"), ("panel_first", "POEM"), ("panel_install", "PAGE"), ("panel_wake", "PAGE"), ("panel_hall", "PAGE"), ("panel_muse_web", "SCRIPT"),
           ("panel_dock", "ICON"), ("panel_gallery", "OWN"))
 # The modules that put the folder of the shared readers on the search path, again from where they lie.
-SHARED = ("app", "service")
+SHARED = ("app", "service", "panel_place")
 # What draws the window, on every system and on a Mac.
 WINDOW = {"": ("webview",), "darwin": ("webview.platforms.cocoa",)}
 
@@ -60,9 +60,10 @@ def window(platform=sys.platform):
 def shown(folder):
     """What the panel would show from the history and settings in `folder`, as figures and a fingerprint.
 
-    No app's records are read for it: usage, Grok's bots and the faces of Hermes's agents are left out. The folder is not opened as the panel
-    opens it, which would make a history where there is none: the panel's own files are copied aside and looked
-    at there, so that nothing in the folder can change.
+    No app's records are read for it: usage, Grok's bots, the faces of Hermes's agents, the picture of the user's
+    Muse and the channels of their Duet are left out. The folder is not opened as the panel opens it, which would
+    make a history where there is none: the panel's own files are copied aside and looked at there, so that nothing
+    in the folder can change.
     """
     import service
     import panel_aside
@@ -73,7 +74,8 @@ def shown(folder):
         for name in (panel_keeping.OWN, panel_keeping.OLD):
             if panel_aside.there(Path(folder) / name):
                 shutil.copyfile(Path(folder) / name, Path(aside) / name)
-        snapshot = service.Service(aside, figures={}, roster=tuple, asking={}, faces=lambda names: {}).snapshot()
+        snapshot = service.Service(aside, figures={}, roster=tuple, asking={}, faces=lambda names: {},
+                                   portrait=lambda: None, channels=dict).snapshot()
     replies, unread = {}, {}
     for reply in snapshot["replies"]:
         replies[reply["app"]] = replies.get(reply["app"], 0) + 1
@@ -92,10 +94,11 @@ def report(folder=None):
             importlib.import_module(path.stem)
     import alerts
     import panel_gallery
+    import panel_install
 
     found = {name: {"path": str(path), "there": path.exists()} for name, path in places().items()}
     return {"version": alerts.VERSION, "packaged": bool(getattr(sys, "frozen", False)), "home": str(root),
-            "places": found, "modules": loaded(root), "window": window(),
+            "places": found, "modules": loaded(root), "window": window(), "installer": panel_install.wanted([]),
             "pieces": [piece["id"] for piece in panel_gallery.gallery(panel_gallery.OWN)],
             "shown": shown(folder) if folder else None}
 
@@ -129,8 +132,10 @@ def main(arguments):
     if CHECK in arguments:
         return check(arguments)
     import app
+    import panel_install
 
-    return app.main(arguments)
+    # Opened from its disk image, the app first has to get to where it can stay.
+    return panel_install.main() if panel_install.wanted(arguments) else app.main(arguments)
 
 
 if __name__ == "__main__":

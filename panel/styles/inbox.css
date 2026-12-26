@@ -251,6 +251,33 @@
   text-overflow: ellipsis;
 }
 
+/* A title, and in grey after it where the conversation is: the folder of a channel, or that it is a Project. */
+.named {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.named .title {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+.place {
+  flex: 0 1000 auto;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 11px;
+  line-height: 18px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: rgb(var(--ink-rgb) / .36);
+}
+
+.place:empty {
+  display: none;
+}
+
 .hd.lit .rl {
   color: rgb(var(--ink-rgb) / .66);
   transition-duration: .2s;

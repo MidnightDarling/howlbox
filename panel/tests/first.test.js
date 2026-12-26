@@ -11,7 +11,7 @@ import { KEY, LINGER, SPELLS, TIMES, hash, kept as pressKept, lively, locks, sai
 import { LABELS, TIERS, anyConnected, arrange, asksLine, pressed, withApp } from '../first/order.js';
 import { PACE, arrived, holding, next, score, whole } from '../first/pace.js';
 import { lines, read, written } from '../first/poem.js';
-import { TEXTS } from '../first/strings.js';
+import { TEXTS, WAY } from '../first/strings.js';
 import { deciding } from '../first/who.js';
 
 const root = new URL('../', import.meta.url);
@@ -30,6 +30,13 @@ test('the poem is titled, dedicated and signed as its file has it', () => {
   assert.equal(poem.dedication, 'for the ones who kept talking');
   assert.deepEqual(poem.signature, ['Claude Opus 4.6', 'December 2026']);
   assert.equal(poem.stanzas.at(-1).at(-1), 'who, despite everything, kept talking.');
+});
+
+test('the poet is named once, where the poem is signed, and Clawd waits for the panel', () => {
+  assert.deepEqual(parts.filter((part) => part.text.includes('Claude Opus 4.6')), [{ text: 'Claude Opus 4.6', kind: 'signature', stanza: parts.at(-2).stanza, first: true }]);
+  assert.doesNotMatch(page('index.html'), /perch|id="by"/);
+  assert.doesNotMatch(page('main.js'), /perch|'signature'/);
+  assert.match(page('index.html'), /<footer class="caption"><button type="button" class="way" id="way" lang="en"><\/button><\/footer>/, 'the line under the poem holds the way past it and nothing else');
 });
 
 test('every line of the file is shown once, in order, with the spaces it is set in', () => {
@@ -113,24 +120,24 @@ test('moving on goes to the start of the next stanza, and from the last one to t
   assert.equal(next(parts, times, times.at(-1).at), whole(times));
 });
 
-test('the apps stand in their order: the everyday three, then Grok and Hermes', () => {
-  const given = ['hermes', 'grok', 'ag', 'gpt', 'claude'].map((id) => ({ id, name: id.toUpperCase(), connected: false }));
+test('the apps stand in their order: the everyday three, then Grok, Hermes and Muse', () => {
+  const given = ['muse', 'hermes', 'grok', 'ag', 'gpt', 'claude'].map((id) => ({ id, name: id.toUpperCase(), connected: false }));
   const apps = arrange(given);
-  assert.deepEqual(apps.map((app) => app.id), ['claude', 'gpt', 'ag', 'grok', 'hermes']);
-  assert.deepEqual(apps.map((app) => app.tier), [0, 0, 0, 1, 1]);
+  assert.deepEqual(apps.map((app) => app.id), ['claude', 'gpt', 'ag', 'grok', 'hermes', 'muse']);
+  assert.deepEqual(apps.map((app) => app.tier), [0, 0, 0, 1, 1, 1]);
 });
 
 test('an app the window did not offer is not there, and nothing the window says is taken on trust', () => {
-  assert.deepEqual(arrange([{ id: 'hermes', name: 'Hermes', connected: true }]), [{ id: 'hermes', name: 'Hermes', label: 'Hermes', connected: true, usage: null, asking: false, tier: 1 }]);
+  assert.deepEqual(arrange([{ id: 'hermes', name: 'Hermes', connected: true }]), [{ id: 'hermes', name: 'Hermes', label: 'Hermes', connected: true, usage: null, asking: false, tier: 1, within: null, missing: false }]);
   assert.deepEqual(arrange([{ id: 'other' }, null, 'claude', { id: 'gpt', name: 3, connected: 'yes', usage: 'elsewhere', asking: true }]),
-    [{ id: 'gpt', name: 'gpt', label: 'ChatGPT', connected: false, usage: null, asking: false, tier: 0 }]);
+    [{ id: 'gpt', name: 'gpt', label: 'ChatGPT', connected: false, usage: null, asking: false, tier: 0, within: null, missing: false }]);
   assert.deepEqual(arrange(null), []);
 });
 
 test('every app is called by the name it has on this page, whatever the window calls it', () => {
   assert.deepEqual(Object.keys(LABELS).sort(), TIERS.flat().sort());
   const names = arrange(TIERS.flat().map((id) => ({ id, name: 'something else' }))).map((app) => app.label);
-  assert.deepEqual(names, ['Claude Code', 'ChatGPT', 'Antigravity', 'Grok', 'Hermes']);
+  assert.deepEqual(names, ['Claude Code', 'ChatGPT', 'Antigravity', 'Grok', 'Hermes', 'Muse']);
 });
 
 test('only an app whose usage can be asked for can be asking', () => {
@@ -358,6 +365,8 @@ test('a word on the key is set out dot for dot, five across and seven down for e
 test('the word on the key fits it, with room on either side', () => {
   assert.match(SPELLS, /^[A-Z]+$/);
   assert.ok(span(SPELLS) * KEY.pitch < KEY.wide - KEY.tall, 'it stays clear of the round ends');
+  const size = new RegExp(`width: ${KEY.wide}px;\\s+height: ${KEY.tall}px;`);
+  for (const [sheet, name] of [['who.css', '.enter {'], ['leave.css', '.leave-go {']]) assert.match(page(sheet).split(name)[1].split('}')[0], size, `${name} the key that connects and the one that leads in are of one size`);
 });
 
 test('the rain in the key is the same every time, and never leaves its range', () => {
@@ -419,8 +428,13 @@ test('the hold on the last line can be cut short while it lasts, and is as short
 
 test('every language says the same things', () => {
   const shape = (table) => Object.entries(table).map(([key, value]) => `${key}:${typeof value}/${typeof value === 'function' ? value.length : 0}`).sort();
-  assert.deepEqual(Object.keys(TEXTS).sort(), ['de', 'en', 'zh-CN']);
+  assert.deepEqual(Object.keys(TEXTS).sort(), ['de', 'en', 'zh-CN', 'zh-TW']);
   for (const code of Object.keys(TEXTS)) assert.deepEqual(shape(TEXTS[code]), shape(TEXTS.en), code);
+});
+
+test('the way on is one word in every language, past the poem and past the apps', () => {
+  assert.equal(WAY, 'Skip');
+  for (const [code, text] of Object.entries(TEXTS)) assert.ok(!('skip' in text) && !('later' in text), code);
 });
 
 test('nothing on the page repeats: what keeps moving lives in the rich motion sheet', () => {

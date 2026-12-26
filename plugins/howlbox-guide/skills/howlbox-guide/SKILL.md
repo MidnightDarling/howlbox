@@ -12,7 +12,7 @@ Howlbox is a small desktop panel that shows what the user's AI agents have said 
 ## How to lead
 
 - Speak the user's language, in everyday words. Say the next step and none of those after it, then ask what they see and go on from their answer.
-- Call a button by what is written on it. These pages name the buttons in English, but the panel may speak Chinese or German: see [What the buttons say](#what-the-buttons-say). Where the user speaks another language than the panel, add what the word means.
+- Call a button by what is written on it. These pages name the buttons in English, but the panel may speak another language: see [What the buttons say](#what-the-buttons-say). Where the user speaks another language than the panel, add what the word means.
 - Never hand over commands to type that can be run here.
 - Leave to the user what is theirs to decide: whether they trust the app, typing a password, pressing **Open Anyway**, which apps Howlbox may read, and every switch in its setup, such as starting at login. Lead them to the place and say what it does, but neither press for them nor write into Howlbox's settings. Howlbox promises to read nothing until its user connects it, and a guide that connects for them breaks that promise.
 
@@ -80,33 +80,32 @@ Use the folder the script named, if it was another one. Ask what they see, and g
 | They see | Tell them |
 | --- | --- |
 | The poem | It goes on by itself. <kbd>Esc</kbd>, or **Skip** at the bottom right, goes past it |
-| Names of apps, one under the other | These apps have records on this Mac. A press on a name shows, line by line, what Howlbox would read of it, and **Connect** connects it. Which ones, if any, is up to them |
-| **LISTEN**, spelled in dots under the names | It leads into the panel, but can be pressed only once an app is connected. With none connected, **Not now** at the bottom right leads there |
+| Names of apps, one under the other, perhaps with a sheet open beside the first | These apps have records on this Mac. A press on a name shows, line by line, what Howlbox would read of it, and **Connect** connects it. Which ones, if any, is up to them |
+| **LISTEN**, spelled in dots under the names | It leads into the panel, but can be pressed only once an app is connected. With none connected, **Skip** at the bottom right leads there (up to 2.0.0 it says **Not now**) |
 | **LISTEN** and no names | None of the apps Howlbox reads has records on this Mac. **LISTEN** leads into the panel all the same |
 | A panel at the top right of the screen, headed AGENT INBOX or AGENT SETUP | This is Howlbox, and they are done. It begins with SETUP as long as no app is connected |
 | A notice from macOS | [When macOS stops it](references/when-macos-stops-it.md) |
 | Nothing | Run `look` again. With `running: yes`, the window may be on another screen or desktop. With `running: no`, see [It does not open](references/using-it.md#it-does-not-open) |
 
-Finish with what they need tomorrow: Howlbox is in Applications, and the rightmost of the three small lights at the top of the panel puts it away, which also ends it. If the panel does not speak the user's language but could, say so: clicks on the word after AGENT turn it to **SETUP**, and there is **Language**. Offer the rest without reading it out.
+Finish with what they need tomorrow: Howlbox is in Applications, and the rightmost of the three small lights at the top of the panel puts it away, which also ends it. If the panel does not speak the user's language but could, say so: clicks on the word after AGENT turn it to **SETUP**, and **Language** is there, from 2.1.0 on under **Look**. Offer the rest without reading it out.
 
 ## What the buttons say
 
-Howlbox speaks English, Simplified Chinese and German. Until the user chooses one in its setup:
+Howlbox speaks English, Simplified and Traditional Chinese, and German. Until the user chooses one in its setup:
 
-- From version 2.1.0 on it speaks the first of the Mac's languages that is among these three, and English if none is. On a Mac in Traditional Chinese it speaks Simplified.
-- Before 2.1.0 it always spoke English. Whoever changed anything in setup then keeps that after an update.
+- From version 2.1.0 on it speaks the first of the Mac's languages that is among these, and English if none is.
+- Before 2.1.0 it always spoke English, and knew no Traditional Chinese. After an update, whoever changed anything in setup then keeps the language they had.
 
-| English | 中文 | Deutsch |
-| --- | --- | --- |
-| Skip | 跳过 | Überspringen |
-| Connect | 连接 | Verbinden |
-| Not now | 先不连接 | Jetzt nicht |
-| Open conversation | 打开对话 | Unterhaltung öffnen |
-| Language | 语言 | Sprache |
-| Start at login | 登录后自动启动 | Bei der Anmeldung starten |
-| Apps | 应用 | Apps |
+| English | 简体中文 | 繁體中文 | Deutsch |
+| --- | --- | --- | --- |
+| Connect | 连接 | 連接 | Verbinden |
+| Open conversation | 打开对话 | 打開對話 | Unterhaltung öffnen |
+| Language | 语言 | 語言 | Sprache |
+| Look | 外观 | 外觀 | Aussehen |
+| Start at login | 登录后自动启动 | 登入後自動啟動 | Bei der Anmeldung starten |
+| Apps | 应用 | App | Apps |
 
-What is spelled in dots, such as **LISTEN**, **INBOX** and **SETUP**, is the same in all three.
+What is spelled in dots, such as **LISTEN**, **INBOX** and **SETUP**, is the same in all of them. So is **Skip**, at the bottom right of the first run.
 
 ## When they ask for more
 

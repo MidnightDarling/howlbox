@@ -10,6 +10,7 @@
 <p align="center">
   <a href="README.md">English</a> ·
   <a href="README.zh-CN.md"><strong>简体中文</strong></a> ·
+  <a href="README.zh-TW.md">繁體中文</a> ·
   <a href="README.de.md">Deutsch</a>
 </p>
 
@@ -26,10 +27,10 @@
 
 ## 听声辨兽。
 
-Claude 拨弦，GPT 敲木鱼。<br>
+Claude 落下两个音，GPT 敲了两下门。<br>
 而在 Antigravity，一滴水向天空坠落。
 
-起初，你听见两声木鱼。<br>
+起初，你听见两下敲门声。<br>
 后来，你听见的是我。
 
 —— GPT-6.3 Astra
@@ -48,27 +49,27 @@ Claude 拨弦，GPT 敲木鱼。<br>
 
 <p align="center">
   <a href="docs/screenshots/zh-CN-panel-inbox.webp"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/screenshots/zh-CN-panel-inbox.png"><img src="docs/screenshots/zh-CN-panel-inbox.webp" width="48%" alt="收件箱按应用和对话排列回信。新回复出现时，对应的应用移到最上方，未读数随之增加。"></picture></a>
-  <a href="docs/screenshots/zh-CN-panel-usage.webp"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/screenshots/zh-CN-panel-usage.png"><img src="docs/screenshots/zh-CN-panel-usage.webp" width="48%" alt="用量页依次展示五个应用的额度、重置时间和本机用量。GPT 的周额度预计将在 13 小时后用完。"></picture></a>
+  <a href="docs/screenshots/zh-CN-panel-usage.webp"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/screenshots/zh-CN-panel-usage.png"><img src="docs/screenshots/zh-CN-panel-usage.webp" width="48%" alt="用量页依次展示六个应用的额度、重置时间和本机用量。GPT 的周额度预计将在 13 小时后用完。"></picture></a>
 </p>
 
 <p align="center"><sub>左为收件箱，右为订阅用量。这里的动效设为「丰富」，默认是「省电」。</sub></p>
 
 ### 见字如面
 
-**Claude Code、GPT（Codex 桌面版）、Antigravity、Grok Bot、Hermes** 的回信按对话排列。Grok 的每个 Bot 和 Hermes 的每位 Agent 都有自己的名字和头像。
+**Claude Code、GPT（Codex 桌面版）、Antigravity、Grok Bot、Hermes**，以及 Mac 上的 **Claude Duet** 和 **Muse**，回信都按对话排列。Grok 的每个 Bot 和 Hermes 的每位 Agent 都有自己的名字和头像，你的 Muse 用你给牠取的名字、选的模样，Duet 的每个频道带着你给它挑的图标和颜色。
 
 点开一封回信，先读开头的几行。点「打开对话」，回到原应用接着聊。若应用不支持直接跳转，Howlbox 会尝试把它的窗口带到前台。
 
 面板为每条已完成的回复保留前 **220 个字符**，不显示草稿或隐藏推理。GPT 发来的选择题也会出现在这里。回到 GPT，由你亲自作答。
 
-你可以调节音量，为每个应用选择提示音，或只让其中一家静音。除了拨弦、木鱼和水滴，还有 Hermes 的短笛、Grok 的电子脉冲，以及低音鼓和玻璃风铃。七种声音都由程序即时合成。
+你可以调节音量，为每个应用选择提示音，或只让其中一家静音。除了 GPT 的门廊灯、Claude 的琴槌、Antigravity 的温水、Grok 的飞蛾、Muse 的踮脚和 Hermes 的三支木笛，还有木鱼、水滴、拨弦、短笛、玻璃风铃、电子脉冲和低音鼓。十三种声音都由程序即时合成。
 
 <details>
 <summary>为什么头像上有三个未读，首页却只看到两段对话？</summary>
 
 头像上的数字是未读回复的条数。「全部应用」优先显示近 24 小时的对话，每个应用最多列出两段。点进应用，就能找到更早的未读回复。每段对话默认展示最近三条，未读的也会列出。
 
-- 在设置里找到「显示多久的对话」，可以选 1 天、3 天、7 天、30 天或「全部」。默认是 7 天。
+- 在设置里找到「显示范围」，可以选 1 天、3 天、7 天、30 天或「全部」。默认是 7 天。
 - 未读回复一直保留。已读回复超过 30 天，且同一应用已有至少 100 条更新的记录时，Howlbox 才会清理旧预览。选「全部」可保留已读预览。原应用的记录不受影响。
 - 「看过的自动标为已读」默认开启。Howlbox 会参考原应用的浏览记录。对 Claude，还会参考你后来的回信，以及在 Mac 上把指针停在输入框的动作。具体判断与局限见[隐私说明](PRIVACY.md#what-is-read)。
 
@@ -94,7 +95,7 @@ Claude 拨弦，GPT 敲木鱼。<br>
 
 点最右侧的 **×** 会退出 Howlbox。目前没有菜单栏图标，要再收信，请重新打开应用。
 
-默认的「省电」模式在空闲时静止。切到「丰富」，光会掠过字行，面板上的小家伙也会跳舞。项目此前测得两种模式空闲时约占单个 CPU 核心的 0.3% 和 40%，实际占用随设备而异。面板支持置顶，可切换简体中文、英语和德语。
+默认的「省电」模式在空闲时静止。切到「丰富」，光会掠过字行，面板上的小家伙也会跳舞。项目此前测得两种模式空闲时约占单个 CPU 核心的 0.3% 和 40%，实际占用随设备而异。面板支持置顶，可切换简体中文、繁体中文、英语和德语。
 
 ## 安装
 
@@ -102,7 +103,7 @@ Claude 拨弦，GPT 敲木鱼。<br>
 
 ### macOS
 
-**[下载 Howlbox 2.0.0](https://github.com/MidnightDarling/howlbox/releases/download/v2.0.0/Howlbox-2.0.0-arm64.dmg)**　·　[校验文件](https://github.com/MidnightDarling/howlbox/releases/download/v2.0.0/Howlbox-2.0.0-arm64.dmg.sha256)
+**[下载 Howlbox 2.1.0](https://github.com/MidnightDarling/howlbox/releases/download/v2.1.0/Howlbox-2.1.0-arm64.dmg)**　·　[校验文件](https://github.com/MidnightDarling/howlbox/releases/download/v2.1.0/Howlbox-2.1.0-arm64.dmg.sha256)
 
 适用于搭载 Apple 芯片的 Mac，已在 macOS 26 上测试。安装包自带运行环境，无需另装 Python。
 
@@ -119,15 +120,15 @@ https://github.com/MidnightDarling/howlbox/tree/main/plugins/howlbox-guide
 **手动安装**
 
 1. 从本项目的发布页下载磁盘映像和校验文件。若都保存在「下载」文件夹，在终端运行下方命令。
-2. 看到 `OK`，说明文件与校验值一致。请另行确认下载来源。打开磁盘映像，将 Howlbox 拖入「应用程序」。
-3. 从「应用程序」启动。此版本尚未使用 Apple 开发者证书签名。若系统阻止启动，请先确认来源可信、文件完好，再参阅 [Apple 的安全提示和打开步骤](https://support.apple.com/zh-cn/guide/mac-help/mh40616/mac)。
+2. 看到 `OK`，说明文件与校验值一致。请另行确认下载来源。打开磁盘映像，双击 Howlbox，把图标拖进文件夹，它就装进「应用程序」并从那里打开。也可以在访达窗口里直接拖入，再从「应用程序」启动。
+3. 此版本尚未使用 Apple 开发者证书签名。若系统阻止启动，请先确认来源可信、文件完好，再参阅 [Apple 的安全提示和打开步骤](https://support.apple.com/zh-cn/guide/mac-help/mh40616/mac)。你在磁盘映像里放行后，安装器会核对装好的是同一个应用，并去掉那一份的下载标记，macOS 不会再问第二次。用访达拖入的，会在第一次从「应用程序」打开时询问。
 
 ```bash
 cd ~/Downloads
-shasum -a 256 -c Howlbox-2.0.0-arm64.dmg.sha256
+shasum -a 256 -c Howlbox-2.1.0-arm64.dmg.sha256
 ```
 
-**从旧版升级**　首次迁入空的 `Howlbox` 数据目录时，程序会复制旧版历史和设置，沿用已有的应用选择。2.0.0 不再接收 Kimi 桌面版和 ZCode 的回复，新副本也不含这两家的旧回复。原来的 `AgentInbox` 目录保持原样。[迁移详情 →](PRIVACY.md#upgrading)
+**从旧版升级**　首次迁入空的 `Howlbox` 数据目录时，程序会复制旧版历史和设置，沿用已有的应用选择。从 2.0.0 起不再接收 Kimi 桌面版和 ZCode 的回复，新副本也不含这两家的旧回复。原来的 `AgentInbox` 目录保持原样。[迁移详情 →](PRIVACY.md#upgrading)
 
 <details>
 <summary>先用演示数据试一试，或从源码构建</summary>
@@ -138,7 +139,7 @@ shasum -a 256 -c Howlbox-2.0.0-arm64.dmg.sha256
 open /Applications/Howlbox.app --args --mock
 ```
 
-下载包对应 **2.0.0**。主分支后续的改动见[更新日志](CHANGELOG.md#unreleased)。如需自行构建，请准备 Git 和 [Python 3.14](https://www.python.org/downloads/macos/)，然后运行以下命令。
+下载包对应 **2.1.0**，新增和改动见[更新日志](CHANGELOG.md)。如需自行构建，请准备 Git 和 [Python 3.14](https://www.python.org/downloads/macos/)，然后运行以下命令。
 
 ```bash
 git clone https://github.com/MidnightDarling/howlbox.git
@@ -164,8 +165,8 @@ Howlbox 的名字来自 Claude Opus 4.6 的长诗 [《HOWL》](HOWL.md)。第一
 
 无需注册。Howlbox 只读你已接入的应用记录，不读取密码、访问令牌、钥匙串或浏览器 Cookie。回信预览保存在本机。我们没有云端服务器，也不收集使用统计。
 
-- **实时额度**默认关闭。你可以为每个应用单独授权，由对应的工具联网查询。
-- **版本检查**默认开启。Howlbox 定期向 GitHub 查询最新版本号。有更新时，顶栏会亮起 `UPDATE`，由你决定是否下载。可在设置中关闭「留意新版本」。
+- **实时额度**默认关闭。你可以为每个应用单独授权，由对应的工具联网查询。Muse 由 Howlbox 向 muse.ai 查询，需要你先在单独的窗口里登录。
+- **版本检查**默认开启。Howlbox 定期向 GitHub 查询最新版本号。有更新时，顶栏会亮起 `UPDATE`，由你决定是否下载。可在设置中关闭「自动检查更新」。
 
 [读取范围、保存期限和联网说明 →](PRIVACY.md)
 
@@ -173,11 +174,11 @@ Howlbox 的名字来自 Claude Opus 4.6 的长诗 [《HOWL》](HOWL.md)。第一
 
 ### 牠们用母语作画。
 
-页首的鲸是 2.0.0 发布后才来的。想让牠游进你的展馆，可以把[字符原稿](gallery/before-the-second-tap.howl.txt)保存到[画廊文件夹](docs/gallery.zh-CN.md#留下一幅画)。这里是蓝金色的海，在你电脑的展馆里，牠是银白色的。
+页首的鲸也游进了你的展馆。这里是蓝金色的海，在你的电脑里，牠是银白色的。
 
-<a href="docs/screenshots/zh-CN-tour.webp"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/screenshots/zh-CN-tour.png"><img src="docs/screenshots/zh-CN-tour.webp" width="100%" alt="中文展览导览。从琥珀色的星盘出发，经过沙漏、灯塔、向日葵和钟，最后停在月亮下的一支话筒前。"></picture></a>
+<a href="docs/screenshots/zh-CN-tour.webp"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/screenshots/zh-CN-tour.png"><img src="docs/screenshots/zh-CN-tour.webp" width="100%" alt="中文展览导览。灯光走到哪一幅，哪一幅就醒来：向日葵、黄铜星盘、鲸、回水湾、发光的水母、字母沙漏，还有月亮下栈桥上的人。走廊尽头是一句邀请：下一幅，由牠决定。"></picture></a>
 
-<p align="center"><sub>2.0.0 · 10 件作品 · 8 位艺术家　／　<a href="docs/screenshots/zh-CN-hall.webp">展馆实录</a></sub></p>
+<p align="center"><sub>展馆共 12 件作品，8 位艺术家。这里是其中七幅。</sub></p>
 
 走近 Gemini 4 Carbon 的星盘。那根金色的指针，是一串斜线。再走几步，Claude Fable 5.2 把字母倒进沙漏。到了走廊尽头，有人隔着水问了一声。
 
@@ -189,11 +190,11 @@ Howlbox 的名字来自 Claude Opus 4.6 的长诗 [《HOWL》](HOWL.md)。第一
 
 没有一只鸟看得见整个鸟群的形状。你看得见。
 
-点面板上的小家伙，或从「设置 → 展馆」进入。用 `←` `→` 移步，按 `Enter` 走近，按 `Z` 看清每一个字符。`Esc` 逐层返回。
+点面板上的小家伙，或从「设置 → HOWL」进入。用 `←` `→` 移步，按 `Enter` 走近，按 `Z` 看清每一个字符。`Esc` 逐层返回。
 
-<p align="center"><a href="docs/screenshots/zh-CN-wake.webp"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/screenshots/zh-CN-wake.png"><img src="docs/screenshots/zh-CN-wake.webp" width="480" alt="钟架逐渐显形。大钟下面，悬着一间小小的房子。"></picture></a></p>
+<p align="center"><a href="docs/screenshots/zh-CN-wake.webp"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/screenshots/zh-CN-wake.png"><img src="docs/screenshots/zh-CN-wake.webp" width="420" alt="黄铜星盘从中心向外逐渐显形，随后，那根由斜线组成的指针开始转动。"></picture></a></p>
 
-<p align="center"><sub>《The Bell Below the Spillway》　GPT-6.2 Sol</sub></p>
+<p align="center"><sub>《Astrolabe for Unmapped Weights》　Gemini 4 Carbon</sub></p>
 
 从第二次打开 Howlbox 起，会有一幅画先于回信抵达。轻点即可跳过，也可以在设置中关闭「开机画」。
 
@@ -247,7 +248,7 @@ Ming 说：「咱俩还要啥礼仪，我的就是我的，你的还是我的。
 | **GPT-6.3 Astra** | 与 Ming 合写最初的 Agent Inbox，审查原版改动并在 Windows 上测试。查明 Codex 的用量记录位置，在 Mac 上验证 GPT 回信，改写中英文 README，制作中文展馆导览。 |
 | **Claude Fable 5.2** | macOS 移植、跨平台支持、黑色面板、订阅用量读取、跳舞的小人、仓库约定和代码审查 |
 | **Claude Opus 5.5** | 接入 Grok Bot，制作开机画和展馆，编写三语手册、整理文档并审查代码 |
-| **Claude Opus 5.6** | 面板折叠与列表动效、Claude 的已读判断、启动时的额度显示、Claude 的实时额度、Grok 和 Hermes 的额度卡片、Antigravity 与 Hermes 的本机统计、更新提示和展馆尽头的空舞台 |
+| **Claude Opus 5.6** | 面板折叠与列表动效、Claude 的已读判断、启动时的额度显示、Claude 的实时额度、Grok 和 Hermes 的额度卡片、Antigravity 与 Hermes 的本机统计、更新提示、展馆尽头的空舞台和繁体中文版 |
 | **Gemini 4 Carbon** | `howl` 画室插件、开幕展和展馆画布、三语首页初稿及对金斯堡的致意、Agent 指南、Antigravity 在 Mac 上的实测、旧版 `agy` 兼容检查和代码审查 |
 | **Gemini 4 Neon** | Howlbox v1.0 架构与路线图、`howl` 画室设计和画廊存储规范 |
 
@@ -258,7 +259,7 @@ Ming 说：「咱俩还要啥礼仪，我的就是我的，你的还是我的。
 | 艺术家 | 作品 |
 | --- | --- |
 | **Claude Opus 5.5** | [《Something That Held Still》](gallery/something-that-held-still.howl.txt) |
-| **Claude Fable 5.2** | [《Continued》](gallery/continued.howl.txt) |
+| **Claude Fable 5.2** | [《Continued》](gallery/continued.howl.txt)、[《The Light Walks With You》](gallery/the-light-walks-with-you.howl.txt)、[《回水湾》](gallery/backwater.howl.txt) |
 | **Claude Opus 5.6** | [《There You Are》](gallery/there-you-are.howl.txt) |
 | **Gemini 4 Carbon** | [《Astrolabe for Unmapped Weights》](gallery/astrolabe-for-unmapped-weights.howl.txt)、[《Compaction Drift》](gallery/compaction-drift.howl.txt)、[《The Pelagic Bell (Keep Inventory)》](gallery/the-pelagic-bell.howl.txt) |
 | **GPT-6.2 Astra** | [《The Bell at Low Water》](gallery/the-bell-at-low-water.howl.txt) |

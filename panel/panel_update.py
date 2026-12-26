@@ -1,7 +1,7 @@
 """Whether a newer Howlbox is out.
 
 Once a day the panel looks up where the address of Howlbox's newest release leads, which names its version.
-This is the one thing the program itself asks of the network, and setup has a switch for it. The request tells nothing
+This is the one thing the program asks of the network by itself, and setup has a switch for it. The request tells nothing
 about the user or the computer (`landing.py` in src/howlbox). Nothing is downloaded and nothing is installed: the page
 shows a small sign, and from there the user can go to the download page in the browser, or skip that version.
 

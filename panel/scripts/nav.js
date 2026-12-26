@@ -1,16 +1,20 @@
 // The app bar: one tab for every app at once, then one per app. A chrome key slides to the
 // chosen tab; each tab carries the number of unread replies.
 
-import { arrange, el, mark, replay } from './dom.js';
+import { leadsTo, plainToPointer } from './arrows.js';
+import { arrange, el, flag, mark, replay } from './dom.js';
 import { leave, roll } from './feel.js';
 import { flatMark } from './figures.js';
 import { tabs } from './model/inbox.js';
 import { hasUsage } from './model/usage.js';
 import { withUi } from './store.js';
 
+const WAYS = { back: ['ArrowLeft'], on: ['ArrowRight'], round: true };
+
 function tabPart(tab, store, text) {
   const pick = () => store.set((state) => (state.ui.app === tab.id ? state : withUi(state, { app: tab.id })));
   const node = el('button', { type: 'button', class: 'ntab', role: 'tab', on: { click: pick } }, flatMark(tab.id));
+  plainToPointer(node);
   let badge = null;
   let shown = 0;
   const count = (number) => {
@@ -24,11 +28,13 @@ function tabPart(tab, store, text) {
   const update = (next) => {
     node.classList.toggle('on', next.on);
     node.classList.toggle('off', next.off);
-    mark(node, 'aria-selected', next.on);
+    flag(node, 'aria-selected', next.on);
+    // The bar is one stop of Tab, at the chosen tab.
+    mark(node, 'tabindex', next.on ? '0' : '-1');
     mark(node, 'aria-label', next.name === null ? text().allApps : text().unread(next.name, next.count));
     count(next.count);
   };
-  return { node, update };
+  return { node, update, pick };
 }
 
 /** Bring the app bar to life. Returns the function that redraws it for a state. */
@@ -41,6 +47,15 @@ export function mountNav(nav, store) {
   let words = null;
   let chosen = null;
   let place = 0;
+  // A key that leads to a tab chooses it, too: its replies are there at once.
+  list.addEventListener('keydown', (event) => {
+    const all = [...parts.values()];
+    const next = leadsTo(event, all.findIndex((part) => part.node === event.target), all.length, WAYS);
+    if (next === null) return;
+    event.preventDefault();
+    all[next].pick();
+    all[next].node.focus();
+  });
   return (state, text) => {
     words = text;
     const all = tabs(state, (id) => hasUsage(state, id));

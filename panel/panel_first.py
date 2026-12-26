@@ -9,7 +9,7 @@ from pathlib import Path
 
 import panel_closing
 import panel_guest
-from panel_prefs import IDS, MOTIONS, SHOWN, allowed, allowing, choosing, connected
+from panel_prefs import IDS, MOTIONS, SHOWN, WITHIN, allowed, allowing, choosing, connected, kin, shown_here
 
 PAGE = Path(__file__).resolve().parent / "first" / "index.html"
 # The poem the page recites. It stays where it is cited from, at the top of the repository.
@@ -23,7 +23,7 @@ WIDEST, TALLEST, SHARE, PATIENCE = 1080, 800, .92, 12
 # The language of the made-up panel (`scripts/data/mock.js`), and the option that asks for the rich motion with it.
 MADE_UP_LANGUAGE, RICH = "zh-CN", "--rich"
 # How the made-up apps have their usage, so that every kind of line can be looked at.
-MADE_UP_ROUTES = {"claude": "here", "gpt": "both", "ag": "both", "grok": "here", "hermes": "both"}
+MADE_UP_ROUTES = {"claude": "here", "gpt": "both", "ag": "both", "grok": "here", "hermes": "both", "muse": "asks"}
 
 
 def seen(folder):
@@ -55,13 +55,18 @@ def places():
     Who uses Grok only in a terminal has no records here that are read, but a tool that can be asked for the usage.
     """
     import desktop_feeds
+    import duet
     import feeds
     import grok
+    import muse
     import usage_grok
 
     tool = usage_grok.find()
     return ((feeds.CODEX / "thread_history_1.sqlite",), (feeds.AG,), (feeds.CLAUDE, feeds.DESKTOP),
-            (desktop_feeds.HERMES_DB, desktop_feeds.HERMES_DB.parent / "profiles"), (grok.RECORDS, *([tool] if tool else [])))
+            (desktop_feeds.HERMES_DB, desktop_feeds.HERMES_DB.parent / "profiles"), (grok.RECORDS, *([tool] if tool else [])),
+            (muse.CACHE / muse.TALK,) if muse.CACHE else (),
+            # Not what is inside that folder: macOS guards it, and may ask the user about whoever looks there.
+            (duet.LIBRARY.parent,) if duet.LIBRARY else ())
 
 
 def _there(path):
@@ -77,7 +82,7 @@ def found(where=None):
 
 
 def offered(prefs, there, route=lambda name: None):
-    """The apps the page offers, in its own order: those with records here.
+    """The apps the page offers, in its own order: those with records here, and one without beside another of its name that has some.
 
     Each says whether it is connected, how its usage is had (`route`: "here", "asks" or None), and whether it may
     already ask its vendor.
@@ -85,8 +90,9 @@ def offered(prefs, there, route=lambda name: None):
     import feeds
 
     on, asking = connected(prefs), allowed(prefs)
-    return [{"id": name, "name": feeds.NAMES[at], "connected": on[at], "usage": route(name), "asking": asking[at]}
-            for name, at in ((name, IDS.index(name)) for name in SHOWN) if there[at]]
+    return [{"id": name, "name": feeds.NAMES[at], "connected": on[at], "usage": route(name), "asking": asking[at],
+             **({"within": WITHIN[name]} if name in WITHIN else {}), **({} if there[at] else {"missing": True})}
+            for name, at in ((name, IDS.index(name)) for name in shown_here()) if any(there[IDS.index(other)] for other in kin(name))]
 
 
 def poem():
@@ -161,7 +167,7 @@ class FirstBridge:
         if not isinstance(name, str) or name not in SHOWN or type(on) is not bool or type(asking) is not bool:
             raise ValueError("not an app that can be connected here")
         offered = {app["id"]: app for app in self._apps()} if on else {}
-        if on and name not in offered:
+        if on and (name not in offered or "missing" in offered[name]):
             raise ValueError("not an app that can be connected here")
         may = on and asking and offered[name]["usage"] in ("asks", "both")
         if not self._service:

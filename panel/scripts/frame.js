@@ -1,6 +1,7 @@
 // The parts of the panel that belong to no single view: which view is showing, what is
 // folded away, the motion setting, and Clawd on the top edge, where the user wants it there.
 
+import { CLEAREST } from './data/adopt.js';
 import { mark, replay } from './dom.js';
 import { showDrum } from './drum-hint.js';
 import { foldAway, standOrDuck } from './fold.js';
@@ -35,6 +36,8 @@ export function mountFrame(page) {
     const current = VIEWS.indexOf(state.ui.view);
     root.lang = state.settings.language;
     root.dataset.motion = state.settings.motion;
+    root.style.setProperty('--solid', 1 - state.settings.clear / 100);
+    root.style.setProperty('--ground', 1 - state.settings.clear / CLEAREST);
     mark(perch, 'aria-label', text.hall);
     mark(perch, 'title', text.hall);
     views.forEach((view, index) => {

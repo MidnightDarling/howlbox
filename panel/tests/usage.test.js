@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { TICKS, cards, elapsedShare, hasUsage, kindOf, pace, percent, quota, ruler } from '../scripts/model/usage.js';
+import { TICKS, cards, elapsedShare, hasUsage, kindOf, outdated, pace, percent, quota, ruler, withLeave, withoutLeave } from '../scripts/model/usage.js';
 import { stringsFor } from '../scripts/strings.js';
 import { askCard, quotaCard } from '../scripts/views/usage-card.js';
 import { NOW, state } from './helpers.js';
@@ -320,7 +320,7 @@ test('a figure that is older than the rest of its card says so itself', () => {
   assert.deepEqual([whole.reset, whole.others[0].label], ['3 天前更新', '5 小时'], 'and for a card that is old as a whole the large ones will do');
 });
 
-test('a tool that cannot answer until the user did something is told of by its name, with the command that helps', (t) => {
+test('a tool that cannot answer until the user did something is told of with the command that helps, on one line', (t) => {
   globalThis.document = page();
   t.after(() => { delete globalThis.document; });
   const env = { store: { set: () => {} }, refresh: () => {}, allow: () => {} };
@@ -330,15 +330,17 @@ test('a tool that cannot answer until the user did something is told of by its n
     const root = document.createElement('div');
     root.append(...card.nodes);
     const said = () => root.querySelector('.uask').children[1].textContent;
-    for (const code of ['zh-CN', 'en', 'de']) {
+    for (const code of ['zh-CN', 'zh-TW', 'en', 'de']) {
       const words = stringsFor(code);
-      card.update({ app: { id, name: 'An app' }, ...stuck }, words);
-      assert.ok(said().startsWith(`${id} `) && said().includes(command), `${code}: ${said()}`);
-      assert.equal(root.querySelector('.usw').hidden, true);
+      const flip = () => [root.querySelector('.usw').hidden, root.querySelector('.usw').getAttribute('aria-checked')];
+      // The tool is only run with leave, so it is only ever stuck with leave: the switch stays beside the words, on.
+      card.update({ app: { id, name: 'An app' }, waits: true, ...stuck }, words);
+      assert.ok(said().includes(command) && !said().includes('\n'), `${code}: ${said()}`);
+      assert.deepEqual(flip(), [false, 'true']);
       card.update({ app: { id, name: 'An app' }, waits: true }, words);
-      assert.deepEqual([said(), root.querySelector('.usw').hidden], [words.waitsFor(id), true]);
+      assert.deepEqual([said(), flip()], [words.noLimit, [false, 'true']]);
       card.update({ app: { id, name: 'An app' } }, words);
-      assert.equal(root.querySelector('.usw').hidden, false);
+      assert.deepEqual(flip(), [false, 'false']);
       assert.match(said(), new RegExp(id));
     }
   }
@@ -354,6 +356,7 @@ test('both vendor switches tell the user before pressing that querying goes onli
   askRoot.append(...ask.nodes);
   for (const [code, visible, aria] of [
     ['zh-CN', '通过 Codex 联网查询用量', '通过 Codex 联网查询 GPT 的用量'],
+    ['zh-TW', '透過 Codex 連網查詢用量', '透過 Codex 連網查詢 GPT 的用量'],
     ['en', 'Query usage online via Codex', 'Query GPT usage online via Codex'],
     ['de', 'Nutzung online über Codex abfragen', 'Nutzung von GPT online über Codex abfragen'],
   ]) {
@@ -371,4 +374,31 @@ test('both vendor switches tell the user before pressing that querying goes onli
   assert.equal(hybridRoot.querySelector('.uask-live').hidden, false);
   assert.equal(hybridRoot.querySelector('.uask-live').children[0].textContent, '通过 Codex 联网查询用量');
   assert.equal(hybridRoot.querySelector('.uask-live .usw').getAttribute('aria-label'), '通过 Codex 联网查询 GPT 的用量');
+});
+
+test('the leave to ask a vendor can be taken back: the app keeps what it has to show, and is offered the switch again', () => {
+  const windows = state().usage.claude.windows;
+  const asking = { windows, days: null, onRequest: true, updatedAt: NOW - 400 };
+  const before = state({ apps: [{ id: 'claude', name: 'Claude Code' }], usage: { claude: asking }, usageAllowed: { claude: true }, ui: { view: 'usage', app: 'claude' } });
+  assert.deepEqual(outdated(before, NOW), ['claude'], 'while it may ask, an old figure is asked for again');
+  const after = withoutLeave(before, 'claude');
+  assert.deepEqual(after.usage.claude, { windows, days: null, onRequest: false, askable: true, updatedAt: NOW - 400 });
+  assert.equal(after.usageAllowed.claude, true, 'figures that are here stay in sight until the window says otherwise');
+  assert.deepEqual(outdated(after, NOW), [], 'nobody is asked any more');
+  const [card] = cards(after, NOW, stringsFor('zh-CN'));
+  assert.deepEqual([card.kind, card.onRequest, card.canAsk], ['quota', false, true]);
+  assert.deepEqual(withLeave(after, 'claude').usage.claude, { ...asking, askable: false }, 'and given again it asks as before');
+  assert.equal(before.usage.claude.onRequest, true, 'the state before is left as it was');
+});
+
+test('taken back from an app that had nothing to show yet, or was told what its tool needs, the card is the bare switch again', () => {
+  for (const entry of [{ windows: [], onRequest: true }, { windows: [], onRequest: true, signedOut: true }, { windows: [], onRequest: true, tooOld: true }, { windows: [], onRequest: true, signedOut: true, signingIn: true }]) {
+    const before = state({ apps: [{ id: 'gpt', name: 'GPT' }], usage: { gpt: entry }, usageAllowed: { gpt: true }, ui: { view: 'usage', app: 'gpt' } });
+    const after = withoutLeave(before, 'gpt');
+    assert.deepEqual(after.usage.gpt, { windows: [], onRequest: false, askable: true });
+    assert.deepEqual(after.usageAllowed, {});
+    assert.deepEqual(cards(after, NOW, stringsFor('zh-CN')).map((card) => [card.kind, card.waits, card.signedOut, card.tooOld, card.signingIn]), [['ask', false, false, false, false]]);
+  }
+  const none = state();
+  assert.equal(withoutLeave(none, 'muse'), none, 'an app the page knows nothing of changes nothing');
 });

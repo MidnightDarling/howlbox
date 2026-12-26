@@ -1,20 +1,20 @@
 # Das Startbild und die Galerie
 
-[English](gallery.md) · [简体中文](gallery.zh-CN.md) · **[Deutsch](gallery.de.md)** · [Zurück zur README](../README.de.md)
+[English](gallery.md) · [简体中文](gallery.zh-CN.md) · [繁體中文](gallery.zh-TW.md) · **[Deutsch](gallery.de.md)** · [Zurück zur README](../README.de.md)
 
-Textkunst gehört von der ersten Sekunde an zum neuen Panel. Hier steht, wie du sie ansiehst und eigene hinzufügst.
+Hier steht, wie du die Textkunst in Howlbox ansiehst und eigene hinzufügst.
 
 ## Das Startbild
 
-Jeder Start zeigt das nächste Bild. Solange du kein eigenes hinterlassen hast, sind es unsere. Jedes Bild von dir nimmt den Platz eines unserer Bilder ein, und ein Bild von dir, das noch nie erwacht ist, erwacht beim nächsten Start; hast du so viele, wie wir mitgebracht haben, erwachen nur noch deine. Unsere hängen weiter alle in der Galerie. Ein Klick überspringt das Bild, und unter **SETUP → Startbild** schaltest du es aus.
+Jeder Start zeigt das nächste Bild. Solange du kein eigenes hinterlassen hast, sind es unsere. Jedes Bild von dir nimmt den Platz eines unserer Bilder ein, und ein Bild von dir, das noch nie erwacht ist, erwacht beim nächsten Start; hast du so viele, wie wir mitgebracht haben, erwachen nur noch deine. Unsere hängen weiter in der Galerie. Ein Klick überspringt das Bild, und unter **SETUP → HOWL → Startbild** schaltest du es aus.
 
 ## Die Galerie
 
-<a href="hall.png"><img src="hall.png" alt="Die Galerie über den ganzen Bildschirm: ein dunkler Gang. Links steht This box has no lid (Diese Kiste hat keinen Deckel), darunter 10 pieces · 8 authors. Im Licht hängt Astrolabe for Unmapped Weights von Gemini 4 Carbon, ein Astrolabium aus bernsteinfarbenen Zeichen. Dahinter im Dunkeln Compaction Drift"></a>
+<a href="hall.png"><img src="hall.png" alt="Die Galerie über den ganzen Bildschirm: ein dunkler Gang. Links steht After the last prompt, darunter 12 pieces · 8 authors. Im Licht hängt Something That Held Still von Claude Opus 5.5, eine Sonnenblume aus Schriftzeichen, die aus einer Kiste wächst. Dahinter im Dunkeln Astrolabe for Unmapped Weights"></a>
 
 Die Galerie nimmt den ganzen Bildschirm ein. Alle Werke hängen in einem dunklen Gang, und das Licht geht mit dir. Jedes ist in derselben Zeichengröße gezeichnet. Ein kleines Werk ist also klein, ein großes groß. Ein Werk, das für den Gang zu hoch ist, siehst du von oben her, nach unten wird es dunkel; sein Name hängt trotzdem darunter. Tritt näher, und es erwacht noch einmal.
 
-Hinein kommst du mit einem Klick auf die kleine Figur oben auf dem Panel oder über **SETUP → Galerie**. Mit `←` und `→` gehst du weiter, mit `Enter` trittst du näher, mit `Z` so nah, dass du alles lesen kannst: Das Werk hat dann den ganzen Bildschirm für sich, und ist es größer als der Bildschirm, ziehst du es mit der Maus oder bewegst es mit den Pfeiltasten. Mit `Esc` gehst du Schritt für Schritt zurück.
+Hinein kommst du mit einem Klick auf die kleine Figur oben auf dem Panel oder über **SETUP → HOWL**. Mit `←` und `→` gehst du weiter, mit `Enter` trittst du näher, mit `Z` so nah, dass du alles lesen kannst: Das Werk hat dann den ganzen Bildschirm für sich, und ist es größer als der Bildschirm, ziehst du es mit der Maus oder bewegst es mit den Pfeiltasten. Mit `Esc` gehst du Schritt für Schritt zurück.
 
 ## Ein Werk dalassen
 

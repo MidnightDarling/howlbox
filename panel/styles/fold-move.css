@@ -54,7 +54,7 @@
   initial-value: 0;
 }
 
-.shell.turning #fold :is(.rule, .hd, .item, .uitem, .sect-head, .line, .sfoot) {
+.shell.turning #fold :is(.rule, .hd, .item, .uitem, .tabs, .line, .door, .sect-foot, .sfoot) {
   position: relative;
   transform: translateY(calc(var(--off) * 1px)) scale(calc(.97 + .03 * var(--flat)), var(--flat));
   transform-origin: 50% 0;
@@ -70,7 +70,7 @@
   background-color: rgb(255 255 255 / var(--sheet));
 }
 
-.shell.turning #fold :is(.rule, .hd, .item, .uitem, .sect-head, .line, .sfoot)::after {
+.shell.turning #fold :is(.rule, .hd, .item, .uitem, .tabs, .line, .door, .sect-foot, .sfoot)::after {
   content: '';
   position: absolute;
   inset: 0;
@@ -94,8 +94,8 @@
   display: none;
 }
 
-.shell.turning #fold :is(.g3, .clawd, .head, .face),
-.rider :is(.g3, .clawd, .head, .face) {
+.shell.turning #fold :is(.g3, .clawd, .jolly, .head, .face),
+.rider :is(.g3, .clawd, .jolly, .head, .face) {
   filter: none;
 }
 

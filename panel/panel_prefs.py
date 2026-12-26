@@ -6,20 +6,56 @@ import json
 import logging
 
 import alerts
+import duet
 import feeds
 import languages
+import muse
 
 # The panel's name for each app, in the order of feeds.NAMES.
-IDS = ("gpt", "ag", "claude", "hermes", "grok")
-# The order a person sees the apps in, on the first run and in the panel: the everyday three, then Grok and Hermes.
-SHOWN = ("claude", "gpt", "ag", "grok", "hermes")
+IDS = ("gpt", "ag", "claude", "hermes", "grok", "muse", "duet")
+# The order a person sees the apps in, on the first run and in the panel: the everyday three, then Grok, Hermes and Muse.
+# Duet is Claude as well, so it stands beside Claude Code.
+SHOWN = ("claude", "duet", "gpt", "ag", "grok", "hermes", "muse")
 MOTIONS = ("calm", "rich")
 # How many days back the conversations of a chosen app are shown; None is for as long as there are any.
 RECENT = {"1d": 1, "3d": 3, "7d": 7, "30d": 30, "all": None}
 USUAL = "7d"
+# How far the panel can be seen through at most, in percent: beyond that it would no longer be black over a bright page.
+CLEAREST = 10
 # For how many days a read reply is held at least, so that the user can look further back than now. With all of them
 # wanted, none is dropped.
 HELD = max(days for days in RECENT.values() if days)
+
+
+# An app that stands under the name of another wherever the user sees them: in one tab, on one leave, with one sound. Then
+# what the two are called together, and what it is called beside the other.
+WITHIN = {"duet": "claude"}
+FAMILY = {"claude": "Claude"}
+LABEL = {"duet": "Duet"}
+
+
+def shown_here():
+    """The apps of SHOWN that can be read on this system. Where Muse and Duet keep what was said is known only for macOS."""
+    absent = {name for name, place in (("muse", muse.CACHE), ("duet", duet.LIBRARY)) if place is None}
+    return tuple(name for name in SHOWN if name not in absent)
+
+
+def kin(name):
+    """The apps on this system that stand under one name with this one, itself among them."""
+    home = WITHIN.get(name, name)
+    return tuple(other for other in shown_here() if WITHIN.get(other, other) == home)
+
+
+def absent():
+    """The apps that are shown where they are not, and then cannot be connected."""
+    return set() if duet.here() else {"duet"}
+
+
+def listed():
+    """Those apps as the page is told of them: each with its name, and which of them stand under one."""
+    missing = absent()
+    return [{"id": name, "name": feeds.NAMES[IDS.index(name)], **({"within": WITHIN[name], "label": LABEL[name]} if name in WITHIN else {}),
+             **({"family": FAMILY[name]} if name in FAMILY else {}), **({"missing": True} if name in missing else {})} for name in shown_here()]
 
 
 def load(path):
@@ -49,6 +85,11 @@ def allowing(prefs, app):
     """`prefs` with one more app, given by its place in feeds.NAMES, allowed to ask its vendor for usage."""
     names = [name for name, on in zip(feeds.NAMES, allowed(prefs)) if on]
     return {**prefs, "usage_allowed": [*names, feeds.NAMES[app]] if feeds.NAMES[app] not in names else names}
+
+
+def forbidding(prefs, app):
+    """`prefs` with one app, given by its place in feeds.NAMES, no longer allowed to ask its vendor for usage. It stays connected."""
+    return {**prefs, "usage_allowed": [name for name, on in zip(feeds.NAMES, allowed(prefs)) if on and name != feeds.NAMES[app]]}
 
 
 def choosing(prefs, app, on, asking):
@@ -90,6 +131,11 @@ def settings_in(text):
         return {}
 
 
+def is_clear(value):
+    """Whether this says how far the panel can be seen through, in percent."""
+    return type(value) is int and 0 <= value <= CLEAREST
+
+
 def page_settings(prefs):
     """Saved settings in the shape the page uses."""
     sound, tones, volume = alerts.read_options(prefs)
@@ -101,6 +147,8 @@ def page_settings(prefs):
         "wake": prefs.get("wake", True) is not False,
         # The figure on the panel's top edge stands there until the user sends it away.
         "perch": prefs.get("perch", True) is not False,
+        # Solid until the user lets something through.
+        "clear": prefs["clear"] if is_clear(prefs.get("clear")) else 0,
         # Looking for a newer version is on until the user switches it off (panel_update.py).
         "updates": prefs.get("updates", True) is not False,
         "sound": sound,
@@ -151,12 +199,18 @@ def merged(prefs, settings):
             now[name] = settings[name]
     if type(volume) is int and 1 <= volume <= 100:
         now["volume"] = volume
+    if is_clear(settings.get("clear")):
+        now["clear"] = settings["clear"]
     if isinstance(tones, dict):
         now["tones"] = _tones(now["tones"], tones)
     if isinstance(hidden, dict):
         now["hidden"] = {name: hidden[name] if isinstance(hidden.get(name), bool) else off for name, off in now["hidden"].items()}
+        # One that is not here can be disconnected, and not connected.
+        was = page_settings(prefs)["hidden"]
+        now["hidden"].update((name, True) for name in absent() if was[name])
     visible = [feeds.NAMES[at] for at, name in enumerate(IDS) if not now["hidden"][name]]
     # Leave to ask a vendor ends when its app is disconnected: connecting the app again asks the user again.
     asking = [name for name, on in zip(feeds.NAMES, allowed(prefs)) if on and name in visible]
-    return {**prefs, **chosen, "motion": now["motion"], "recent": now["recent"], "sync_reads": now["sync"], "wake": now["wake"], "perch": now["perch"], "updates": now["updates"],
-            "sound": now["sound"], "volume": now["volume"], "tones": [now["tones"][name] for name in IDS], "visible": visible, "usage_allowed": asking}
+    tones = [now["tones"][name] for name in IDS]
+    return {**prefs, **chosen, "motion": now["motion"], "recent": now["recent"], "sync_reads": now["sync"], "wake": now["wake"], "perch": now["perch"], "updates": now["updates"], "clear": now["clear"],
+            "sound": now["sound"], "volume": now["volume"], "tones": tones[:alerts.FIRST_TONES], "more_tones": tones[alerts.FIRST_TONES:], "visible": visible, "usage_allowed": asking}

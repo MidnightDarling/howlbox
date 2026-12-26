@@ -3,7 +3,7 @@
 // what the window says is kept. What another panel changed comes with a snapshot. Everything
 // needed from outside is passed in, so the rules here can be checked on their own.
 
-const SINGLE = ['language', 'motion', 'recent', 'startup', 'sync', 'wake', 'perch', 'updates', 'sound', 'volume'];
+const SINGLE = ['language', 'motion', 'recent', 'startup', 'sync', 'wake', 'perch', 'clear', 'updates', 'sound', 'volume'];
 /** The settings that hold one value for each app. */
 const PER_APP = ['tones', 'hidden'];
 
@@ -33,13 +33,14 @@ const none = (made) => Object.keys(made).length === 0;
 /**
  * Keeps the settings in step with the window. `save` hands it changes and answers the settings
  * as they are kept now, or false; `current` gives the settings on the page; `show` puts others
- * there. `given` takes the settings a snapshot brought; until the first ones nothing is sent.
+ * there; `after` is told of each save what was sent and whether it was kept, once the page shows
+ * what is true. `given` takes the settings a snapshot brought; until the first ones nothing is sent.
  *
  * Snapshots and answers come by different ways, so one made before a save can arrive after its
  * answer. The window numbers the settings (`revision`), and a set older than the known one is
  * left out. While a save is on its way a snapshot's settings wait for the answer.
  */
-export function settingsKeeper({ save, current, show }) {
+export function settingsKeeper({ save, current, show, after = () => {} }) {
   let known = null;
   let busy = false;
   let again = false;
@@ -70,7 +71,10 @@ export function settingsKeeper({ save, current, show }) {
     // What could not be kept is taken back on the page. Left there, it would look as if it had been done, and sent
     // with a later change it could undo what another panel decided meanwhile.
     // What was changed on the page meanwhile is sent in its turn.
-    goBy(kept !== null && typeof kept === 'object' ? kept : known, sent);
+    const held = kept !== null && typeof kept === 'object';
+    goBy(held ? kept : known, sent);
+    // Taken back without a word it would only look as if the press had not landed: whoever shows the page is told.
+    after(made, held);
   }
 
   return {

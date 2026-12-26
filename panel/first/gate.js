@@ -7,8 +7,8 @@
 import { LETTER, span, spell } from '../scripts/dots.js';
 import { SIGNS } from './field.js';
 
-/** The key, in px: its width, height and the pitch of its dots. */
-export const KEY = { wide: 112, tall: 24, pitch: 2 };
+/** The key, in px: its width, height and the pitch of its dots. The key that connects is as large (leave.css). */
+export const KEY = { wide: 100, tall: 28, pitch: 2 };
 /** What its dots spell, in every language: letters of five dots by seven hold no other script. The key's name for a reader of the screen is in strings.js. */
 export const SPELLS = 'LISTEN';
 /** Seconds after the press: when the word's first letter starts to turn, and when everything has been said. */
@@ -173,7 +173,7 @@ export const kept = (pressed, ready) => (ready ? pressed : -1);
 
 /**
  * Bring the key to life in `button`. A press decodes `word` and then calls `enter()`.
- * With `still` nothing rains: a press enters at once. In the default motion the rain under the pointer stops a
+ * While `still()` says so nothing rains: a press enters at once. In the default motion the rain under the pointer stops a
  * moment after the pointer does; with `rich` it goes on while the pointer is there. Returns `ready(on)`, which says whether there is
  * something to go in for: until then the key is sunk, dim, and does not answer.
  */
@@ -185,12 +185,12 @@ export function mountGate(button, { word, enter, still, rich }) {
 
   function frame(now) {
     const time = now / 1000;
-    const raining = on && over && lively(rich === true, time - moved);
+    const raining = on && over && !still() && lively(rich === true, time - moved);
     hover += ((raining ? 1 : 0) - hover) * (1 - Math.exp(-Math.min(.05, time - (last || time)) * 9));
     last = time;
     const since = pressed < 0 ? -1 : time - pressed;
     draw(ctx, made, word, { time, since, hover, x, y, ready: on });
-    if (since >= said(word) && !entered) {
+    if (since >= 0 && (since >= said(word) || still()) && !entered) {
       entered = true;
       enter();
     }
@@ -206,12 +206,12 @@ export function mountGate(button, { word, enter, still, rich }) {
   button.addEventListener('pointermove', (event) => {
     const box = canvas.getBoundingClientRect();
     [x, y, over, moved] = [event.clientX - box.left, event.clientY - box.top, true, performance.now() / 1000];
-    if (on && !still) wake();
+    if (on && !still()) wake();
   });
   button.addEventListener('pointerleave', () => { over = false; });
   button.addEventListener('click', () => {
     if (!on || pressed >= 0) return;
-    if (still) { enter(); return; }
+    if (still()) { enter(); return; }
     pressed = performance.now() / 1000;
     wake();
   });

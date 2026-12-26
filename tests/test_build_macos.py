@@ -66,7 +66,7 @@ class Contents(unittest.TestCase):
     def test_the_marks_given_to_the_app_are_the_ones_the_style_sheet_names(self):
         files = checkout(self)
         self.assertEqual({name for name in files if name.startswith("panel/app-marks/")}, referred("panel/styles/marks.css"))
-        self.assertEqual(len(referred("panel/styles/marks.css")), 5)
+        self.assertEqual(len(referred("panel/styles/marks.css")), 6)
 
     def test_the_folder_for_a_users_own_marks_is_never_tracked_so_an_upgrade_cannot_write_over_it(self):
         checkout(self)
@@ -79,9 +79,11 @@ class Contents(unittest.TestCase):
         elsewhere = subprocess.run(["git", "-C", str(ROOT), "check-ignore", "-q", "panel/scripts/marks/drawn.js"])
         self.assertEqual(elsewhere.returncode, 1, "a folder named marks somewhere else in the panel is ours, and tracked")
 
-    def test_the_icon_is_made_from_a_picture_that_is_in_the_repository(self):
+    def test_the_icon_and_the_window_are_made_from_pictures_that_are_in_the_repository(self):
         checkout(self)
-        self.assertEqual(build_macos.tracked(build_macos.PICTURE.relative_to(ROOT).as_posix()), ["panel/icon/agent-inbox.png"])
+        for picture in (build_macos.PICTURE, build_macos.disk_window.PICTURE, build_macos.disk_window.PLAN):
+            name = picture.relative_to(ROOT).as_posix()
+            self.assertEqual(build_macos.tracked(name), [name])
 
 
 class Libraries(unittest.TestCase):
@@ -164,17 +166,18 @@ class FakeAnalysis:
 class Assembling(unittest.TestCase):
     """How the app is put together, with the packaging tool's building blocks replaced by ones that only take notes."""
 
-    def assemble(self, analysis=FakeAnalysis, tracked=("feeds.py", "panel/app.py", "panel/index.html"), strangers=([], []), files=None, links=()):
+    def assemble(self, analysis=FakeAnalysis, tracked=("feeds.py", "panel/app.py", "panel/index.html"), strangers=([], []), files=None, links=(), without=()):
         notes = {}
+        pictures = tuple(picture.relative_to(ROOT).as_posix() for picture in (build_macos.PICTURE, build_macos.disk_window.PICTURE))
         # Made-up paths are not on the disk; `files` names the ones that count as files there.
-        there = {str(ROOT / name) for name in (tracked if files is None else files)}
+        there = {str(ROOT / name) for name in (*(tracked if files is None else files), *pictures)}
 
         def block(name):
             def take(*given, **options):
                 notes[name] = (given, options)
                 return name
             return take
-        with patch.object(build_macos, "tracked", return_value=list(tracked)), patch.object(build_macos, "strangers", return_value=strangers), \
+        with patch.object(build_macos, "tracked", return_value=[*tracked, *(name for name in pictures if name not in without)]), patch.object(build_macos, "strangers", return_value=strangers), \
                 patch.object(build_macos, "owners", return_value={}), patch.dict(build_macos.os.environ, {build_macos.ARCH: "arm64"}), \
                 patch.object(build_macos, "lying", side_effect=lambda path: "link" if str(path) in {str(ROOT / name) for name in links}
                              else "file" if str(path) in there else "missing"):
@@ -186,6 +189,24 @@ class Assembling(unittest.TestCase):
         self.assertEqual([name for name, _, _ in notes["PYZ"][0][0]], ["webview"])
         self.assertIn(("feeds.py", str(ROOT / "feeds.py"), "DATA"), notes["COLLECT"][0][2])
         self.assertNotIn("app.py", [name for name, _, _ in notes["COLLECT"][0][2]])
+
+    def test_the_picture_of_the_disk_images_window_travels_in_the_app(self):
+        taken = []
+
+        class Noting(FakeAnalysis):
+            def __init__(self, *given, **options):
+                super().__init__(*given, **options)
+                taken.extend(options["datas"])
+        self.assemble(analysis=Noting)
+        self.assertIn((str(build_macos.disk_window.PICTURE), "."), taken)
+
+    def test_a_picture_that_git_does_not_track_or_that_is_a_link_stops_the_build(self):
+        for picture in (build_macos.PICTURE, build_macos.disk_window.PICTURE):
+            name = picture.relative_to(ROOT).as_posix()
+            with self.assertRaisesRegex(SystemExit, f"does not track.*{name}"):
+                self.assemble(without=(name,))
+            with self.assertRaisesRegex(SystemExit, f"not a plain file.*{name}"):
+                self.assemble(links=(name,))
 
     def test_the_app_is_named_and_built_for_the_kind_of_mac_that_was_asked_for(self):
         notes = self.assemble()

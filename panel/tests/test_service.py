@@ -23,6 +23,10 @@ class Quiet:
 
     def __init__(self, report):
         self.report = report
+        self.prepared = set()
+
+    def prepare(self, tones):
+        self.prepared |= set(tones)
 
     def play(self, tone, volume, preview=False):
         Quiet.rung.append((tone, volume))
@@ -154,6 +158,18 @@ class Settings(Folder):
         subject.save({"tones": {"claude": "siren"}})
         self.assertEqual(subject.snapshot()["settings"]["tones"]["claude"], "wood")
 
+    def test_the_panel_is_solid_until_the_user_lets_something_through(self):
+        subject = self.service(volume=30)
+        self.assertEqual(subject.snapshot()["settings"]["clear"], 0)
+        subject.save({"clear": 8})
+        for nonsense in (11, -1, 5.5, True, "10", None):
+            subject.save({"clear": nonsense})
+        self.assertEqual((subject.snapshot()["settings"]["clear"], self.service().snapshot()["settings"]["clear"]), (8, 8))
+        for held in (90, "much", True):
+            with self.subTest(held=held):
+                (self.folder / "panel.json").write_text(json.dumps({"clear": held}), "utf8")
+                self.assertEqual(self.service().snapshot()["settings"]["clear"], 0)
+
     def test_values_that_make_no_sense_are_not_saved(self):
         subject = self.service(visible=["Hermes"], volume=30, language="de")
         subject.save({"language": "klingon", "motion": 3, "sync": "yes", "sound": None, "volume": 900,
@@ -161,7 +177,7 @@ class Settings(Folder):
         settings = subject.snapshot()["settings"]
         self.assertEqual((settings["language"], settings["motion"], settings["sync"], settings["sound"], settings["volume"]),
                          ("de", "calm", True, True, 30))
-        self.assertEqual((settings["tones"]["claude"], settings["tones"]["hermes"]), ("strings", "drum"))
+        self.assertEqual((settings["tones"]["claude"], settings["tones"]["hermes"]), ("hammer", "drum"))
         self.assertEqual(settings["hidden"]["hermes"], False)
         self.assertNotIn("nobody", settings["hidden"])
 
@@ -463,6 +479,14 @@ class Ringing(Folder):
         self.assertIs(service.alerts.Player, Quiet)
         self.assertIsInstance(self.service()._player, Quiet)
 
+    def test_the_sounds_of_the_connected_apps_are_prepared_and_none_while_sounds_are_off(self):
+        subject = self.service(visible=["GPT", "Hermes"], tones=["drum", "water", "strings", "flute", "pulse"])
+        self.arrives(subject)
+        self.assertEqual(subject._player.prepared, {"drum", "flute"})
+        silent = self.service(visible=["GPT", "Hermes"], sound=False)
+        self.arrives(silent)
+        self.assertEqual(silent._player.prepared, set())
+
     def test_a_new_reply_rings_once_in_its_apps_own_tone_at_the_saved_volume(self):
         subject = self.service(visible=["Hermes"], volume=30, sync_reads=False)
         self.assertTrue(self.arrives(subject))
@@ -748,17 +772,19 @@ class Agents(Folder):
 class Order(Folder):
     def test_the_panel_shows_the_apps_in_the_order_the_first_run_offers_them_in(self):
         shown = [app["id"] for app in self.service().snapshot()["apps"]]
-        self.assertEqual(shown, ["claude", "gpt", "ag", "grok", "hermes"])
+        self.assertEqual([name for name in shown if name not in ("muse", "duet")], ["claude", "gpt", "ag", "grok", "hermes"])
         self.assertEqual(shown, [app["id"] for app in panel_first.offered({}, [True] * len(service.IDS))])
 
     def test_every_per_app_list_has_one_entry_per_app_in_the_same_order(self):
         sources = service.readers()
         self.assertEqual(len(sources), len(service.feeds.NAMES))
         self.assertEqual(len(service.IDS), len(service.feeds.NAMES))
-        self.assertEqual(set(service.SHOWN), set(service.IDS))
+        self.assertEqual(set(panel_first.SHOWN), set(service.IDS))
         self.assertIs(sources[0], service.feeds.gpt)
         self.assertEqual(sources[service.GROK].__self__.__class__.__name__, "Grok")
         self.assertEqual(service.feeds.NAMES[service.GROK], "Grok")
+        self.assertEqual(sources[service.MUSE].__self__.__class__.__name__, "Muse")
+        self.assertEqual(service.feeds.NAMES[service.MUSE], "Muse")
         self.assertEqual(len(service.alerts.DEFAULT_TONES), len(service.IDS))
 
 
@@ -894,6 +920,70 @@ class Asking(Folder):
         self.assertEqual(snapshot["usage"], {"ag": {"windows": [], "askable": True}})
         self.assertNotIn("ag", snapshot["usageAllowed"])
         self.assertEqual(asked, [1])
+
+    def test_the_leave_can_be_taken_back_and_the_app_stays_connected(self):
+        asked = []
+        subject = self.subject(asked, visible=["Antigravity"])
+        self.note(1, "a:one", time.time())
+        subject.allow("ag")
+        self.settle(subject)
+        self.assertTrue(subject.take_back("ag"))
+        snapshot = subject.snapshot()
+        self.assertEqual(snapshot["usage"], {"ag": {"windows": [], "askable": True}}, "what the vendor told is gone, and the switch is offered again")
+        self.assertNotIn("ag", snapshot["usageAllowed"])
+        self.assertEqual([reply["id"] for reply in snapshot["replies"]], ["a:one"], "its replies are read as before")
+        self.assertEqual(subject.on_file()["visible"], ["Antigravity"])
+        self.assertEqual(subject.on_file()["usage_allowed"], [])
+        for _ in range(3):
+            subject.scan(self.store(subject), tuple(lambda since: () for _ in service.IDS), None, None)
+            subject.snapshot()
+            time.sleep(0.05)
+        self.assertEqual(asked, [1], "its vendor is asked no more")
+        self.assertFalse(subject.refresh("ag"), "nor when somebody presses for it")
+        again = service.Service(self.folder, figures={}, roster=list, asking={1: lambda: asked.append(1) or self.WINDOWS})
+        self.assertEqual(again.snapshot()["usage"], {"ag": {"windows": [], "askable": True}}, "and the next start asks nobody either")
+        self.assertEqual(asked, [1])
+
+    def test_taken_back_and_given_again_it_starts_from_nothing(self):
+        asked = []
+        subject = self.subject(asked, visible=["Antigravity"])
+        subject.allow("ag")
+        self.settle(subject)
+        subject.take_back("ag")
+        subject.take_back("ag")
+        self.assertEqual(subject.snapshot()["usage"], {"ag": {"windows": [], "askable": True}}, "taking it back twice is taking it back")
+        subject.allow("ag")
+        snapshot = subject.snapshot()
+        # The answer from before is not shown again: the tool is asked anew, and no sooner than it may be asked (`Asked`).
+        self.assertEqual((snapshot["usage"], snapshot["usageAllowed"]), ({"ag": {"windows": [], "onRequest": True}}, {"ag": True}))
+        self.assertEqual(subject.on_file()["usage_allowed"], ["Antigravity"])
+
+    def test_only_an_app_that_asks_for_its_usage_can_have_its_leave_taken_back(self):
+        subject = self.subject([], visible=["Antigravity"], usage_allowed=["Antigravity"])
+        for name in ("claude", "nobody", None, 1, ["ag"]):
+            with self.subTest(name=name), self.assertRaises(ValueError):
+                subject.take_back(name)
+        self.assertEqual(subject.on_file()["usage_allowed"], ["Antigravity"])
+
+    def test_taking_the_leave_back_from_one_app_leaves_that_of_another_and_what_is_read_on_this_computer(self):
+        now = time.time()
+        local = (service.usage.Window("five_hour", 20.0, now - 300, now + 3600, 18000),)
+        asked = (service.usage.Window("five_hour", 35.0, now - 10, now + 3600, 18000),)
+        (self.folder / "settings.json").write_text(json.dumps({"visible": ["GPT", "Antigravity"], "usage_allowed": ["GPT", "Antigravity"]}), "utf8")
+        subject = service.Service(self.folder, figures={0: lambda: local}, roster=list, asking={0: lambda: asked, 1: lambda: self.WINDOWS})
+        for _ in range(200):
+            usage = subject.snapshot()["usage"]
+            if usage["gpt"]["windows"][0]["used"] == 35.0 and usage["ag"]["windows"]:
+                break
+            time.sleep(0.01)
+        subject.take_back("gpt")
+        snapshot = subject.snapshot()
+        self.assertEqual([window["used"] for window in snapshot["usage"]["gpt"]["windows"]], [20.0], "what Codex wrote down here is still shown")
+        self.assertIs(snapshot["usage"]["gpt"]["askable"], True)
+        self.assertIs(snapshot["usage"]["gpt"]["onRequest"], False)
+        self.assertEqual(snapshot["usageAllowed"], {"gpt": True, "ag": True}, "figures left on this computer need no leave")
+        self.assertIs(snapshot["usage"]["ag"]["onRequest"], True)
+        self.assertEqual(subject.on_file()["usage_allowed"], ["Antigravity"])
 
     def test_a_window_whose_reset_time_has_passed_is_no_longer_shown(self):
         now = time.time()

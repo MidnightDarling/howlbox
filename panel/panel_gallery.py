@@ -20,6 +20,9 @@ OWN = Path(__file__).resolve().parent.parent / "gallery"
 FOLDER = "HOWLBOX_GALLERY_DIR"
 ENDINGS = (".howl.txt", ".txt")
 
+# Pieces of ours that are set aside for now: their files stay where they are, and they neither hang nor wake.
+SET_ASIDE = ("the-bell-below-the-spillway",)
+
 # App-memory guard in bytes; columns, rows and frame counts have no upper limit.
 LARGEST = 2 * 1024 * 1024
 # How long the gallery is searched, in seconds. A folder that does not answer must not hold anything up.
@@ -171,6 +174,8 @@ def gallery(own, more=None):
             if ending is None or path.name.startswith(".") or not path.is_file():
                 continue
             name = path.name[:-len(ending)]
+            if not theirs and name in SET_ASIDE:
+                continue
             try:
                 piece = _read(path, name)
             except (OSError, ValueError, OverflowError) as error:

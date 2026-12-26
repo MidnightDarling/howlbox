@@ -17,7 +17,7 @@
       "name": "howl",
       "source": "./plugins/howl",
       "description": "A studio for art made of text characters, which wakes on Howlbox's screen.",
-      "logo": "assets/logo.svg"
+      "logo": "assets/icon.png"
     }
   ]
 }

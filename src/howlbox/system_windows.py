@@ -12,11 +12,11 @@ from sign_in import TooLong
 
 __all__ = [
     "client_data", "data_dir", "user", "preferred_languages",
-    "app_files", "foreground", "open_uri",
+    "app_files", "foreground", "open_uri", "open_in",
     "open_antigravity", "play_wave",
     "startup_command", "current_startup", "set_startup", "open_again", "open_already",
     "claude_foreground", "in_text_box", "last_used", "codex_foreground", "visible_questions",
-    "hermes_data", "leads_to",
+    "hermes_data", "muse_cache", "duet_library", "small_picture", "leads_to",
 ]
 
 START_KEY = r"Software\Microsoft\Windows\CurrentVersion\Run"
@@ -45,6 +45,20 @@ def data_dir():
 
 def hermes_data():
     return Path(os.environ.get("LOCALAPPDATA", Path.home()/"AppData/Local")) / "hermes"
+
+
+def muse_cache():
+    """Where Muse keeps its chat here is not known yet, so it is not offered."""
+    return None
+
+
+def duet_library():
+    """Duet has no desktop app here that is known, so it is not offered."""
+    return None
+
+
+def small_picture(data, side):
+    return None
 
 
 def user():
@@ -95,7 +109,7 @@ def _on_this_computer(path):
 def app_files():
     """One executable per app, or None."""
     import psutil
-    files = [None, _antigravity(), None, None, _grok()]
+    files = [None, _antigravity(), None, None, _grok(), None, None]
     for p in psutil.process_iter(["exe", "name"]):
         path = p.info["exe"] or ""
         if "windowsapps" not in path.lower():
@@ -147,6 +161,8 @@ def foreground(app):
     if app == 4:
         os.startfile("grokbot://app/v1/open")
         return
+    if app in (5, 6):
+        raise FileNotFoundError(("Muse", "Claude Duet")[app - 5])
     antigravity = _antigravity()
     found = []
 
@@ -181,6 +197,11 @@ def foreground(app):
 
 def open_uri(uri):
     os.startfile(uri)
+
+
+def open_in(app, uri):
+    """Only Claude Duet is handed a link this way, and it is not known here."""
+    raise FileNotFoundError(uri.split(":", 1)[0])
 
 
 def open_antigravity(conversation):

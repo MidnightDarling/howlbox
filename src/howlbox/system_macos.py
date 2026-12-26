@@ -16,16 +16,17 @@ import tempfile
 import threading
 import time
 
+from first_place import first_place, same
 from landing import PATIENCE, SAID
 from sign_in import NotInstalled, OPTION, SwitchedOff
 
 __all__ = [
     "client_data", "data_dir", "user", "preferred_languages",
-    "app_files", "foreground", "open_uri",
+    "app_files", "foreground", "open_uri", "open_in",
     "open_antigravity", "play_wave",
     "startup_command", "current_startup", "set_startup", "open_again", "open_already",
     "claude_foreground", "in_text_box", "last_used", "codex_foreground", "visible_questions",
-    "hermes_data", "leads_to",
+    "hermes_data", "muse_cache", "duet_library", "small_picture", "leads_to",
 ]
 
 LABEL = "io.github.midnightdarling.howlbox"
@@ -36,7 +37,8 @@ SWITCHED_OFF = 2
 # ships as ChatGPT.app, so its name alone would also match the ordinary ChatGPT app.
 APPS = (("ChatGPT", "com.openai.codex"), ("Antigravity", "com.google.antigravity"),
         ("Claude", CLAUDE), ("Hermes", None),
-        ("Grok Bot", "com.anysphere.sand"))
+        ("Grok Bot", "com.anysphere.sand"), ("Muse", "com.meta.endo"),
+        ("Claude Duet", "com.anthropic.aibo.macOS"))
 
 
 def client_data():
@@ -51,6 +53,29 @@ def data_dir():
 
 def hermes_data():
     return Path.home() / ".hermes"
+
+
+def muse_cache():
+    """Where Muse's desktop app keeps what it shows before its servers have answered."""
+    return Path.home() / "Library/Caches/com.meta.endo/HatchEmbedDurableCache"
+
+
+def duet_library():
+    """Where Claude Duet's desktop app keeps its settings and what was said."""
+    return Path.home() / "Library/Group Containers/Q6L2SF6YDW.com.anthropic.aibo.macOS.v2/Library"
+
+
+def small_picture(data, side):
+    """A picture as a PNG whose longer side is `side` points, or None when it is none. A moving one stands still in it."""
+    with tempfile.TemporaryDirectory() as folder:
+        given, made = Path(folder) / "given", Path(folder) / "made.png"
+        given.write_bytes(data)
+        try:
+            subprocess.run(["/usr/bin/sips", "-s", "format", "png", "-Z", str(side), str(given), "--out", str(made)],
+                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=10)
+            return made.read_bytes()
+        except (OSError, subprocess.TimeoutExpired):
+            return None
 
 
 def user():
@@ -123,6 +148,13 @@ def open_uri(uri):
         raise OSError("No app opened " + uri.split(":", 1)[0] + " links")
 
 
+def open_in(app, uri):
+    """Hand a link to one app, whoever else opens links of its kind. A web address would go to the browser otherwise."""
+    name, identifier = APPS[app]
+    if not _open("-b", identifier, uri):
+        raise FileNotFoundError(name)
+
+
 def leads_to(address):
     """Where an address on the web leads, as `landing.leads_to` answers it, asked through the system's own networking.
 
@@ -190,7 +222,7 @@ def _startup_arguments():
     # An entry made with other arguments goes on starting the panel while the switch shows off. Whoever changes these has to know the old ones too.
     # Use the persistent executable, never a bundle's temporary folder.
     if getattr(sys, "frozen", False):
-        return [sys.executable, OPTION]
+        return [str(first_place(sys.executable)), OPTION]
     return [sys.executable, "-B", str(Path(__file__).resolve().parent.parent.parent / "panel" / "app.py"), OPTION]
 
 
@@ -227,9 +259,17 @@ def _switched_off(agent):
         return service.statusForLegacyURL_(Foundation.NSURL.fileURLWithPath_(str(agent))) == SWITCHED_OFF
 
 
-def _not_installed():
-    """Whether the app runs from a disk image, or from the place where macOS opens a download that was never moved. Neither can be written, and neither is there later."""
-    return bool(getattr(sys, "frozen", False) and os.statvfs(sys.executable).f_flag & os.ST_RDONLY)
+def not_installed():
+    """Whether the app lies on a disk image, or is a download that was never moved. Neither can be written, and neither is there later.
+
+    macOS runs a download from a passing place that cannot be written, also one in Applications that still bears the mark of a download.
+    """
+    if not getattr(sys, "frozen", False):
+        return False
+    program = first_place(sys.executable)
+    if program != Path(sys.executable):
+        return not any(same(parent, folder) for parent in program.parents for folder in _app_folders())
+    return bool(os.statvfs(program).f_flag & os.ST_RDONLY)
 
 
 def _entry():
@@ -246,7 +286,7 @@ def set_startup(enabled):
     if not enabled:
         agent.unlink(missing_ok=True)
         return
-    if _not_installed():
+    if not_installed():
         raise NotInstalled("The app will not be there at the next sign-in")
     agent.parent.mkdir(parents=True, exist_ok=True)
     draft = agent.with_suffix(".tmp")
